@@ -1,24 +1,28 @@
 from datetime import datetime, timedelta
 from jose import jwt, JWTError
-from passlib.context import CryptContext
+import bcrypt
 from app.core.config import settings
 from app.core.database import redis_client
 
-pwd_context = CryptContext(
-    schemes=['bcrypt'], deprecated='auto'
-)
-
+# ── Password Hashing ─────────────────────────────────────────
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
+    return hashed.decode('utf-8')
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    return bcrypt.checkpw(
+        plain.encode('utf-8'),
+        hashed.encode('utf-8')
+    )
 
+# ── Token Generation ─────────────────────────────────────────
 def create_access_token(data: dict) -> str:
     payload = data.copy()
     payload['exp'] = datetime.utcnow() + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
+    payload['type'] = 'access'
     return jwt.encode(
         payload,
         settings.JWT_SECRET,
@@ -29,6 +33,7 @@ def create_refresh_token(data: dict, user_id: str) -> str:
     payload = data.copy()
     expire = timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
     payload['exp'] = datetime.utcnow() + expire
+    payload['type'] = 'refresh'
     token = jwt.encode(
         payload,
         settings.JWT_SECRET,
@@ -41,6 +46,7 @@ def create_refresh_token(data: dict, user_id: str) -> str:
     )
     return token
 
+# ── Token Verification ────────────────────────────────────────
 def verify_token(token: str):
     if redis_client.exists(f'blacklist:{token}'):
         return None
@@ -53,5 +59,10 @@ def verify_token(token: str):
     except JWTError:
         return None
 
+# ── Token Blacklist (Logout) ──────────────────────────────────
 def blacklist_token(token: str):
-    redis_client.setex(f'blacklist:{token}', 900, '1')
+    redis_client.setex(
+        f'blacklist:{token}',
+        900,
+        '1'
+    )
