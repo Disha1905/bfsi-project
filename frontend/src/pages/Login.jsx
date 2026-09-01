@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext'
 import { loginAPI } from '../api/auth'
 
 export default function Login() {
-  const navigate   = useNavigate()
-  const { login }  = useAuth()
+  const navigate  = useNavigate()
+  const { login } = useAuth()
 
   const [formData, setFormData] = useState({
     email: '',
@@ -14,7 +14,6 @@ export default function Login() {
   const [error,   setError]   = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Handle input changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -22,12 +21,10 @@ export default function Login() {
     })
   }
 
-  // Handle form submit
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
     setLoading(true)
-
     try {
       const data = await loginAPI(
         formData.email,
@@ -60,15 +57,36 @@ export default function Login() {
       }}>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+        <div style={{
+          textAlign: 'center',
+          marginBottom: '30px'
+        }}>
+          <div style={{
+            fontSize: '48px',
+            marginBottom: '12px'
+          }}>
+            🏦
+          </div>
           <h1 style={{
             fontSize: '24px',
             fontWeight: 'bold',
-            color: '#1e40af'
+            color: '#1e40af',
+            margin: 0
           }}>
-            🏦 BFSI Compliance
+            BFSI Compliance
           </h1>
-          <p style={{ color: '#6b7280', marginTop: '8px' }}>
+          <p style={{
+            color: '#6b7280',
+            marginTop: '8px',
+            fontSize: '14px'
+          }}>
+            Intelligence Platform
+          </p>
+          <p style={{
+            color: '#9ca3af',
+            marginTop: '4px',
+            fontSize: '13px'
+          }}>
             Sign in to your account
           </p>
         </div>
@@ -81,7 +99,10 @@ export default function Login() {
             padding: '12px',
             borderRadius: '8px',
             marginBottom: '16px',
-            fontSize: '14px'
+            fontSize: '14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
           }}>
             ❌ {error}
           </div>
@@ -90,7 +111,7 @@ export default function Login() {
         {/* Form */}
         <form onSubmit={handleSubmit}>
 
-          {/* Email */}
+          {/* Email Field */}
           <div style={{ marginBottom: '16px' }}>
             <label style={{
               display: 'block',
@@ -115,12 +136,19 @@ export default function Login() {
                 borderRadius: '8px',
                 fontSize: '14px',
                 outline: 'none',
-                boxSizing: 'border-box'
+                boxSizing: 'border-box',
+                transition: 'border 0.2s'
               }}
+              onFocus={e =>
+                e.target.style.border = '1px solid #1e40af'
+              }
+              onBlur={e =>
+                e.target.style.border = '1px solid #d1d5db'
+              }
             />
           </div>
 
-          {/* Password */}
+          {/* Password Field */}
           <div style={{ marginBottom: '24px' }}>
             <label style={{
               display: 'block',
@@ -145,8 +173,15 @@ export default function Login() {
                 borderRadius: '8px',
                 fontSize: '14px',
                 outline: 'none',
-                boxSizing: 'border-box'
+                boxSizing: 'border-box',
+                transition: 'border 0.2s'
               }}
+              onFocus={e =>
+                e.target.style.border = '1px solid #1e40af'
+              }
+              onBlur={e =>
+                e.target.style.border = '1px solid #d1d5db'
+              }
             />
           </div>
 
@@ -156,36 +191,105 @@ export default function Login() {
             disabled={loading}
             style={{
               width: '100%',
-              padding: '12px',
-              backgroundColor: loading ? '#93c5fd' : '#1e40af',
+              padding: '13px',
+              backgroundColor: loading
+                ? '#93c5fd'
+                : '#1e40af',
               color: 'white',
               border: 'none',
               borderRadius: '8px',
               fontSize: '16px',
               fontWeight: '600',
-              cursor: loading ? 'not-allowed' : 'pointer'
+              cursor: loading
+                ? 'not-allowed'
+                : 'pointer',
+              transition: 'background 0.2s'
             }}
           >
-            {loading ? '⏳ Signing in...' : '🔐 Sign In'}
+            {loading
+              ? '⏳ Signing in...'
+              : '🔐 Sign In'
+            }
           </button>
 
         </form>
 
+        {/* Divider */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          margin: '20px 0'
+        }}>
+          <div style={{
+            flex: 1,
+            height: '1px',
+            backgroundColor: '#e5e7eb'
+          }} />
+          <span style={{
+            fontSize: '12px',
+            color: '#9ca3af'
+          }}>
+            OR
+          </span>
+          <div style={{
+            flex: 1,
+            height: '1px',
+            backgroundColor: '#e5e7eb'
+          }} />
+        </div>
+
         {/* Register Link */}
         <p style={{
           textAlign: 'center',
-          marginTop: '20px',
           fontSize: '14px',
-          color: '#6b7280'
+          color: '#6b7280',
+          margin: 0
         }}>
           Don't have an account?{' '}
           <Link
             to="/register"
-            style={{ color: '#1e40af', fontWeight: '600' }}
+            style={{
+              color: '#1e40af',
+              fontWeight: '600',
+              textDecoration: 'none'
+            }}
           >
-            Register here
+            Register here →
           </Link>
         </p>
+
+        {/* Demo Credentials */}
+        <div style={{
+          marginTop: '20px',
+          padding: '12px',
+          backgroundColor: '#f0f9ff',
+          borderRadius: '8px',
+          border: '1px solid #bae6fd'
+        }}>
+          <p style={{
+            fontSize: '12px',
+            color: '#0369a1',
+            fontWeight: '600',
+            margin: '0 0 6px 0'
+          }}>
+            🧪 Demo Credentials:
+          </p>
+          <p style={{
+            fontSize: '12px',
+            color: '#0369a1',
+            margin: '2px 0'
+          }}>
+            Email: disha@test.com
+          </p>
+          <p style={{
+            fontSize: '12px',
+            color: '#0369a1',
+            margin: '2px 0'
+          }}>
+            Password: Test@1234
+          </p>
+        </div>
 
       </div>
     </div>
