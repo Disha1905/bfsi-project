@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
+import ChatQA from './pages/ChatQA'
 
 function ProtectedRoute({ children }) {
   const { user } = useAuth()
@@ -24,6 +25,13 @@ function App() {
               </ProtectedRoute>
             }
           />
+            <Route path="/chat"
+            element={
+    <ProtectedRoute>
+      <ChatQA />
+    </ProtectedRoute>
+  }
+/>
         </Routes>
       </BrowserRouter>
     </AuthProvider>
