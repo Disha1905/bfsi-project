@@ -11,6 +11,7 @@ const menuItems = [
   { path: '/calendar', icon: '📅', label: 'Calendar'     },
   { path: '/reports',  icon: '📑', label: 'Reports'      },
   { path: '/audit',    icon: '🔒', label: 'Audit Trail'  },
+    { path: '/admin', icon: '⚙️', label: 'Admin Panel' },
 ]
 
 export default function Sidebar() {
