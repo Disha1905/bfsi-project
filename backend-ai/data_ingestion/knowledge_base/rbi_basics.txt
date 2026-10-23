@@ -1,0 +1,19 @@
+RBI Circular on KYC Norms (2024):
+All banks must complete KYC verification within 30 days of account opening.
+Customers must provide Aadhaar, PAN, and address proof.
+Non-compliance attracts a penalty of up to Rs. 1 Crore.
+
+SEBI Circular on Portfolio Management:
+Portfolio Managers must maintain a minimum net worth of Rs. 5 Crore.
+Quarterly reports must be submitted to SEBI within 21 days of quarter end.
+All client funds must be held in separate accounts.
+
+IRDAI Guidelines on Insurance:
+Claim settlement ratio must be above 95% for all insurers.
+Policy documents must be issued within 15 days of premium receipt.
+Grievance redressal must be completed within 14 working days.
+
+PMLA Compliance (Prevention of Money Laundering Act):
+Suspicious Transaction Reports (STR) must be filed within 7 days.
+Cash transactions above Rs. 10 Lakh must be reported to FIU-IND.
+Records must be maintained for a minimum of 5 years.
