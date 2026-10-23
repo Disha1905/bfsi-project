@@ -1,32 +1,30 @@
-import axios from 'axios'
-
-const API = axios.create({
-  baseURL: 'http://localhost:8000'
-})
+const API_URL = "http://localhost:8000"
 
 export const loginAPI = async (email, password) => {
-  const formData = new FormData()
-  formData.append('username', email)
-  formData.append('password', password)
-  const res = await API.post(
-    '/api/v1/auth/login',
-    formData
-  )
-  return res.data
+  const response = await fetch(`${API_URL}/api/v1/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  })
+
+  if (!response.ok) {
+    throw new Error("Login failed")
+  }
+
+  return response.json()
+  // Returns: { access_token, token_type, user: { id, name, email, role } }
 }
 
-export const registerAPI = async (data) => {
-  const res = await API.post(
-    '/api/v1/auth/register',
-    data
-  )
-  return res.data
-}
+export const registerAPI = async (name, email, password) => {
+  const response = await fetch(`${API_URL}/api/v1/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password })
+  })
 
-export const logoutAPI = async (token) => {
-  const res = await API.post(
-    '/api/v1/auth/logout',
-    { token }
-  )
-  return res.data
+  if (!response.ok) {
+    throw new Error("Registration failed")
+  }
+
+  return response.json()
 }

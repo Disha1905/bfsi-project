@@ -280,7 +280,7 @@ export default function Login() {
             color: '#0369a1',
             margin: '2px 0'
           }}>
-            Email: disha@test.com
+            Email: disha2@test.com
           </p>
           <p style={{
             fontSize: '12px',
