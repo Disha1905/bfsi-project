@@ -1,297 +1,162 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import { loginAPI } from '../api/auth'
+﻿import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import axios from 'axios';
 
 export default function Login() {
-  const navigate  = useNavigate()
-  const { login } = useAuth()
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
-  const [formData, setFormData] = useState({
-    email: '',
-    password: ''
-  })
-  const [error,   setError]   = useState('')
-  const [loading, setLoading] = useState(false)
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+  const [email, setEmail]       = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError]       = useState('');
+  const [loading, setLoading]   = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
-    setLoading(true)
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
     try {
-      const data = await loginAPI(
-        formData.email,
-        formData.password
-      )
-      login(data.user, data.access_token)
-      navigate('/')
+      // Backend uses OAuth2PasswordRequestForm — must send form data with field named "username"
+      const params = new URLSearchParams();
+      params.append('username', email);
+      params.append('password', password);
+
+      const res = await axios.post(
+        'http://localhost:8000/api/v1/auth/login',
+        params,
+        { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }
+      );
+
+      const token = res.data.access_token;
+
+      // AuthContext.login() takes TWO args: (userObject, tokenString)
+      login({ email: email }, token);
+
+      localStorage.setItem('userEmail', email);
+      navigate('/');
     } catch (err) {
-      setError('Invalid email or password!')
+      console.error('Login error:', err.response?.data || err.message);
+      setError('Invalid email or password. Try disha2@test.com / Test@1234');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
+
+  const fillDemo = () => {
+    setEmail('disha2@test.com');
+    setPassword('Test@1234');
+    setError('');
+  };
 
   return (
     <div style={{
-      minHeight: '100vh',
-      backgroundColor: '#f0f4f8',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
+      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%)',
+      fontFamily: 'Segoe UI, sans-serif'
     }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '40px',
-        borderRadius: '12px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
-        width: '100%',
-        maxWidth: '400px'
-      }}>
+      <div style={{ width: '100%', maxWidth: '420px', padding: '0 20px' }}>
 
-        {/* Header */}
-        <div style={{
-          textAlign: 'center',
-          marginBottom: '30px'
-        }}>
-          <div style={{
-            fontSize: '48px',
-            marginBottom: '12px'
-          }}>
-            🏦
-          </div>
-          <h1 style={{
-            fontSize: '24px',
-            fontWeight: 'bold',
-            color: '#1e40af',
-            margin: 0
-          }}>
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div style={{ fontSize: '48px', marginBottom: '8px' }}>🏦</div>
+          <h1 style={{ color: '#38bdf8', fontSize: '22px', fontWeight: '700', margin: '0 0 4px 0' }}>
             BFSI Compliance
           </h1>
-          <p style={{
-            color: '#6b7280',
-            marginTop: '8px',
-            fontSize: '14px'
-          }}>
-            Intelligence Platform
-          </p>
-          <p style={{
-            color: '#9ca3af',
-            marginTop: '4px',
-            fontSize: '13px'
-          }}>
+          <p style={{ color: '#94a3b8', fontSize: '14px', margin: 0 }}>Intelligence Platform</p>
+        </div>
+
+        <div style={{
+          backgroundColor: 'white', borderRadius: '16px', padding: '36px',
+          boxShadow: '0 25px 50px rgba(0,0,0,0.4)'
+        }}>
+          <h2 style={{ fontSize: '20px', fontWeight: '600', color: '#1e293b', marginBottom: '24px', textAlign: 'center' }}>
             Sign in to your account
-          </p>
+          </h2>
+
+          {error && (
+            <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#dc2626', fontSize: '14px' }}>
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit}>
+            <div style={{ marginBottom: '16px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+                placeholder="disha2@test.com"
+                style={{
+                  width: '100%', padding: '10px 14px', border: '1px solid #d1d5db',
+                  borderRadius: '8px', fontSize: '14px', color: '#1f2937',
+                  outline: 'none', boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            <div style={{ marginBottom: '24px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+                placeholder="Enter your password"
+                style={{
+                  width: '100%', padding: '10px 14px', border: '1px solid #d1d5db',
+                  borderRadius: '8px', fontSize: '14px', color: '#1f2937',
+                  outline: 'none', boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              style={{
+                width: '100%', padding: '12px',
+                backgroundColor: loading ? '#93c5fd' : '#1d4ed8',
+                color: 'white', border: 'none', borderRadius: '8px', fontSize: '15px',
+                fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer'
+              }}
+            >
+              {loading ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+
+          <div style={{ textAlign: 'center', marginTop: '20px' }}>
+            <a href="/register" style={{ color: '#2563eb', fontSize: '13px', textDecoration: 'none' }}>
+              Don't have an account? Register here
+            </a>
+          </div>
         </div>
 
-        {/* Error Message */}
-        {error && (
-          <div style={{
-            backgroundColor: '#fee2e2',
-            color: '#dc2626',
-            padding: '12px',
-            borderRadius: '8px',
-            marginBottom: '16px',
-            fontSize: '14px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
+        <div style={{
+          marginTop: '20px', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '10px',
+          padding: '16px', border: '1px solid rgba(255,255,255,0.15)'
+        }}>
+          <p style={{ color: '#94a3b8', fontSize: '12px', margin: '0 0 8px 0', fontWeight: '600', textTransform: 'uppercase' }}>
+            Demo Credentials
+          </p>
+          <p style={{ color: '#e2e8f0', fontSize: '13px', margin: '0 0 4px 0' }}>Email: disha2@test.com</p>
+          <p style={{ color: '#e2e8f0', fontSize: '13px', margin: '0 0 12px 0' }}>Password: Test@1234</p>
+          <button onClick={fillDemo} style={{
+            width: '100%', padding: '8px', backgroundColor: 'rgba(56,189,248,0.15)',
+            color: '#38bdf8', border: '1px solid rgba(56,189,248,0.3)',
+            borderRadius: '6px', fontSize: '13px', cursor: 'pointer', fontWeight: '500'
           }}>
-            ❌ {error}
-          </div>
-        )}
-
-        {/* Form */}
-        <form onSubmit={handleSubmit}>
-
-          {/* Email Field */}
-          <div style={{ marginBottom: '16px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Email Address
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@company.com"
-              required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box',
-                transition: 'border 0.2s'
-              }}
-              onFocus={e =>
-                e.target.style.border = '1px solid #1e40af'
-              }
-              onBlur={e =>
-                e.target.style.border = '1px solid #d1d5db'
-              }
-            />
-          </div>
-
-          {/* Password Field */}
-          <div style={{ marginBottom: '24px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box',
-                transition: 'border 0.2s'
-              }}
-              onFocus={e =>
-                e.target.style.border = '1px solid #1e40af'
-              }
-              onBlur={e =>
-                e.target.style.border = '1px solid #d1d5db'
-              }
-            />
-          </div>
-
-          {/* Login Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: '100%',
-              padding: '13px',
-              backgroundColor: loading
-                ? '#93c5fd'
-                : '#1e40af',
-              color: 'white',
-              border: 'none',
-              borderRadius: '8px',
-              fontSize: '16px',
-              fontWeight: '600',
-              cursor: loading
-                ? 'not-allowed'
-                : 'pointer',
-              transition: 'background 0.2s'
-            }}
-          >
-            {loading
-              ? '⏳ Signing in...'
-              : '🔐 Sign In'
-            }
+            Fill Demo Credentials
           </button>
-
-        </form>
-
-        {/* Divider */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          margin: '20px 0'
-        }}>
-          <div style={{
-            flex: 1,
-            height: '1px',
-            backgroundColor: '#e5e7eb'
-          }} />
-          <span style={{
-            fontSize: '12px',
-            color: '#9ca3af'
-          }}>
-            OR
-          </span>
-          <div style={{
-            flex: 1,
-            height: '1px',
-            backgroundColor: '#e5e7eb'
-          }} />
-        </div>
-
-        {/* Register Link */}
-        <p style={{
-          textAlign: 'center',
-          fontSize: '14px',
-          color: '#6b7280',
-          margin: 0
-        }}>
-          Don't have an account?{' '}
-          <Link
-            to="/register"
-            style={{
-              color: '#1e40af',
-              fontWeight: '600',
-              textDecoration: 'none'
-            }}
-          >
-            Register here →
-          </Link>
-        </p>
-
-        {/* Demo Credentials */}
-        <div style={{
-          marginTop: '20px',
-          padding: '12px',
-          backgroundColor: '#f0f9ff',
-          borderRadius: '8px',
-          border: '1px solid #bae6fd'
-        }}>
-          <p style={{
-            fontSize: '12px',
-            color: '#0369a1',
-            fontWeight: '600',
-            margin: '0 0 6px 0'
-          }}>
-            🧪 Demo Credentials:
-          </p>
-          <p style={{
-            fontSize: '12px',
-            color: '#0369a1',
-            margin: '2px 0'
-          }}>
-            Email: disha2@test.com
-          </p>
-          <p style={{
-            fontSize: '12px',
-            color: '#0369a1',
-            margin: '2px 0'
-          }}>
-            Password: Test@1234
-          </p>
         </div>
 
       </div>
     </div>
-  )
+  );
 }

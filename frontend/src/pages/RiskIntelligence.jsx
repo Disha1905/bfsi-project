@@ -1,143 +1,125 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { TrendingUp, ShieldCheck, AlertCircle, CheckCircle } from 'lucide-react';
 
-const RiskIntelligence = () => {
-  const [riskData, setRiskData] = useState(null);
+export default function RiskIntelligence() {
+  const [data, setData]       = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError]     = useState('');
 
   useEffect(() => {
-    const fetchRisk = async () => {
+    const load = async () => {
       try {
         const token = localStorage.getItem('token');
         const res = await axios.get('http://localhost:8000/api/v1/risk/dashboard', {
           headers: { Authorization: 'Bearer ' + token }
         });
-        setRiskData(res.data);
-        setLoading(false);
-      } catch (err) {
-        console.error('Risk API failed', err);
+        setData(res.data);
+      } catch (e) {
+        setError('Failed to load risk data.');
+      } finally {
         setLoading(false);
       }
     };
-    fetchRisk();
+    load();
   }, []);
 
-  if (loading) return (
-    <div style={{ padding: '24px' }}>
-      <p style={{ color: '#6b7280' }}>Calculating Risk Intelligence with XGBoost AI...</p>
-    </div>
-  );
+  const riskColor = (level) => level === 'HIGH' ? '#dc2626' : level === 'MEDIUM' ? '#d97706' : '#16a34a';
+  const riskBg    = (level) => level === 'HIGH' ? '#fef2f2' : level === 'MEDIUM' ? '#fffbeb' : '#f0fdf4';
+  const barColor  = (score) => score > 0.7 ? '#dc2626' : score > 0.4 ? '#f59e0b' : '#22c55e';
+  const trendLabel = (t) => t === 'increasing' ? 'Increasing' : t === 'decreasing' ? 'Decreasing' : 'Stable';
+  const trendColor = (t) => t === 'increasing' ? '#dc2626' : t === 'decreasing' ? '#16a34a' : '#64748b';
 
-  if (!riskData) return (
-    <div style={{ padding: '24px' }}>
-      <p style={{ color: '#dc2626' }}>Failed to load risk data.</p>
-    </div>
-  );
-
-  const { overall_risk, trend, categories } = riskData;
-
-  const riskColor = overall_risk.risk_level === 'LOW' ? '#16a34a' :
-                    overall_risk.risk_level === 'MEDIUM' ? '#d97706' : '#dc2626';
-  const riskBorder = overall_risk.risk_level === 'LOW' ? '#22c55e' :
-                     overall_risk.risk_level === 'MEDIUM' ? '#f59e0b' : '#ef4444';
+  const s = data?.summary;
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
-      <h1 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '8px', color: '#1f2937' }}>Risk Intelligence Dashboard</h1>
-      <p style={{ color: '#6b7280', marginBottom: '24px' }}>Powered by XGBoost + SHAP - real-time compliance risk scoring</p>
+    <div style={{ padding: '24px', backgroundColor: '#f8fafc', minHeight: '100vh' }}>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '32px' }}>
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', borderLeft: '4px solid ' + riskBorder, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
-              <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Overall Risk Level</p>
-              <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: riskColor }}>{overall_risk.risk_level}</h3>
-            </div>
-            <AlertCircle color={riskColor} size={32} />
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', borderLeft: '4px solid #3b82f6', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
-              <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Risk Score</p>
-              <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1f2937' }}>
-                {overall_risk.risk_score.toFixed(1)}<span style={{ fontSize: '18px', color: '#9ca3af' }}>/100</span>
-              </h3>
-            </div>
-            <ShieldCheck color="#3b82f6" size={32} />
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', borderLeft: '4px solid #8b5cf6', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
-              <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Risk Probability</p>
-              <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1f2937' }}>{(overall_risk.probability * 100).toFixed(1)}%</h3>
-            </div>
-            <TrendingUp color="#8b5cf6" size={32} />
-          </div>
-        </div>
+      <div style={{ marginBottom: '24px' }}>
+        <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1e293b' }}>Risk Intelligence</h1>
+        <p style={{ color: '#64748b', marginTop: '4px' }}>XGBoost-powered compliance risk scoring</p>
       </div>
 
-      <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '16px', marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <CheckCircle color="#16a34a" size={20} />
-        <p style={{ color: '#166534', fontWeight: '500' }}>{overall_risk.recommendation}</p>
-      </div>
+      {loading && <p style={{ color: '#64748b' }}>Loading risk data...</p>}
+      {error   && <p style={{ color: '#dc2626' }}>{error}</p>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '16px', color: '#1f2937' }}>AI Risk Factors (SHAP Analysis)</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {overall_risk.shap_factors.map((f, idx) => (
-              <div key={idx}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '4px' }}>
-                  <span style={{ fontWeight: '500', color: '#374151' }}>{f.factor}</span>
-                  <span style={{ color: f.direction === 'positive' ? '#16a34a' : '#dc2626' }}>
-                    {f.direction === 'positive' ? '?' : '?'} {f.impact.toFixed(1)}
+      {!loading && !error && data && s && (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '16px', marginBottom: '24px' }}>
+            {[
+              { label: 'Total Entities', value: s.total_entities, color: '#1d4ed8', border: '#3b82f6' },
+              { label: 'High Risk',      value: s.high_risk,      color: '#dc2626', border: '#ef4444' },
+              { label: 'Medium Risk',    value: s.medium_risk,    color: '#d97706', border: '#f59e0b' },
+              { label: 'Low Risk',       value: s.low_risk,       color: '#16a34a', border: '#22c55e' },
+            ].map((c, i) => (
+              <div key={i} style={{ backgroundColor: 'white', padding: '20px', borderRadius: '10px', borderLeft: '4px solid ' + c.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+                <p style={{ fontSize: '12px', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
+                <p style={{ fontSize: '32px', fontWeight: 'bold', color: c.color }}>{c.value}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+
+            <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+              <h2 style={{ fontSize: '16px', fontWeight: '600', color: '#1e293b', marginBottom: '16px' }}>Entity Risk Scores</h2>
+              {(data.top_risks || []).map((e, i) => (
+                <div key={i} style={{ marginBottom: '14px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '13px', fontWeight: '500', color: '#1e293b' }}>{e.entity}</span>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                      <span style={{ fontSize: '12px', color: '#64748b' }}>{(e.risk_score * 100).toFixed(0)}%</span>
+                      <span style={{ fontSize: '11px', fontWeight: '700', color: riskColor(e.risk_level), backgroundColor: riskBg(e.risk_level), padding: '1px 8px', borderRadius: '8px' }}>
+                        {e.risk_level}
+                      </span>
+                    </div>
+                  </div>
+                  <div style={{ backgroundColor: '#f1f5f9', borderRadius: '4px', height: '6px' }}>
+                    <div style={{ width: (e.risk_score * 100) + '%', height: '6px', backgroundColor: barColor(e.risk_score), borderRadius: '4px' }} />
+                  </div>
+                  <p style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>{e.primary_factor}</p>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+              <h2 style={{ fontSize: '16px', fontWeight: '600', color: '#1e293b', marginBottom: '16px' }}>Risk Categories</h2>
+              {(data.risk_categories || []).map((cat, i) => (
+                <div key={i} style={{ marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '13px', color: '#334155' }}>{cat.category}</span>
+                    <span style={{ fontSize: '12px', fontWeight: '600', color: barColor(cat.score) }}>
+                      {(cat.score * 100).toFixed(0)}%
+                    </span>
+                  </div>
+                  <div style={{ backgroundColor: '#f1f5f9', borderRadius: '4px', height: '8px' }}>
+                    <div style={{ width: (cat.score * 100) + '%', height: '8px', backgroundColor: barColor(cat.score), borderRadius: '4px' }} />
+                  </div>
+                  <p style={{ fontSize: '11px', color: trendColor(cat.trend), marginTop: '2px' }}>
+                    {trendLabel(cat.trend)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: '600', color: '#1e293b', marginBottom: '16px' }}>Monthly Risk Trend</h2>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end', height: '120px' }}>
+              {(data.monthly_trend || []).map((m, i) => (
+                <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ fontSize: '11px', color: barColor(m.avg_score), fontWeight: '600' }}>
+                    {(m.avg_score * 100).toFixed(0)}%
+                  </span>
+                  <div style={{ width: '100%', backgroundColor: barColor(m.avg_score), borderRadius: '4px 4px 0 0', height: (m.avg_score * 140) + 'px' }} />
+                  <span style={{ fontSize: '10px', color: '#94a3b8', textAlign: 'center' }}>
+                    {m.month.split(' ')[0]}
                   </span>
                 </div>
-                <div style={{ width: '100%', backgroundColor: '#e5e7eb', borderRadius: '9999px', height: '8px' }}>
-                  <div style={{ height: '8px', borderRadius: '9999px', backgroundColor: f.direction === 'positive' ? '#22c55e' : '#ef4444', width: ((f.impact / 15) * 100) + '%' }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '16px', color: '#1f2937' }}>Compliance Category Scores</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {categories.map((cat, idx) => (
-              <div key={idx}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '4px' }}>
-                  <span style={{ fontWeight: '500', color: '#374151' }}>{cat.name}</span>
-                  <span style={{ fontWeight: 'bold', color: '#1f2937' }}>{cat.score}%</span>
-                </div>
-                <div style={{ width: '100%', backgroundColor: '#e5e7eb', borderRadius: '9999px', height: '10px' }}>
-                  <div style={{ height: '10px', borderRadius: '9999px', backgroundColor: cat.score >= 75 ? '#22c55e' : cat.score >= 60 ? '#f59e0b' : '#ef4444', width: cat.score + '%' }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', marginTop: '24px' }}>
-        <h2 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '16px', color: '#1f2937' }}>7-Day Risk Score Trend</h2>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', height: '96px' }}>
-          {trend.map((val, idx) => (
-            <div key={idx} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
-              <span style={{ fontSize: '12px', color: '#4b5563', marginBottom: '4px' }}>{val}</span>
-              <div style={{ width: '100%', backgroundColor: '#3b82f6', borderRadius: '4px 4px 0 0', height: val + '%' }} />
-              <span style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>D{idx + 1}</span>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
-};
-
-export default RiskIntelligence;
+}
