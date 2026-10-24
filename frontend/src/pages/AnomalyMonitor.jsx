@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { ShieldAlert, CheckCircle, AlertTriangle } from 'lucide-react';
+import { ShieldAlert, CheckCircle } from 'lucide-react';
 
 const AnomalyMonitor = () => {
   const [transactions, setTransactions] = useState([]);
@@ -13,7 +13,7 @@ const AnomalyMonitor = () => {
       try {
         const token = localStorage.getItem('token');
         const res = await axios.get('http://localhost:8000/api/v1/transactions/scored', {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: { Authorization: 'Bearer ' + token }
         });
         const data = res.data;
         setTransactions(data);
@@ -24,8 +24,8 @@ const AnomalyMonitor = () => {
         });
         setLoading(false);
       } catch (err) {
-        console.error("Failed to fetch anomalies", err);
-        setError("Could not load transaction data.");
+        console.error('Failed to fetch anomalies', err);
+        setError('Could not load transaction data.');
         setLoading(false);
       }
     };
@@ -33,82 +33,77 @@ const AnomalyMonitor = () => {
   }, []);
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-2">AI Anomaly Monitor</h1>
-      <p className="text-gray-500 mb-6">Powered by Isolation Forest — real-time transaction analysis</p>
+    <div style={{ padding: '24px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
+      <h1 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '8px', color: '#1f2937' }}>AI Anomaly Monitor</h1>
+      <p style={{ color: '#6b7280', marginBottom: '24px' }}>Powered by Isolation Forest - real-time transaction analysis</p>
 
-      {/* Stats Row */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-blue-500">
-          <p className="text-sm text-gray-500">Total Transactions</p>
-          <p className="text-3xl font-bold">{stats.total}</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
+        <div style={{ backgroundColor: 'white', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #3b82f6', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+          <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Total Transactions</p>
+          <p style={{ fontSize: '32px', fontWeight: 'bold', color: '#1f2937' }}>{stats.total}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
-          <p className="text-sm text-gray-500">Anomalies Detected</p>
-          <p className="text-3xl font-bold text-red-600">{stats.anomalies}</p>
+        <div style={{ backgroundColor: 'white', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #ef4444', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+          <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Anomalies Detected</p>
+          <p style={{ fontSize: '32px', fontWeight: 'bold', color: '#dc2626' }}>{stats.anomalies}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
-          <p className="text-sm text-gray-500">Safe Transactions</p>
-          <p className="text-3xl font-bold text-green-600">{stats.safe}</p>
+        <div style={{ backgroundColor: 'white', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #22c55e', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+          <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Safe Transactions</p>
+          <p style={{ fontSize: '32px', fontWeight: 'bold', color: '#16a34a' }}>{stats.safe}</p>
         </div>
       </div>
 
-      {/* Table */}
       {loading ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500 animate-pulse">Analyzing transactions with AI...</p>
+        <div style={{ textAlign: 'center', padding: '48px', backgroundColor: 'white', borderRadius: '8px' }}>
+          <p style={{ color: '#6b7280' }}>Analyzing transactions with AI...</p>
         </div>
       ) : error ? (
-        <div className="bg-red-50 border border-red-200 p-4 rounded-lg text-red-700">{error}</div>
+        <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', padding: '16px', borderRadius: '8px', color: '#dc2626' }}>{error}</div>
       ) : (
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <table className="min-w-full">
-            <thead className="bg-gray-50">
+        <div style={{ backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', overflow: 'hidden' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead style={{ backgroundColor: '#f9fafb' }}>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount (₹)</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">AI Score</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Risk Flags</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>ID</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Amount</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Type</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>AI Score</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Status</th>
+                <th style={{ padding: '12px 24px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Risk Flags</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
-              {transactions.map((tx) => (
-                <tr key={tx.id} className={tx.is_anomaly ? 'bg-red-50' : ''}>
-                  <td className="px-6 py-4 font-medium">#{tx.id}</td>
-                  <td className="px-6 py-4">₹{tx.amount.toLocaleString('en-IN')}</td>
-                  <td className="px-6 py-4">
-                    <span className="px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-800">
+            <tbody>
+              {transactions.map((tx, idx) => (
+                <tr key={tx.id} style={{ backgroundColor: tx.is_anomaly ? '#fef2f2' : 'white', borderTop: '1px solid #e5e7eb' }}>
+                  <td style={{ padding: '16px 24px', fontWeight: '500', color: '#1f2937' }}>#{tx.id}</td>
+                  <td style={{ padding: '16px 24px', color: '#374151' }}>Rs.{tx.amount.toLocaleString('en-IN')}</td>
+                  <td style={{ padding: '16px 24px' }}>
+                    <span style={{ backgroundColor: '#dbeafe', color: '#1d4ed8', padding: '2px 8px', borderRadius: '4px', fontSize: '12px', fontWeight: '600' }}>
                       {tx.transaction_type}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-24 bg-gray-200 rounded-full h-2">
-                        <div
-                          className={`h-2 rounded-full ${tx.anomaly_score > 0.8 ? 'bg-red-500' : 'bg-green-500'}`}
-                          style={{ width: `${tx.anomaly_score * 100}%` }}
-                        />
+                  <td style={{ padding: '16px 24px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ width: '96px', backgroundColor: '#e5e7eb', borderRadius: '9999px', height: '8px' }}>
+                        <div style={{ height: '8px', borderRadius: '9999px', backgroundColor: tx.anomaly_score > 0.8 ? '#ef4444' : '#22c55e', width: (tx.anomaly_score * 100) + '%' }} />
                       </div>
-                      <span className="text-sm">{(tx.anomaly_score * 100).toFixed(0)}%</span>
+                      <span style={{ fontSize: '14px', color: '#4b5563' }}>{(tx.anomaly_score * 100).toFixed(0)}%</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
+                  <td style={{ padding: '16px 24px' }}>
                     {tx.is_anomaly ? (
-                      <span className="flex items-center gap-1 text-red-600 font-semibold">
-                        <ShieldAlert size={16}/> Anomaly
+                      <span style={{ color: '#dc2626', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <ShieldAlert size={16} /> Anomaly
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 text-green-600 font-semibold">
-                        <CheckCircle size={16}/> Safe
+                      <span style={{ color: '#16a34a', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <CheckCircle size={16} /> Safe
                       </span>
                     )}
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex flex-wrap gap-1">
+                  <td style={{ padding: '16px 24px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                       {tx.explanations.map((exp, i) => (
-                        <span key={i} className="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">
+                        <span key={i} style={{ fontSize: '11px', backgroundColor: '#fef9c3', color: '#92400e', padding: '2px 6px', borderRadius: '4px' }}>
                           {exp}
                         </span>
                       ))}
