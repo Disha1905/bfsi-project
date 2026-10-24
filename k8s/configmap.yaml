@@ -2,6 +2,11 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: bfsi-config
+  namespace: bfsi-compliance
 data:
-  OLLAMA_URL: 'http://ollama:11434'
-  NODE_ENV: 'production'
+  POSTGRES_DB: bfsi_db
+  POSTGRES_USER: bfsi_user
+  MONGODB_URI: mongodb://mongo:27017/bfsi_compliance
+  REDIS_URL: redis://redis:6379
+  OLLAMA_URL: http://ollama:11434
+  PORT: "4000"

@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-backend
+  namespace: bfsi-compliance
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-backend
+  template:
+    metadata:
+      labels:
+        app: fastapi-backend
+    spec:
+      containers:
+      - name: fastapi-backend
+        image: bfsi-fastapi:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: postgresql://bfsi_user:password@postgres:5432/bfsi_db
+        - name: MONGODB_URI
+          value: mongodb://mongo:27017/bfsi_compliance
+        - name: REDIS_URL
+          value: redis://redis:6379
+        - name: JWT_SECRET
+          value: change-this-secret
+        - name: OLLAMA_URL
+          value: http://ollama:11434
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-backend
+  namespace: bfsi-compliance
+spec:
+  selector:
+    app: fastapi-backend
+  ports:
+  - port: 8000
+    targetPort: 8000
+  type: ClusterIP

@@ -1,464 +1,144 @@
-import { useAuth } from '../context/AuthContext'
-import Navbar from '../components/common/Navbar'
-import Sidebar from '../components/common/Sidebar'
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
 
-export default function Dashboard() {
-  const { user } = useAuth()
+const Dashboard = () => {
+  const { user } = useAuth();
+  const [stats, setStats] = useState(null);
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const kpis = [
-    { title: 'Compliance Score',
-      value: '78%', icon: '✅',
-      bg: '#f0fdf4', color: '#16a34a' },
-    { title: 'Open Obligations',
-      value: '12', icon: '📋',
-      bg: '#fff7ed', color: '#ea580c' },
-    { title: 'New Circulars',
-      value: '5', icon: '📄',
-      bg: '#eff6ff', color: '#1e40af' },
-    { title: 'Risk Level',
-      value: 'Medium', icon: '⚠️',
-      bg: '#fff7ed', color: '#ea580c' },
-  ]
+  useEffect(() => {
+    const fetchAll = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const headers = { Authorization: 'Bearer ' + token };
 
-  const deadlines = [
-    { title: 'KYC Audit Report',
-      date: '2026-09-05',
-      days: 3, type: 'SEBI' },
-    { title: 'AML Certificate',
-      date: '2026-09-08',
-      days: 6, type: 'RBI' },
-    { title: 'Risk Assessment',
-      date: '2026-09-15',
-      days: 13, type: 'IRDAI' },
-    { title: 'Annual Report',
-      date: '2026-09-30',
-      days: 28, type: 'SEBI' },
-  ]
+        const [statsRes, tasksRes] = await Promise.all([
+          axios.get('http://localhost:8000/api/v1/dashboard/stats', { headers }),
+          axios.get('http://localhost:8000/api/v1/tasks', { headers })
+        ]);
 
-  const circulars = [
-    { reg: 'RBI',
-      title: 'Updated KYC Guidelines',
-      date: '01 Sep 2026',
-      sev: 'High',
-      color: '#dc2626' },
-    { reg: 'SEBI',
-      title: 'New Disclosure Requirements',
-      date: '30 Aug 2026',
-      sev: 'Medium',
-      color: '#ca8a04' },
-    { reg: 'IRDAI',
-      title: 'Insurance Compliance Update',
-      date: '28 Aug 2026',
-      sev: 'Low',
-      color: '#16a34a' },
-  ]
+        setStats(statsRes.data);
+        setTasks(tasksRes.data.slice(0, 5));
+        setLoading(false);
+      } catch (err) {
+        console.error('Dashboard load failed', err);
+        setLoading(false);
+      }
+    };
+    fetchAll();
+  }, []);
 
-  const tasks = [
-    { label: 'KYC Compliance',
-      value: 80, color: '#16a34a' },
-    { label: 'AML Reporting',
-      value: 60, color: '#ca8a04' },
-    { label: 'Risk Assessment',
-      value: 45, color: '#ea580c' },
-    { label: 'Audit Preparation',
-      value: 90, color: '#1e40af' },
-  ]
+  const cards = stats ? [
+    { label: 'Total Tasks', value: stats.total_tasks ?? 0, color: '#3b82f6', border: '#2563eb' },
+    { label: 'Pending Tasks', value: stats.pending_tasks ?? 0, color: '#f59e0b', border: '#d97706' },
+    { label: 'Overdue Tasks', value: stats.overdue_tasks ?? 0, color: '#ef4444', border: '#dc2626' },
+    { label: 'Completed Tasks', value: stats.completed_tasks ?? 0, color: '#22c55e', border: '#16a34a' },
+    { label: 'Total Transactions', value: stats.total_transactions ?? 0, color: '#8b5cf6', border: '#7c3aed' },
+    { label: 'Anomalies Detected', value: stats.anomaly_count ?? 0, color: '#ec4899', border: '#db2777' },
+  ] : [];
+
+  const priorityColor = (p) => {
+    if (p === 'high') return '#dc2626';
+    if (p === 'medium') return '#d97706';
+    return '#16a34a';
+  };
+
+  const statusColor = (s) => {
+    if (s === 'completed') return { bg: '#dcfce7', text: '#166534' };
+    if (s === 'in_progress') return { bg: '#dbeafe', text: '#1d4ed8' };
+    if (s === 'overdue') return { bg: '#fef2f2', text: '#dc2626' };
+    return { bg: '#f3f4f6', text: '#374151' };
+  };
 
   return (
-    <div style={{ display: 'flex' }}>
+    <div style={{ padding: '24px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
 
-      {/* Sidebar */}
-      <Sidebar />
+      {/* Header */}
+      <div style={{ marginBottom: '24px' }}>
+        <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1f2937' }}>
+          Welcome back, {user?.email?.split('@')[0]} ??
+        </h1>
+        <p style={{ color: '#6b7280', marginTop: '4px' }}>
+          {new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+        </p>
+      </div>
 
-      {/* Main */}
-      <div style={{
-        marginLeft: '240px',
-        flex: 1,
-        minHeight: '100vh',
-        backgroundColor: '#f9fafb'
-      }}>
-
-        <Navbar title="Dashboard" />
-
-        <div style={{ padding: '24px' }}>
-
-          {/* Welcome */}
-          <div style={{ marginBottom: '24px' }}>
-            <h2 style={{
-              fontSize: '20px',
-              fontWeight: 'bold',
-              color: '#1f2937',
-              margin: 0
-            }}>
-              Welcome back, {user?.name}! 👋
-            </h2>
-            <p style={{
-              color: '#6b7280',
-              fontSize: '14px',
-              margin: '4px 0 0 0'
-            }}>
-              Your compliance overview for today
-            </p>
-          </div>
-
-          {/* KPI Cards */}
-          <div style={{
-            display: 'flex',
-            gap: '16px',
-            marginBottom: '24px',
-            flexWrap: 'wrap'
-          }}>
-            {kpis.map((k, i) => (
-              <div key={i} style={{
-                backgroundColor: k.bg,
-                borderRadius: '12px',
-                padding: '20px',
-                flex: 1,
-                minWidth: '180px',
-                border: '1px solid #e5e7eb'
-              }}>
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between'
-                }}>
-                  <div>
-                    <p style={{
-                      fontSize: '13px',
-                      color: '#6b7280',
-                      margin: '0 0 8px 0'
-                    }}>
-                      {k.title}
-                    </p>
-                    <p style={{
-                      fontSize: '26px',
-                      fontWeight: 'bold',
-                      color: k.color,
-                      margin: 0
-                    }}>
-                      {k.value}
-                    </p>
-                  </div>
-                  <span style={{
-                    fontSize: '30px'
-                  }}>
-                    {k.icon}
-                  </span>
-                </div>
+      {/* KPI Cards */}
+      {loading ? (
+        <p style={{ color: '#6b7280' }}>Loading dashboard data...</p>
+      ) : (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
+            {cards.map((card, idx) => (
+              <div key={idx} style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', borderLeft: '4px solid ' + card.border, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+                <p style={{ fontSize: '12px', color: '#6b7280', textTransform: 'uppercase', marginBottom: '8px' }}>{card.label}</p>
+                <p style={{ fontSize: '36px', fontWeight: 'bold', color: card.color }}>{card.value}</p>
               </div>
             ))}
           </div>
 
-          {/* Middle Row */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 2fr',
-            gap: '16px',
-            marginBottom: '24px'
-          }}>
-
-            {/* Risk Score */}
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: '12px',
-              padding: '20px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <h3 style={{
-                fontSize: '15px',
-                fontWeight: '600',
-                color: '#1f2937',
-                margin: '0 0 16px 0'
-              }}>
-                ⚠️ Risk Score
-              </h3>
-              <div style={{
-                textAlign: 'center',
-                padding: '10px'
-              }}>
-                <div style={{
-                  width: '130px',
-                  height: '130px',
-                  borderRadius: '50%',
-                  border: '12px solid #ea580c',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto'
-                }}>
-                  <span style={{
-                    fontSize: '30px',
-                    fontWeight: 'bold',
-                    color: '#ea580c'
-                  }}>
-                    45
-                  </span>
-                  <span style={{
-                    fontSize: '12px',
-                    color: '#6b7280'
-                  }}>
-                    /100
-                  </span>
-                </div>
-                <p style={{
-                  marginTop: '12px',
-                  fontWeight: '600',
-                  color: '#ea580c'
-                }}>
-                  Medium Risk
-                </p>
-              </div>
-              <div style={{
-                padding: '12px',
-                backgroundColor: '#fff7ed',
-                borderRadius: '8px',
-                marginTop: '8px'
-              }}>
-                <p style={{
-                  fontSize: '12px',
-                  color: '#ea580c',
-                  margin: '0 0 4px 0',
-                  fontWeight: '600'
-                }}>
-                  Top Risk Factor:
-                </p>
-                <p style={{
-                  fontSize: '13px',
-                  color: '#1f2937',
-                  margin: 0
-                }}>
-                  3 overdue deadlines
-                </p>
-              </div>
+          {/* Recent Tasks */}
+          <div style={{ backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', padding: '24px', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: '18px', fontWeight: '600', color: '#1f2937' }}>Recent Compliance Tasks</h2>
+              <a href="/tasks" style={{ color: '#2563eb', fontSize: '14px', textDecoration: 'none' }}>View All ?</a>
             </div>
-
-            {/* Deadlines */}
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: '12px',
-              padding: '20px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <h3 style={{
-                fontSize: '15px',
-                fontWeight: '600',
-                color: '#1f2937',
-                margin: '0 0 16px 0'
-              }}>
-                📅 Upcoming Deadlines
-              </h3>
-              {deadlines.map((d, i) => {
-                const c = d.days <= 3
-                  ? '#dc2626'
-                  : d.days <= 7
-                  ? '#ea580c'
-                  : '#ca8a04'
-                return (
-                  <div key={i} style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '12px 0',
-                    borderBottom: '1px solid #f3f4f6'
-                  }}>
-                    <div>
-                      <p style={{
-                        fontSize: '14px',
-                        fontWeight: '500',
-                        color: '#1f2937',
-                        margin: 0
-                      }}>
-                        {d.title}
-                      </p>
-                      <p style={{
-                        fontSize: '12px',
-                        color: '#6b7280',
-                        margin: '2px 0 0 0'
-                      }}>
-                        {d.type} • {d.date}
-                      </p>
-                    </div>
-                    <span style={{
-                      backgroundColor: c + '20',
-                      color: c,
-                      padding: '4px 10px',
-                      borderRadius: '20px',
-                      fontSize: '12px',
-                      fontWeight: '600'
-                    }}>
-                      {d.days}d left
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+            {tasks.length === 0 ? (
+              <p style={{ color: '#6b7280' }}>No tasks found.</p>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #e5e7eb' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Task</th>
+                    <th style={{ padding: '8px 12px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Priority</th>
+                    <th style={{ padding: '8px 12px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Status</th>
+                    <th style={{ padding: '8px 12px', textAlign: 'left', fontSize: '12px', color: '#6b7280', textTransform: 'uppercase' }}>Due Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tasks.map((task) => (
+                    <tr key={task.id} style={{ borderBottom: '1px solid #f3f4f6' }}>
+                      <td style={{ padding: '12px', color: '#1f2937', fontWeight: '500' }}>{task.title}</td>
+                      <td style={{ padding: '12px' }}>
+                        <span style={{ color: priorityColor(task.priority), fontWeight: '600', textTransform: 'capitalize' }}>
+                          {task.priority}
+                        </span>
+                      </td>
+                      <td style={{ padding: '12px' }}>
+                        <span style={{ backgroundColor: statusColor(task.status).bg, color: statusColor(task.status).text, padding: '2px 10px', borderRadius: '9999px', fontSize: '12px', fontWeight: '600', textTransform: 'capitalize' }}>
+                          {task.status?.replace('_', ' ')}
+                        </span>
+                      </td>
+                      <td style={{ padding: '12px', color: '#6b7280', fontSize: '14px' }}>
+                        {task.due_date ? new Date(task.due_date).toLocaleDateString('en-IN') : 'N/A'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
 
-          {/* Bottom Row */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '16px'
-          }}>
-
-            {/* Circulars */}
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: '12px',
-              padding: '20px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <h3 style={{
-                fontSize: '15px',
-                fontWeight: '600',
-                color: '#1f2937',
-                margin: '0 0 16px 0'
-              }}>
-                📄 Latest Circulars
-              </h3>
-              {circulars.map((c, i) => (
-                <div key={i} style={{
-                  padding: '12px 0',
-                  borderBottom: '1px solid #f3f4f6'
-                }}>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginBottom: '4px'
-                  }}>
-                    <span style={{
-                      backgroundColor: '#eff6ff',
-                      color: '#1e40af',
-                      padding: '2px 8px',
-                      borderRadius: '4px',
-                      fontSize: '11px',
-                      fontWeight: '600'
-                    }}>
-                      {c.reg}
-                    </span>
-                    <span style={{
-                      color: c.color,
-                      fontSize: '11px',
-                      fontWeight: '600'
-                    }}>
-                      {c.sev}
-                    </span>
-                  </div>
-                  <p style={{
-                    fontSize: '13px',
-                    color: '#1f2937',
-                    margin: '4px 0 2px 0',
-                    fontWeight: '500'
-                  }}>
-                    {c.title}
-                  </p>
-                  <p style={{
-                    fontSize: '11px',
-                    color: '#9ca3af',
-                    margin: 0
-                  }}>
-                    {c.date}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Task Progress */}
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: '12px',
-              padding: '20px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <h3 style={{
-                fontSize: '15px',
-                fontWeight: '600',
-                color: '#1f2937',
-                margin: '0 0 16px 0'
-              }}>
-                ✅ Task Progress
-              </h3>
-              {tasks.map((t, i) => (
-                <div key={i} style={{
-                  marginBottom: '16px'
-                }}>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginBottom: '6px'
-                  }}>
-                    <span style={{
-                      fontSize: '13px',
-                      color: '#374151'
-                    }}>
-                      {t.label}
-                    </span>
-                    <span style={{
-                      fontSize: '13px',
-                      fontWeight: '600',
-                      color: t.color
-                    }}>
-                      {t.value}%
-                    </span>
-                  </div>
-                  <div style={{
-                    height: '8px',
-                    backgroundColor: '#f3f4f6',
-                    borderRadius: '4px',
-                    overflow: 'hidden'
-                  }}>
-                    <div style={{
-                      height: '100%',
-                      width: `${t.value}%`,
-                      backgroundColor: t.color,
-                      borderRadius: '4px'
-                    }} />
-                  </div>
-                </div>
-              ))}
-
-              {/* Summary */}
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-around',
-                padding: '12px',
-                backgroundColor: '#f9fafb',
-                borderRadius: '8px',
-                marginTop: '8px'
-              }}>
-                {[
-                  { n: '8', l: 'Done',
-                    c: '#16a34a' },
-                  { n: '4', l: 'In Progress',
-                    c: '#ca8a04' },
-                  { n: '3', l: 'Overdue',
-                    c: '#dc2626' },
-                ].map((s, i) => (
-                  <div key={i} style={{
-                    textAlign: 'center'
-                  }}>
-                    <p style={{
-                      fontSize: '22px',
-                      fontWeight: 'bold',
-                      color: s.c,
-                      margin: 0
-                    }}>
-                      {s.n}
-                    </p>
-                    <p style={{
-                      fontSize: '11px',
-                      color: '#6b7280',
-                      margin: '2px 0 0 0'
-                    }}>
-                      {s.l}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Quick Links */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+            {[
+              { label: 'AI Chat Q&A', href: '/chat', color: '#2563eb', desc: 'Ask compliance questions' },
+              { label: 'Anomaly Monitor', href: '/anomaly', color: '#dc2626', desc: 'View flagged transactions' },
+              { label: 'Risk Dashboard', href: '/risk', color: '#7c3aed', desc: 'XGBoost risk scores' },
+              { label: 'Circulars', href: '/circulars', color: '#059669', desc: 'RBI, SEBI, IRDAI updates' },
+            ].map((link, idx) => (
+              <a key={idx} href={link.href} style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', textDecoration: 'none', borderTop: '3px solid ' + link.color, display: 'block' }}>
+                <p style={{ fontWeight: '600', color: link.color, marginBottom: '4px' }}>{link.label}</p>
+                <p style={{ fontSize: '13px', color: '#6b7280' }}>{link.desc}</p>
+              </a>
+            ))}
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
-  )
-}
+  );
+};
+
+export default Dashboard;
