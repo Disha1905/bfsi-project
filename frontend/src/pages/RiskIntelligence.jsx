@@ -1,112 +1,124 @@
-﻿import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-
-const riskColor = (l) => l === 'HIGH' ? '#dc2626' : l === 'MEDIUM' ? '#d97706' : '#16a34a';
-const riskBg    = (l) => l === 'HIGH' ? '#fef2f2' : l === 'MEDIUM' ? '#fffbeb' : '#f0fdf4';
-const barColor  = (s) => s > 0.7 ? '#dc2626' : s > 0.4 ? '#f59e0b' : '#22c55e';
+﻿import { useState, useEffect, useCallback } from 'react';
+import { api } from '../utils/api';
 
 export default function RiskIntelligence() {
-  const [data, setData]       = useState(null);
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState('');
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:8000/api/v1/risk/dashboard', {
-          headers: { Authorization: 'Bearer ' + token }
-        });
-        setData(res.data);
-      } catch (e) {
-        setError('Failed to load risk data.');
-      } finally {
-        setLoading(false);
-      }
-    })();
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const res = await api.get('/api/v1/risk/dashboard');
+      setData(res.data);
+    } catch (e) {
+      setError('Failed to load risk data. Please try again.');
+    }
+    setLoading(false);
   }, []);
 
-  const s = data && data.summary;
+  useEffect(() => { load(); }, [load]);
+
+  const page = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
+  const statCard = { background: '#fff', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
+  const card = { background: '#fff', borderRadius: '14px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', marginBottom: '20px' };
+  const riskColor = { HIGH: '#ef4444', MEDIUM: '#f59e0b', LOW: '#10b981' };
+
+  if (loading) return <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ fontSize: '18px', color: '#64748b' }}>Loading risk data...</div></div>;
+
+  if (error) return (
+    <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ background: '#fff', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
+        <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600' }}>Retry</button>
+      </div>
+    </div>
+  );
+
+  const summary = data?.summary || {};
+  const topRisks = data?.top_risks || [];
+  const categories = data?.risk_categories || [];
+  const trend = data?.monthly_trend || [];
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' }}>
-      <div style={{ marginBottom: '24px' }}>
-        <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>Risk Intelligence</h1>
-        <p style={{ color: '#64748b', marginTop: '4px' }}>XGBoost-powered compliance risk scoring</p>
+    <div style={page}>
+      <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>Risk Intelligence</h1>
+          <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>XGBoost-powered risk scoring for BFSI entities</p>
+        </div>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600', fontSize: '13px' }}>Refresh</button>
       </div>
 
-      {loading && <p style={{ color: '#64748b' }}>Loading risk data...</p>}
-      {error   && <p style={{ color: '#dc2626' }}>{error}</p>}
+      <div style={statsRow}>
+        {[
+          { label: 'Total Entities', value: summary.total_entities || 0, color: '#3b82f6' },
+          { label: 'High Risk', value: summary.high_risk || 0, color: '#ef4444' },
+          { label: 'Medium Risk', value: summary.medium_risk || 0, color: '#f59e0b' },
+          { label: 'Low Risk', value: summary.low_risk || 0, color: '#10b981' },
+        ].map((s, i) => (
+          <div key={i} style={statCard}>
+            <div style={{ fontSize: '30px', fontWeight: '700', color: s.color }}>{s.value}</div>
+            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
 
-      {!loading && !error && data && s && (
-        <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '16px', marginBottom: '24px' }}>
-            {[
-              { label: 'Total Entities', value: s.total_entities, color: '#1d4ed8', border: '#3b82f6' },
-              { label: 'High Risk',      value: s.high_risk,      color: '#dc2626', border: '#ef4444' },
-              { label: 'Medium Risk',    value: s.medium_risk,    color: '#d97706', border: '#f59e0b' },
-              { label: 'Low Risk',       value: s.low_risk,       color: '#16a34a', border: '#22c55e' },
-            ].map((c, i) => (
-              <div key={i} style={{ backgroundColor: 'white', padding: '20px', borderRadius: '10px', borderLeft: '4px solid ' + c.border, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
-                <p style={{ fontSize: '12px', color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
-                <p style={{ fontSize: '32px', fontWeight: 'bold', color: c.color, margin: 0 }}>{c.value}</p>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+        <div style={card}>
+          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#1e293b', margin: '0 0 18px 0' }}>Top Risk Entities</h2>
+          {topRisks.map((entity, i) => (
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #f1f5f9' }}>
+              <div>
+                <div style={{ fontWeight: '600', fontSize: '14px', color: '#1e293b' }}>{entity.name}</div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>{entity.type}</div>
               </div>
-            ))}
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
-            <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
-              <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#1e293b', marginBottom: '16px' }}>Entity Risk Scores</h2>
-              {(data.top_risks || []).map((e, i) => (
-                <div key={i} style={{ marginBottom: '14px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 500, color: '#1e293b' }}>{e.entity}</span>
-                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                      <span style={{ fontSize: '12px', color: '#64748b' }}>{(e.risk_score * 100).toFixed(0)}%</span>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: riskColor(e.risk_level), backgroundColor: riskBg(e.risk_level), padding: '1px 8px', borderRadius: '8px' }}>{e.risk_level}</span>
-                    </div>
-                  </div>
-                  <div style={{ backgroundColor: '#f1f5f9', borderRadius: '4px', height: '6px' }}>
-                    <div style={{ width: (e.risk_score * 100) + '%', height: '6px', backgroundColor: barColor(e.risk_score), borderRadius: '4px' }} />
-                  </div>
-                  <p style={{ fontSize: '11px', color: '#94a3b8', margin: '2px 0 0' }}>{e.primary_factor}</p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontSize: '16px', fontWeight: '700', color: riskColor[entity.risk_level] || '#64748b' }}>{entity.risk_score}</div>
+                  <div style={{ fontSize: '11px', color: '#94a3b8' }}>score</div>
                 </div>
-              ))}
+                <span style={{ background: (riskColor[entity.risk_level] || '#64748b') + '20', color: riskColor[entity.risk_level] || '#64748b', padding: '4px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>{entity.risk_level}</span>
+              </div>
             </div>
+          ))}
+        </div>
 
-            <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
-              <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#1e293b', marginBottom: '16px' }}>Risk Categories</h2>
-              {(data.risk_categories || []).map((cat, i) => (
-                <div key={i} style={{ marginBottom: '14px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '13px', color: '#334155' }}>{cat.category}</span>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: barColor(cat.score) }}>{(cat.score * 100).toFixed(0)}%</span>
-                  </div>
-                  <div style={{ backgroundColor: '#f1f5f9', borderRadius: '4px', height: '8px' }}>
-                    <div style={{ width: (cat.score * 100) + '%', height: '8px', backgroundColor: barColor(cat.score), borderRadius: '4px' }} />
-                  </div>
-                  <p style={{ fontSize: '11px', marginTop: '2px', color: cat.trend === 'increasing' ? '#dc2626' : cat.trend === 'decreasing' ? '#16a34a' : '#64748b' }}>
-                    {cat.trend === 'increasing' ? 'Increasing' : cat.trend === 'decreasing' ? 'Decreasing' : 'Stable'}
-                  </p>
-                </div>
-              ))}
+        <div style={card}>
+          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#1e293b', margin: '0 0 18px 0' }}>Risk by Category</h2>
+          {categories.map((cat, i) => (
+            <div key={i} style={{ marginBottom: '14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#475569', marginBottom: '5px' }}>
+                <span style={{ fontWeight: '600' }}>{cat.category}</span>
+                <span>{cat.count} entities</span>
+              </div>
+              <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px' }}>
+                <div style={{ width: (cat.percentage || 0) + '%', height: '100%', background: '#3b82f6', borderRadius: '4px', transition: 'width 0.5s' }} />
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
 
-          <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}>
-            <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#1e293b', marginBottom: '16px' }}>Monthly Risk Trend</h2>
-            <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end', height: '120px' }}>
-              {(data.monthly_trend || []).map((m, i) => (
-                <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: barColor(m.avg_score), fontWeight: 600 }}>{(m.avg_score * 100).toFixed(0)}%</span>
-                  <div style={{ width: '100%', backgroundColor: barColor(m.avg_score), borderRadius: '4px 4px 0 0', height: (m.avg_score * 140) + 'px' }} />
-                  <span style={{ fontSize: '10px', color: '#94a3b8', textAlign: 'center' }}>{m.month.split(' ')[0]}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </>
-      )}
+      <div style={card}>
+        <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#1e293b', margin: '0 0 18px 0' }}>Monthly Risk Trend</h2>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end', height: '120px' }}>
+          {trend.map((month, i) => {
+            const maxVal = Math.max(...trend.map(t => t.high + t.medium + t.low), 1);
+            const total = (month.high || 0) + (month.medium || 0) + (month.low || 0);
+            const barH = Math.round((total / maxVal) * 100);
+            return (
+              <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>{total}</div>
+                <div style={{ width: '100%', height: barH + 'px', background: '#3b82f6', borderRadius: '4px 4px 0 0', minHeight: '4px', transition: 'height 0.5s' }} />
+                <div style={{ fontSize: '11px', color: '#94a3b8' }}>{month.month}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,38 +1,43 @@
-import { createContext, useContext, useState } from 'react'
+﻿import { createContext, useContext, useState } from 'react';
 
-const AuthContext = createContext(null)
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-
-  const [user, setUser] = useState(
-    JSON.parse(localStorage.getItem("user") || "null")
-  )
-
-  const [token, setToken] = useState(
-    localStorage.getItem("token") || null
-  )
+  const [user, setUser] = useState(() => {
+    try {
+      const u = localStorage.getItem('bfsi_user');
+      return u ? JSON.parse(u) : null;
+    } catch { return null; }
+  });
 
   const login = (userData, accessToken) => {
-    setUser(userData)
-    setToken(accessToken)
-    localStorage.setItem("token", accessToken)
-    localStorage.setItem("user", JSON.stringify(userData))
-  }
+    setUser(userData);
+    localStorage.setItem('bfsi_user', JSON.stringify(userData));
+    localStorage.setItem('bfsi_token', accessToken);
+    localStorage.setItem('token', accessToken);
+  };
 
   const logout = () => {
-    setUser(null)
-    setToken(null)
-    localStorage.removeItem("token")
-    localStorage.removeItem("user")
-  }
+    setUser(null);
+    localStorage.removeItem('bfsi_user');
+    localStorage.removeItem('bfsi_token');
+    localStorage.removeItem('token');
+    localStorage.removeItem('userEmail');
+  };
+
+  const getToken = () => {
+    return localStorage.getItem('bfsi_token') || localStorage.getItem('token') || null;
+  };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, getToken, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
 
 export function useAuth() {
-  return useContext(AuthContext)
+  return useContext(AuthContext);
 }
+
+export default AuthContext;
