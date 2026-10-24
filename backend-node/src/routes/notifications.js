@@ -1,24 +1,52 @@
 const express = require('express')
-const router = express.Router()
-const Notification = require('../models/Notification')
+const router  = express.Router()
+const {
+  sendAnomalyAlert,
+  sendTaskReminder,
+  sendReportReady
+} = require('../services/emailService')
 
-router.get('/:user_id', async (req, res) => {
-  const { org_id, page = 1, limit = 20 } = req.query
-  const notifications = await Notification
-    .find({ org_id })
-    .sort({ created_at: -1 })
-    .skip((page - 1) * limit)
-    .limit(parseInt(limit))
-  const unread_count = await Notification
-    .countDocuments({ org_id, is_read: false })
-  res.json({ notifications, unread_count })
+// POST /notify/anomaly
+router.post('/anomaly', async (req, res) => {
+  try {
+    const result = await sendAnomalyAlert(req.body)
+    res.json(result)
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
 })
 
-router.patch('/:id/read', async (req, res) => {
-  await Notification.findByIdAndUpdate(
-    req.params.id, { is_read: true }
-  )
-  res.json({ status: 'updated' })
+// POST /notify/task-reminder
+router.post('/task-reminder', async (req, res) => {
+  try {
+    const result = await sendTaskReminder(req.body)
+    res.json(result)
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+// POST /notify/report-ready
+router.post('/report-ready', async (req, res) => {
+  try {
+    const result = await sendReportReady(req.body)
+    res.json(result)
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+// GET /notify/logs
+router.get('/logs', (req, res) => {
+  res.json({
+    message: 'Notification service is active.',
+    smtp_configured: !!(process.env.SMTP_USER && process.env.SMTP_PASS),
+    endpoints: [
+      'POST /notify/anomaly',
+      'POST /notify/task-reminder',
+      'POST /notify/report-ready'
+    ]
+  })
 })
 
 module.exports = router

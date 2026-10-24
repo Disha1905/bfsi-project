@@ -1,25 +1,37 @@
 const express = require('express')
-const mongoose = require('mongoose')
+const cors    = require('cors')
 require('dotenv').config()
 
-const webhookRoutes = require('./routes/webhook')
 const notificationRoutes = require('./routes/notifications')
+const webhookRoutes      = require('./routes/webhook')
 
-const app = express()
+const app  = express()
+const PORT = process.env.PORT || 4000
+
+app.use(cors())
 app.use(express.json())
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB error:', err))
-
+// ── Routes ───────────────────────────────────────────────────────
+app.use('/notify',  notificationRoutes)
 app.use('/webhook', webhookRoutes)
-app.use('/notifications', notificationRoutes)
 
-app.get('/health', (req, res) => {
-  res.json({ status: 'healthy' })
+// ── Health ───────────────────────────────────────────────────────
+app.get('/', (req, res) => {
+  res.json({
+    message: 'BFSI Notification Service running ✅',
+    port: PORT
+  })
 })
 
-const PORT = process.env.PORT || 4000
-app.listen(PORT, () =>
-  console.log('Node.js service on port ' + PORT)
-)
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'healthy',
+    service: 'notification',
+    port: PORT,
+    smtp_configured: !!(process.env.SMTP_USER && process.env.SMTP_PASS)
+  })
+})
+
+app.listen(PORT, () => {
+  console.log(`🔔 Notification Service running on port ${PORT}`)
+})
