@@ -1,183 +1,150 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+﻿import { useState } from 'react';
+import { api } from '../utils/api';
 
-const ImpactAnalyzer = () => {
+const presets = [
+  { label: 'RBI KYC Circular', text: 'All banks must complete KYC renewal for high-risk customers within 30 days. Non-compliance will attract penalty up to Rs 10 lakh per instance under PMLA guidelines.' },
+  { label: 'SEBI Insider Trading', text: 'Listed entities must establish a structured digital database for unpublished price sensitive information. Access must be logged and reported quarterly to SEBI.' },
+  { label: 'Basel III Capital', text: 'Banks are required to maintain a minimum Common Equity Tier 1 capital ratio of 4.5% and a total capital ratio of 8% under revised Basel III norms effective from April 2024.' },
+];
+
+export default function ImpactAnalyzer() {
   const [text, setText] = useState('');
-  const [results, setResults] = useState(null);
+  const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('sentiment');
 
-  const analyze = async (type) => {
+  const analyze = async () => {
     if (!text.trim()) return;
+    setLoading(true);
+    setError('');
+    setResult(null);
     try {
-      setLoading(true);
-      setActiveTab(type);
-      const token = localStorage.getItem('token');
-      const res = await axios.post('http://localhost:8000/api/v1/nlp/' + type,
-        { text },
-        { headers: { Authorization: 'Bearer ' + token } }
-      );
-      setResults({ type, data: res.data });
-      setLoading(false);
-    } catch (err) {
-      console.error('NLP analysis failed', err);
-      setResults({ type, data: { error: 'Analysis failed. Please try again.' } });
-      setLoading(false);
+      const [sent, ner, cls] = await Promise.all([
+        api.post('/api/v1/nlp/sentiment', { text }),
+        api.post('/api/v1/nlp/ner', { text }),
+        api.post('/api/v1/nlp/classify', { text }),
+      ]);
+      setResult({ sentiment: sent.data, ner: ner.data, classify: cls.data });
+    } catch (e) {
+      setError('Analysis failed. Make sure you are logged in and FastAPI is running.');
     }
+    setLoading(false);
   };
 
-  const sampleTexts = [
-    'The Reserve Bank of India has mandated that all banks must complete KYC verification for existing customers by March 2025. Failure to comply will result in account freezing and penalty of Rs. 10,000 per account.',
-    'SEBI circular dated 15th January 2024 requires all portfolio managers to submit quarterly reports. Non-compliance may lead to suspension of license.',
-    'This agreement shall indemnify the party of the first part against all claims, damages, and losses arising from breach of regulatory obligations under PMLA 2002.',
-  ];
+  const page = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const card = { background: '#fff', borderRadius: '14px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', marginBottom: '20px' };
+  const tabBtn = (active) => ({ padding: '10px 22px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontWeight: '600', fontSize: '13px', background: active ? '#1e293b' : '#e2e8f0', color: active ? '#fff' : '#475569', transition: 'all 0.2s' });
+  const scoreBar = (val, color) => (
+    <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden', marginTop: '4px' }}>
+      <div style={{ width: (val * 100) + '%', height: '100%', background: color, borderRadius: '4px', transition: 'width 0.5s' }} />
+    </div>
+  );
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f3f4f6', minHeight: '100vh' }}>
-      <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1f2937', marginBottom: '4px' }}>Regulatory Impact Analyzer</h1>
-      <p style={{ color: '#6b7280', marginBottom: '24px' }}>AI-powered NLP: Sentiment Analysis, Named Entity Recognition, Clause Classification</p>
+    <div style={page}>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>Impact Analyzer</h1>
+      <p style={{ fontSize: '14px', color: '#64748b', margin: '0 0 24px 0' }}>Analyze regulatory text for sentiment, named entities, and clause classification</p>
 
-      {/* Text Input */}
-      <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', marginBottom: '20px' }}>
-        <label style={{ fontSize: '14px', fontWeight: '600', color: '#374151', display: 'block', marginBottom: '8px' }}>
-          Enter Regulatory Text or Contract Clause:
-        </label>
-        <textarea
-          value={text}
-          onChange={e => setText(e.target.value)}
-          rows={5}
-          placeholder="Paste any regulatory circular, contract clause, or compliance document text here..."
-          style={{ width: '100%', padding: '12px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px', resize: 'vertical', boxSizing: 'border-box', fontFamily: 'inherit' }}
-        />
-
-        {/* Sample Texts */}
-        <div style={{ marginTop: '8px', marginBottom: '16px' }}>
-          <p style={{ fontSize: '12px', color: '#6b7280', marginBottom: '6px' }}>Try a sample:</p>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {sampleTexts.map((s, i) => (
-              <button key={i} onClick={() => setText(s)}
-                style={{ fontSize: '12px', padding: '4px 10px', backgroundColor: '#e0e7ff', color: '#3730a3', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-                Sample {i + 1}
+      <div style={card}>
+        <div style={{ marginBottom: '14px' }}>
+          <label style={{ fontSize: '13px', fontWeight: '600', color: '#374151', display: 'block', marginBottom: '8px' }}>Quick Presets</label>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            {presets.map((p, i) => (
+              <button key={i} onClick={() => setText(p.text)} style={{ padding: '6px 14px', borderRadius: '8px', border: '1.5px solid #e2e8f0', cursor: 'pointer', fontSize: '12px', fontWeight: '600', background: '#f8fafc', color: '#475569' }}>
+                {p.label}
               </button>
             ))}
           </div>
         </div>
-
-        {/* Action Buttons */}
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          {[
-            { type: 'sentiment', label: '?? Sentiment Analysis', color: '#2563eb' },
-            { type: 'ner', label: '??? Named Entity Recognition', color: '#7c3aed' },
-            { type: 'classify', label: '?? Clause Classification', color: '#059669' },
-          ].map(btn => (
-            <button key={btn.type} onClick={() => analyze(btn.type)} disabled={loading || !text.trim()}
-              style={{ backgroundColor: btn.color, color: 'white', padding: '10px 20px', borderRadius: '6px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', opacity: !text.trim() ? 0.6 : 1 }}>
-              {loading && activeTab === btn.type ? 'Analyzing...' : btn.label}
-            </button>
-          ))}
+        <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste a regulatory circular, compliance clause, or policy text here..." style={{ width: '100%', minHeight: '140px', padding: '14px', borderRadius: '10px', border: '1.5px solid #e2e8f0', fontSize: '14px', fontFamily: 'Segoe UI, sans-serif', resize: 'vertical', outline: 'none', boxSizing: 'border-box', color: '#1e293b' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px' }}>
+          <span style={{ fontSize: '12px', color: '#94a3b8' }}>{text.length} characters</span>
+          <button onClick={analyze} disabled={loading || !text.trim()} style={{ padding: '12px 32px', borderRadius: '10px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#1e293b', color: '#fff', fontWeight: '700', fontSize: '14px' }}>
+            {loading ? 'Analyzing...' : 'Analyze Impact'}
+          </button>
         </div>
+        {error && <div style={{ marginTop: '12px', padding: '12px', background: '#fee2e2', borderRadius: '8px', color: '#dc2626', fontSize: '13px' }}>{error}</div>}
       </div>
 
-      {/* Results */}
-      {results && (
-        <div style={{ backgroundColor: 'white', padding: '24px', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: '600', color: '#1f2937', marginBottom: '16px' }}>
-            {results.type === 'sentiment' && '?? Sentiment Analysis Results'}
-            {results.type === 'ner' && '??? Named Entity Recognition Results'}
-            {results.type === 'classify' && '?? Clause Classification Results'}
-          </h2>
+      {result && (
+        <div style={card}>
+          <div style={{ display: 'flex', gap: '10px', marginBottom: '22px', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
+            {[['sentiment', 'Sentiment'], ['ner', 'Named Entities'], ['classify', 'Clause Type']].map(([key, label]) => (
+              <button key={key} onClick={() => setActiveTab(key)} style={tabBtn(activeTab === key)}>{label}</button>
+            ))}
+          </div>
 
-          {results.data.error ? (
-            <p style={{ color: '#dc2626' }}>{results.data.error}</p>
-          ) : results.type === 'sentiment' ? (
+          {activeTab === 'sentiment' && (
             <div>
-              <div style={{ display: 'flex', gap: '24px', marginBottom: '16px' }}>
-                <div style={{ textAlign: 'center', padding: '16px 32px', backgroundColor: '#f0fdf4', borderRadius: '8px' }}>
-                  <p style={{ fontSize: '12px', color: '#6b7280' }}>Sentiment</p>
-                  <p style={{ fontSize: '24px', fontWeight: 'bold', color: results.data.label === 'POSITIVE' ? '#16a34a' : results.data.label === 'NEGATIVE' ? '#dc2626' : '#d97706', textTransform: 'uppercase' }}>
-                    {results.data.label}
-                  </p>
-                </div>
-                <div style={{ textAlign: 'center', padding: '16px 32px', backgroundColor: '#eff6ff', borderRadius: '8px' }}>
-                  <p style={{ fontSize: '12px', color: '#6b7280' }}>Confidence</p>
-                  <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#2563eb' }}>{(results.data.score * 100).toFixed(1)}%</p>
-                </div>
-                <div style={{ textAlign: 'center', padding: '16px 32px', backgroundColor: '#faf5ff', borderRadius: '8px' }}>
-                  <p style={{ fontSize: '12px', color: '#6b7280' }}>Risk Tone</p>
-                  <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#7c3aed' }}>{results.data.risk_tone || 'Neutral'}</p>
-                </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px', marginBottom: '20px' }}>
+                {[
+                  { label: 'Label', value: result.sentiment.label, color: result.sentiment.label === 'POSITIVE' ? '#10b981' : result.sentiment.label === 'NEGATIVE' ? '#ef4444' : '#f59e0b' },
+                  { label: 'Score', value: (result.sentiment.score * 100).toFixed(1) + '%', color: '#3b82f6' },
+                  { label: 'Risk Tone', value: result.sentiment.risk_tone, color: '#8b5cf6' },
+                ].map((item, i) => (
+                  <div key={i} style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
+                    <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '8px' }}>{item.label}</div>
+                    <div style={{ fontSize: '20px', fontWeight: '700', color: item.color }}>{item.value}</div>
+                  </div>
+                ))}
               </div>
-              <p style={{ color: '#374151', fontSize: '14px', backgroundColor: '#f9fafb', padding: '12px', borderRadius: '6px' }}>
-                <strong>Interpretation:</strong> {results.data.interpretation || 'Analysis complete.'}
-              </p>
+              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '16px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '10px' }}>Confidence Score</div>
+                {scoreBar(result.sentiment.score, '#3b82f6')}
+                <div style={{ textAlign: 'right', fontSize: '12px', color: '#64748b', marginTop: '4px' }}>{(result.sentiment.score * 100).toFixed(1)}%</div>
+              </div>
             </div>
-          ) : results.type === 'ner' ? (
+          )}
+
+          {activeTab === 'ner' && (
             <div>
-              <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '16px' }}>
-                Found <strong>{results.data.entities?.length || 0}</strong> entities in the text:
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                {(results.data.entities || []).map((ent, i) => {
-                  const colors = {
-                    'ORG': { bg: '#dbeafe', text: '#1d4ed8' },
-                    'DATE': { bg: '#dcfce7', text: '#166534' },
-                    'MONEY': { bg: '#fef9c3', text: '#92400e' },
-                    'LAW': { bg: '#f3e8ff', text: '#7e22ce' },
-                    'PERSON': { bg: '#fce7f3', text: '#9d174d' },
-                    'GPE': { bg: '#ffedd5', text: '#c2410c' },
-                  };
-                  const c = colors[ent.label] || { bg: '#f3f4f6', text: '#374151' };
-                  return (
-                    <div key={i} style={{ backgroundColor: c.bg, padding: '8px 14px', borderRadius: '8px' }}>
-                      <span style={{ fontWeight: '700', color: c.text, fontSize: '14px' }}>{ent.text}</span>
-                      <span style={{ fontSize: '11px', color: c.text, marginLeft: '6px', opacity: 0.8 }}>[{ent.label}]</span>
-                    </div>
-                  );
-                })}
-              </div>
-              {results.data.summary && (
-                <p style={{ marginTop: '16px', color: '#374151', fontSize: '14px', backgroundColor: '#f9fafb', padding: '12px', borderRadius: '6px' }}>
-                  <strong>Summary:</strong> {results.data.summary}
-                </p>
-              )}
-            </div>
-          ) : (
-            <div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-                <div style={{ backgroundColor: '#f0fdf4', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #22c55e' }}>
-                  <p style={{ fontSize: '12px', color: '#6b7280', marginBottom: '4px' }}>Primary Clause Type</p>
-                  <p style={{ fontSize: '20px', fontWeight: 'bold', color: '#166534' }}>{results.data.clause_type || 'General'}</p>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
+                <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
+                  <div style={{ fontSize: '32px', fontWeight: '700', color: '#3b82f6' }}>{result.ner.total_found}</div>
+                  <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Entities Found</div>
                 </div>
-                <div style={{ backgroundColor: '#eff6ff', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #3b82f6' }}>
-                  <p style={{ fontSize: '12px', color: '#6b7280', marginBottom: '4px' }}>Confidence</p>
-                  <p style={{ fontSize: '20px', fontWeight: 'bold', color: '#1d4ed8' }}>{(results.data.confidence * 100).toFixed(1)}%</p>
-                </div>
-              </div>
-              {results.data.all_scores && (
-                <div style={{ marginTop: '16px' }}>
-                  <p style={{ fontWeight: '600', color: '#374151', marginBottom: '10px', fontSize: '14px' }}>All Category Scores:</p>
-                  {Object.entries(results.data.all_scores).map(([label, score], i) => (
-                    <div key={i} style={{ marginBottom: '8px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '3px' }}>
-                        <span style={{ color: '#374151' }}>{label}</span>
-                        <span style={{ fontWeight: '600', color: '#1f2937' }}>{(score * 100).toFixed(1)}%</span>
-                      </div>
-                      <div style={{ backgroundColor: '#e5e7eb', borderRadius: '9999px', height: '6px' }}>
-                        <div style={{ backgroundColor: '#2563eb', borderRadius: '9999px', height: '6px', width: (score * 100) + '%' }} />
-                      </div>
+                <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '10px' }}>Entity Summary</div>
+                  {Object.entries(result.ner.summary || {}).map(([type, count]) => (
+                    <div key={type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '3px 0', color: '#475569' }}>
+                      <span>{type}</span><strong>{count}</strong>
                     </div>
                   ))}
                 </div>
-              )}
-              <p style={{ marginTop: '16px', color: '#374151', fontSize: '14px', backgroundColor: '#f9fafb', padding: '12px', borderRadius: '6px' }}>
-                <strong>Compliance Note:</strong> {results.data.compliance_note || 'Review this clause carefully for regulatory implications.'}
-              </p>
+              </div>
+              <div>
+                {(result.ner.entities || []).map((ent, i) => (
+                  <span key={i} style={{ display: 'inline-block', margin: '4px', padding: '5px 12px', borderRadius: '20px', background: '#3b82f620', color: '#3b82f6', fontSize: '12px', fontWeight: '600' }}>
+                    {ent.text} <span style={{ color: '#94a3b8', fontWeight: '400' }}>({ent.label})</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'classify' && (
+            <div>
+              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '20px', marginBottom: '16px', textAlign: 'center' }}>
+                <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '8px' }}>Clause Type Detected</div>
+                <div style={{ fontSize: '24px', fontWeight: '700', color: '#8b5cf6' }}>{result.classify.clause_type}</div>
+                <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '6px' }}>Confidence: {(result.classify.confidence * 100).toFixed(1)}%</div>
+              </div>
+              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '16px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '12px' }}>All Scores</div>
+                {Object.entries(result.classify.all_scores || {}).map(([label, score]) => (
+                  <div key={label} style={{ marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#475569', marginBottom: '4px' }}>
+                      <span>{label}</span><span>{(score * 100).toFixed(1)}%</span>
+                    </div>
+                    {scoreBar(score, '#8b5cf6')}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
       )}
     </div>
   );
-};
-
-export default ImpactAnalyzer;
+}
