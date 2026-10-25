@@ -18,6 +18,7 @@ from app.routers import nlp_engine
 from app.routers import ml
 from app.routers import rag
 from app.routers import upload
+from app.routers import contract_scanner
 
 def auto_train_models():
     logger.info("Auto-training ML models on startup...")
@@ -82,6 +83,7 @@ app.include_router(risk_dashboard.router, prefix="/api/v1/risk",         tags=["
 app.include_router(nlp_engine.router,     prefix="/api/v1/nlp",          tags=["NLP"])
 app.include_router(ml.router,             prefix="/api/v1/ml",           tags=["ML"])
 app.include_router(rag.router,            prefix="/api/v1/rag",          tags=["RAG"])
+app.include_router(contract_scanner.router, prefix="/api/v1/contracts",    tags=["Contracts"])
 
 @app.get("/")
 def root():

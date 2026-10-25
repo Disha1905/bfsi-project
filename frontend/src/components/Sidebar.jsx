@@ -14,11 +14,12 @@ const NAV_ITEMS = [
   { path: '/reports',     icon: 'report', label: 'Reports'              },
   { path: '/impact',      icon: 'target', label: 'Impact Analyzer'      },
   { path: '/admin',       icon: 'gear',   label: 'Admin Panel'          },
+  { path: '/contract-scanner', icon: 'contract', label: 'Contract Scanner' },
 ];
 
 const ICONS = {
   chart:'📊', robot:'🤖', search:'🔍', warn:'⚠️', doc:'📄',
-  check:'✅', cal:'📅', lock:'🔒', report:'📑', target:'🎯', gear:'⚙️', upload:'📁', user:'👤',
+  check:'✅', cal:'📅', lock:'🔒', report:'📑', target:'🎯', gear:'⚙️', upload:'📁', user:'👤', contract:'📋',
 };
 
 export default function Sidebar() {
