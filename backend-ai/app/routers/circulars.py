@@ -1,103 +1,41 @@
-﻿from fastapi import APIRouter, UploadFile, File
-from typing import Optional
+﻿from fastapi import APIRouter
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
 
-router = APIRouter(
-    prefix='/api/v1/circulars', tags=['Circulars']
-)
+router = APIRouter(prefix='/api/v1/circulars', tags=['Circulars'])
 
-MOCK_CIRCULARS = [
-    {
-        'id': 'CIR001',
-        'title': 'Master Direction on KYC',
-        'regulator': 'RBI',
-        'circular_number': 'RBI/2024-25/101',
-        'date': '2024-10-15',
-        'category': 'KYC/AML',
-        'status': 'Active',
-        'impact': 'High',
-        'summary': 'Updated KYC norms for all regulated entities including enhanced due diligence requirements for high-risk customers.',
-        'tags': ['KYC', 'AML', 'Due Diligence']
-    },
-    {
-        'id': 'CIR002',
-        'title': 'Guidelines on Digital Lending',
-        'regulator': 'RBI',
-        'circular_number': 'RBI/2024-25/089',
-        'date': '2024-09-20',
-        'category': 'Digital Banking',
-        'status': 'Active',
-        'impact': 'High',
-        'summary': 'Comprehensive framework for digital lending platforms covering customer protection, data privacy and grievance redressal.',
-        'tags': ['Digital Lending', 'FinTech', 'Consumer Protection']
-    },
-    {
-        'id': 'CIR003',
-        'title': 'SEBI (LODR) Amendment Regulations 2024',
-        'regulator': 'SEBI',
-        'circular_number': 'SEBI/LAD-NRO/GN/2024/195',
-        'date': '2024-08-30',
-        'category': 'Listing Obligations',
-        'status': 'Active',
-        'impact': 'Medium',
-        'summary': 'Amendments to Listing Obligations and Disclosure Requirements regulations for listed entities regarding board composition.',
-        'tags': ['LODR', 'Corporate Governance', 'Listed Entities']
-    },
-    {
-        'id': 'CIR004',
-        'title': 'Insurance Regulatory and Development Authority Circular on Claim Settlement',
-        'regulator': 'IRDAI',
-        'circular_number': 'IRDAI/HLT/REG/CIR/2024/112',
-        'date': '2024-07-10',
-        'category': 'Insurance',
-        'status': 'Active',
-        'impact': 'Medium',
-        'summary': 'Revised guidelines on health insurance claim settlement timelines and cashless facility norms.',
-        'tags': ['Insurance', 'Claim Settlement', 'Health Insurance']
-    },
-    {
-        'id': 'CIR005',
-        'title': 'Prevention of Money Laundering - STR Filing Requirements',
-        'regulator': 'RBI',
-        'circular_number': 'RBI/2024-25/067',
-        'date': '2024-06-05',
-        'category': 'AML/CFT',
-        'status': 'Active',
-        'impact': 'High',
-        'summary': 'Updated Suspicious Transaction Report filing requirements under PMLA 2002 with revised timelines and reporting formats.',
-        'tags': ['PMLA', 'STR', 'AML', 'Compliance Reporting']
-    },
-    {
-        'id': 'CIR006',
-        'title': 'Capital Adequacy Requirements - Basel III Implementation',
-        'regulator': 'RBI',
-        'circular_number': 'RBI/2024-25/045',
-        'date': '2024-05-01',
-        'category': 'Capital Adequacy',
-        'status': 'Active',
-        'impact': 'High',
-        'summary': 'Final guidelines on Basel III capital adequacy framework including CRAR requirements and capital conservation buffer.',
-        'tags': ['Basel III', 'CRAR', 'Capital Adequacy', 'Banking']
-    }
+def get_mongo():
+    client = AsyncIOMotorClient(os.getenv('MONGO_URL', 'mongodb://mongo:27017'))
+    return client[os.getenv('MONGO_DB', 'bfsi_compliance')]
+
+SEED_CIRCULARS = [
+    { 'circular_id': 'RBI/2024/089', 'title': 'KYC Guidelines Update', 'issuer': 'RBI', 'category': 'KYC', 'date': '2024-10-01', 'status': 'Active', 'summary': 'Updated KYC norms for digital onboarding of customers.' },
+    { 'circular_id': 'SEBI/HO/2024/112', 'title': 'Mutual Fund Disclosure Norms', 'issuer': 'SEBI', 'category': 'Disclosure', 'date': '2024-09-15', 'status': 'Active', 'summary': 'Enhanced disclosure requirements for mutual fund houses.' },
+    { 'circular_id': 'RBI/2024/076', 'title': 'Capital Adequacy Framework', 'issuer': 'RBI', 'category': 'Capital', 'date': '2024-08-20', 'status': 'Active', 'summary': 'Revised capital adequacy ratios under Basel III norms.' },
+    { 'circular_id': 'IRDAI/2024/034', 'title': 'Insurance Premium Guidelines', 'issuer': 'IRDAI', 'category': 'Insurance', 'date': '2024-07-10', 'status': 'Active', 'summary': 'New guidelines on premium calculation for life insurance products.' },
+    { 'circular_id': 'RBI/2024/055', 'title': 'AML/CFT Framework Update', 'issuer': 'RBI', 'category': 'AML', 'date': '2024-06-05', 'status': 'Superseded', 'summary': 'Updated AML/CFT guidelines for scheduled commercial banks.' },
+    { 'circular_id': 'SEBI/HO/2024/098', 'title': 'Insider Trading Regulations', 'issuer': 'SEBI', 'category': 'Trading', 'date': '2024-05-22', 'status': 'Active', 'summary': 'Strengthened insider trading prevention framework.' },
 ]
 
+async def seed_if_empty(db):
+    count = await db.circulars.count_documents({})
+    if count == 0:
+        await db.circulars.insert_many(SEED_CIRCULARS)
+
 @router.get('')
-async def get_circulars(regulator: Optional[str] = None):
-    data = MOCK_CIRCULARS
-    if regulator:
-        data = [c for c in data if c['regulator'].lower() == regulator.lower()]
-    return {'circulars': data, 'total': len(data)}
+async def get_circulars():
+    db = get_mongo()
+    await seed_if_empty(db)
+    cursor = db.circulars.find({}, {'_id': 0}).sort('date', -1)
+    circulars = await cursor.to_list(length=100)
+    return {
+        'circulars': circulars,
+        'total': len(circulars),
+        'active': sum(1 for c in circulars if c.get('status') == 'Active'),
+    }
 
-@router.get('/{circular_id}')
-async def get_circular(circular_id: str):
-    for c in MOCK_CIRCULARS:
-        if c['id'] == circular_id:
-            return c
-    return {'circular_id': circular_id, 'error': 'Not found'}
-
-@router.post('/upload')
-async def upload_circular(file: UploadFile = File(...)):
-    return {'message': 'Circular uploaded', 'filename': file.filename}
-
-@router.post('/fetch')
-async def trigger_fetch():
-    return {'message': 'Fetch triggered', 'fetched': len(MOCK_CIRCULARS)}
+@router.post('')
+async def create_circular(circular: dict):
+    db = get_mongo()
+    await db.circulars.insert_one(circular)
+    return {'message': 'Circular created', 'circular_id': circular.get('circular_id')}

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Sidebar from './components/Sidebar'
 import Login from './pages/Login'
@@ -13,6 +13,8 @@ import ComplianceCalendar from './pages/ComplianceCalendar'
 import ImpactAnalyzer from './pages/ImpactAnalyzer'
 import AuditTrail from './pages/AuditTrail'
 import Reports from './pages/Reports'
+import Profile from './pages/Profile';
+import DocumentUpload from './pages/DocumentUpload';
 import AdminPanel from './pages/AdminPanel'
 
 function ProtectedRoute({ children }) {
@@ -38,7 +40,9 @@ function App() {
           <Route path="/impact" element={<ProtectedRoute><ImpactAnalyzer /></ProtectedRoute>} />
           <Route path="/audit" element={<ProtectedRoute><AuditTrail /></ProtectedRoute>} />
           <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
-          <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
+          <Route path="/profile" element={<Profile />} />
+            <Route path="/upload" element={<DocumentUpload />} />
+            <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
@@ -46,3 +50,5 @@ function App() {
 }
 
 export default App
+
+

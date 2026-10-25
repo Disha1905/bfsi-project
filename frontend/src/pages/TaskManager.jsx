@@ -7,6 +7,8 @@ const categoryColor = { KYC: '#3b82f6', AML: '#ef4444', SEBI: '#8b5cf6', RBI: '#
 
 export default function TaskManager() {
   const [tasks, setTasks]     = useState([]);
+  const [page, setPage] = useState(1);
+  const PAGE_SIZE = 6;
   const [summary, setSummary] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState('');
@@ -158,3 +160,4 @@ export default function TaskManager() {
     </div>
   );
 }
+

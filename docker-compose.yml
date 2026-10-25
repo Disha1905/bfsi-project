@@ -40,9 +40,9 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: bfsi_db
       POSTGRES_USER: bfsi_user
       POSTGRES_PASSWORD: password
+      POSTGRES_DB: bfsi_db
     ports:
       - '5432:5432'
     volumes:

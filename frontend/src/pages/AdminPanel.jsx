@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react';
+﻿import { useTheme } from '../context/ThemeContext';
+import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 const INITIAL_USERS = [
@@ -22,6 +23,7 @@ const SYSTEM_HEALTH = [
 
 export default function AdminPanel() {
   const { user } = useAuth();
+  const { toggleTheme, isDark } = useTheme();
 
   // --- USER LIST STATE ---
   const [users, setUsers]         = useState(INITIAL_USERS);
@@ -249,7 +251,7 @@ export default function AdminPanel() {
                 onChange={function(e) { setSearch(e.target.value); }}
                 style={{ padding: '8px 12px', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '14px', width: '200px' }}
               />
-              <button style={{ ...styles.editBtn, background: '#10b981' }}>+ Invite User</button>
+              <button style={{ ...styles.editBtn, background: '#10b981' }} onClick={function() { showToast('Invite User feature coming soon - connect to your email provider'); }}>+ Invite User</button>
             </div>
           </div>
 
@@ -348,7 +350,7 @@ export default function AdminPanel() {
             { key: 'smsAlerts',       label: 'SMS Alerts',        desc: 'Send SMS for high-priority compliance alerts' },
             { key: 'autoLogout',      label: 'Auto Logout',       desc: 'Automatically log out after 30 minutes of inactivity' },
             { key: 'twoFactor',       label: 'Two-Factor Auth',   desc: 'Require 2FA for all admin accounts' },
-            { key: 'darkMode',        label: 'Dark Mode',         desc: 'Enable dark theme across the platform' },
+            { key: 'darkMode', label: 'Dark Mode',         desc: 'Enable dark theme across the platform' },
             { key: 'maintenanceMode', label: 'Maintenance Mode',  desc: 'Put the platform in read-only maintenance mode' },
           ].map(function(s) {
             var on = settings[s.key];
@@ -385,3 +387,5 @@ export default function AdminPanel() {
     </div>
   );
 }
+
+
