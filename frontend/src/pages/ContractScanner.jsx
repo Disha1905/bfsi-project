@@ -1,14 +1,15 @@
 ﻿import { useState } from "react"
-import { useAuth } from "../context/AuthContext"
+// AuthContext imported for future use
 
 const API = "http://localhost:8000"
 
 export default function ContractScanner() {
-  const { token } = useAuth()
+  const token = localStorage.getItem("token")
   const [file, setFile] = useState(null)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState(null)
   const [error, setError] = useState("")
+  const [rawResponse, setRawResponse] = useState("")
 
   const riskColors = {
     "Penalty and Enforcement": "#fee2e2",
@@ -21,6 +22,7 @@ export default function ContractScanner() {
     setLoading(true)
     setError("")
     setResult(null)
+    setRawResponse("")
     try {
       const form = new FormData()
       form.append("file", file)
@@ -29,11 +31,30 @@ export default function ContractScanner() {
         headers: { Authorization: "Bearer " + token },
         body: form
       })
-      const data = await res.json()
-      if (data.error) { setError(data.error); return }
+      const text = await res.text()
+      setRawResponse(text)
+      let data
+      try {
+        data = JSON.parse(text)
+      } catch(parseErr) {
+        setError("Backend returned non-JSON response: " + text.substring(0, 200))
+        return
+      }
+      if (!res.ok) {
+        setError("Backend error " + res.status + ": " + (data.detail || text))
+        return
+      }
+      if (data.error) {
+        setError("Scanner error: " + data.error)
+        return
+      }
+      if (!data.results) {
+        setError("Unexpected response format. Raw: " + text.substring(0, 300))
+        return
+      }
       setResult(data)
     } catch(e) {
-      setError("Failed to connect to backend.")
+      setError("Network error: " + e.message)
     } finally {
       setLoading(false)
     }
@@ -55,7 +76,7 @@ export default function ContractScanner() {
             Select PDF Contract
           </label>
           <input type="file" accept=".pdf"
-            onChange={e => { setFile(e.target.files[0]); setResult(null); setError("") }}
+            onChange={e => { setFile(e.target.files[0]); setResult(null); setError(""); setRawResponse("") }}
             style={{ padding: "8px", border: "1px solid #d1d5db", borderRadius: "8px", width: "100%" }}
           />
         </div>
@@ -70,12 +91,25 @@ export default function ContractScanner() {
                    cursor: loading ? "not-allowed" : "pointer", fontWeight: "600", fontSize: "15px" }}>
           {loading ? "Scanning..." : "Scan Contract"}
         </button>
-        {error && <p style={{ color: "#dc2626", marginTop: "12px" }}>{error}</p>}
+        {error && (
+          <div style={{ marginTop: "12px", background: "#fee2e2", border: "1px solid #fca5a5",
+                        borderRadius: "8px", padding: "12px" }}>
+            <p style={{ color: "#dc2626", fontWeight: "600", marginBottom: "4px" }}>Error:</p>
+            <p style={{ color: "#dc2626", fontSize: "13px" }}>{error}</p>
+          </div>
+        )}
+        {rawResponse && !result && (
+          <div style={{ marginTop: "12px", background: "#f1f5f9", borderRadius: "8px", padding: "12px" }}>
+            <p style={{ fontWeight: "600", fontSize: "13px", marginBottom: "4px" }}>Raw backend response:</p>
+            <pre style={{ fontSize: "11px", overflowX: "auto", whiteSpace: "pre-wrap" }}>{rawResponse}</pre>
+          </div>
+        )}
       </div>
 
       {result && (
         <div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px", marginBottom: "24px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
+                        gap: "16px", marginBottom: "24px" }}>
             {[
               { label: "File", value: result.filename, color: "#1e3a5f" },
               { label: "Total Clauses", value: result.total_chunks, color: "#0369a1" },
@@ -91,44 +125,64 @@ export default function ContractScanner() {
             ))}
           </div>
 
-          <div style={{ background: "white", borderRadius: "12px", padding: "24px",
-                        boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
-            <h2 style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "16px", color: "#1e3a5f" }}>
-              Clause Analysis Results
-            </h2>
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
-                <thead>
-                  <tr style={{ background: "#f1f5f9" }}>
-                    {["#", "Clause Text", "Type", "Confidence", "Risk"].map((h, i) => (
-                      <th key={i} style={{ padding: "10px 12px", textAlign: "left",
-                                          fontWeight: "600", color: "#374151",
-                                          borderBottom: "2px solid #e2e8f0" }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.results.map((row, i) => (
-                    <tr key={i}
-                      style={{ background: row.flagged ? (riskColors[row.clause_type] || "#fef9c3") : "white",
-                               borderBottom: "1px solid #e2e8f0" }}>
-                      <td style={{ padding: "10px 12px", color: "#64748b" }}>{i + 1}</td>
-                      <td style={{ padding: "10px 12px", color: "#1e293b", maxWidth: "380px" }}>{row.text}</td>
-                      <td style={{ padding: "10px 12px", color: "#1e3a5f", fontWeight: "500" }}>{row.clause_type}</td>
-                      <td style={{ padding: "10px 12px", color: "#374151" }}>{(row.confidence * 100).toFixed(0)}%</td>
-                      <td style={{ padding: "10px 12px" }}>
-                        {row.flagged
-                          ? <span style={{ background: "#dc2626", color: "white", padding: "2px 10px",
-                                           borderRadius: "999px", fontSize: "11px", fontWeight: "600" }}>FLAGGED</span>
-                          : <span style={{ background: "#16a34a", color: "white", padding: "2px 10px",
-                                           borderRadius: "999px", fontSize: "11px", fontWeight: "600" }}>OK</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          {(result.results || []).length === 0 ? (
+            <div style={{ background: "white", borderRadius: "12px", padding: "40px",
+                          textAlign: "center", boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
+              <p style={{ fontSize: "18px", marginBottom: "8px" }}>⚠️</p>
+              <p style={{ color: "#64748b" }}>No clauses were extracted from this PDF.</p>
+              <p style={{ color: "#94a3b8", fontSize: "13px", marginTop: "8px" }}>
+                This usually means the PDF contains scanned images instead of real text.
+                Try a different PDF that was created digitally (not scanned).
+              </p>
             </div>
-          </div>
+          ) : (
+            <div style={{ background: "white", borderRadius: "12px", padding: "24px",
+                          boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
+              <h2 style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "16px", color: "#1e3a5f" }}>
+                Clause Analysis Results
+              </h2>
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
+                  <thead>
+                    <tr style={{ background: "#f1f5f9" }}>
+                      {["#", "Clause Text", "Type", "Confidence", "Risk"].map((h, i) => (
+                        <th key={i} style={{ padding: "10px 12px", textAlign: "left",
+                                            fontWeight: "600", color: "#374151",
+                                            borderBottom: "2px solid #e2e8f0" }}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(result.results || []).map((row, i) => (
+                      <tr key={i}
+                        style={{ background: row.flagged
+                                   ? (riskColors[row.clause_type] || "#fef9c3")
+                                   : (i % 2 === 0 ? "white" : "#f8fafc"),
+                                 borderBottom: "1px solid #e2e8f0" }}>
+                        <td style={{ padding: "10px 12px", color: "#64748b" }}>{i + 1}</td>
+                        <td style={{ padding: "10px 12px", color: "#1e293b",
+                                     maxWidth: "380px" }}>{row.text}</td>
+                        <td style={{ padding: "10px 12px", color: "#1e3a5f",
+                                     fontWeight: "500" }}>{row.clause_type}</td>
+                        <td style={{ padding: "10px 12px", color: "#374151" }}>
+                          {(row.confidence * 100).toFixed(0)}%
+                        </td>
+                        <td style={{ padding: "10px 12px" }}>
+                          {row.flagged
+                            ? <span style={{ background: "#dc2626", color: "white",
+                                             padding: "2px 10px", borderRadius: "999px",
+                                             fontSize: "11px", fontWeight: "600" }}>FLAGGED</span>
+                            : <span style={{ background: "#16a34a", color: "white",
+                                             padding: "2px 10px", borderRadius: "999px",
+                                             fontSize: "11px", fontWeight: "606" }}>OK</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
