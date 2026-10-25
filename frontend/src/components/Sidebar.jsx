@@ -15,11 +15,12 @@ const NAV_ITEMS = [
   { path: '/impact',      icon: 'target', label: 'Impact Analyzer'      },
   { path: '/admin',       icon: 'gear',   label: 'Admin Panel'          },
   { path: '/contract-scanner', icon: 'contract', label: 'Contract Scanner' },
+  { path: '/fraud-alerts',      icon: 'fraud',    label: 'Fraud Alerts' },
 ];
 
 const ICONS = {
   chart:'📊', robot:'🤖', search:'🔍', warn:'⚠️', doc:'📄',
-  check:'✅', cal:'📅', lock:'🔒', report:'📑', target:'🎯', gear:'⚙️', upload:'📁', user:'👤', contract:'📋',
+  check:'✅', cal:'📅', lock:'🔒', report:'📑', target:'🎯', gear:'⚙️', upload:'📁', user:'👤', contract:'📋', fraud:'🚨',
 };
 
 export default function Sidebar() {

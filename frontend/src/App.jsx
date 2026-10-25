@@ -15,6 +15,7 @@ import AuditTrail from './pages/AuditTrail'
 import Reports from './pages/Reports'
 import Profile from './pages/Profile'
 import ContractScanner from './pages/ContractScanner'
+import FraudAlerts from './pages/FraudAlerts'
 import DocumentUpload from './pages/DocumentUpload'
 import AdminPanel from './pages/AdminPanel'
 
@@ -51,6 +52,7 @@ function App() {
           <Route path="/reports"   element={<ProtectedRoute><Reports /></ProtectedRoute>} />
           <Route path="/profile"   element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/contract-scanner" element={<ProtectedRoute><ContractScanner /></ProtectedRoute>} />
+          <Route path="/fraud-alerts"      element={<ProtectedRoute><FraudAlerts /></ProtectedRoute>} />
         <Route path="/upload"    element={<ProtectedRoute><DocumentUpload /></ProtectedRoute>} />
           <Route path="/admin"     element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
         </Routes>
