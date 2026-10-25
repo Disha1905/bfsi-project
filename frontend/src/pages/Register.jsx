@@ -1,266 +1,142 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { registerAPI } from '../api/auth'
+﻿import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import axios from 'axios';
 
 export default function Register() {
-  const navigate = useNavigate()
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    organization_name: ''
-  })
-  const [error,   setError]   = useState('')
-  const [success, setSuccess] = useState('')
-  const [loading, setLoading] = useState(false)
+  const navigate = useNavigate();
+  const [form, setForm]       = useState({ name: '', email: '', organization_name: '', password: '' });
+  const [loading, setLoading] = useState(false);
+  const [error, setError]     = useState('');
+  const [success, setSuccess] = useState('');
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
-    setLoading(true)
-
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    setSuccess('');
     try {
-      await registerAPI(formData)
-      setSuccess('Registration successful! Please login.')
-      setTimeout(() => navigate('/login'), 2000)
+      await axios.post('http://localhost:8000/api/v1/auth/register', {
+        name:              form.name,
+        email:             form.email,
+        organization_name: form.organization_name,
+        password:          form.password,
+      });
+      setSuccess('Account created! Redirecting to login...');
+      setTimeout(() => navigate('/login'), 2000);
     } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-        'Registration failed. Try again!'
-      )
-    } finally {
-      setLoading(false)
+      const detail = err?.response?.data?.detail;
+      if (typeof detail === 'string') {
+        setError(detail);
+      } else if (Array.isArray(detail)) {
+        setError(detail.map(d => d.msg).join(', '));
+      } else {
+        setError('Registration failed. Please try again.');
+      }
     }
-  }
+    setLoading(false);
+  };
+
+  const page = { minHeight: '100vh', background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Segoe UI, sans-serif', padding: '24px' };
+  const box  = { background: '#fff', borderRadius: '20px', padding: '48px 40px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' };
+  const inputStyle = { width: '100%', padding: '12px 16px', borderRadius: '10px', border: '1.5px solid #e2e8f0', fontSize: '14px', outline: 'none', boxSizing: 'border-box', fontFamily: 'Segoe UI, sans-serif', color: '#1e293b', marginTop: '6px' };
+  const labelStyle = { fontSize: '13px', fontWeight: '600', color: '#374151', display: 'block' };
+  const btnStyle   = { width: '100%', padding: '14px', borderRadius: '12px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#1e293b', color: '#fff', fontWeight: '700', fontSize: '15px', marginTop: '8px' };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      backgroundColor: '#f0f4f8',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
-    }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '40px',
-        borderRadius: '12px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
-        width: '100%',
-        maxWidth: '400px'
-      }}>
+    <div style={page}>
+      <div style={box}>
 
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h1 style={{
-            fontSize: '24px',
-            fontWeight: 'bold',
-            color: '#1e40af'
-          }}>
-            🏦 BFSI Compliance
-          </h1>
-          <p style={{ color: '#6b7280', marginTop: '8px' }}>
-            Create your account
-          </p>
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div style={{ fontSize: '32px', marginBottom: '8px' }}>🏦</div>
+          <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>BFSI Compliance</h1>
+          <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>Create your account</p>
         </div>
 
-        {/* Error */}
         {error && (
-          <div style={{
-            backgroundColor: '#fee2e2',
-            color: '#dc2626',
-            padding: '12px',
-            borderRadius: '8px',
-            marginBottom: '16px',
-            fontSize: '14px'
-          }}>
-            ❌ {error}
+          <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#dc2626' }}>
+            {error}
           </div>
         )}
 
-        {/* Success */}
         {success && (
-          <div style={{
-            backgroundColor: '#dcfce7',
-            color: '#16a34a',
-            padding: '12px',
-            borderRadius: '8px',
-            marginBottom: '16px',
-            fontSize: '14px'
-          }}>
-            ✅ {success}
+          <div style={{ background: '#dcfce7', border: '1px solid #86efac', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#16a34a', fontWeight: '600' }}>
+            {success}
           </div>
         )}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
 
-          {/* Name */}
-          <div style={{ marginBottom: '16px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Full Name
-            </label>
+          <div>
+            <label style={labelStyle}>Full Name</label>
             <input
-              type="text"
               name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your full name"
-              required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
-          </div>
-
-          {/* Email */}
-          <div style={{ marginBottom: '16px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Email Address
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@company.com"
-              required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
-          </div>
-
-          {/* Organization */}
-          <div style={{ marginBottom: '16px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Organization Name
-            </label>
-            <input
               type="text"
-              name="organization_name"
-              value={formData.organization_name}
+              placeholder="Disha Sharma"
+              value={form.name}
               onChange={handleChange}
-              placeholder="Your bank or company name"
               required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
+              style={inputStyle}
             />
           </div>
 
-          {/* Password */}
-          <div style={{ marginBottom: '24px' }}>
-            <label style={{
-              display: 'block',
-              marginBottom: '6px',
-              fontWeight: '500',
-              color: '#374151',
-              fontSize: '14px'
-            }}>
-              Password
-            </label>
+          <div>
+            <label style={labelStyle}>Email Address</label>
             <input
-              type="password"
-              name="password"
-              value={formData.password}
+              name="email"
+              type="email"
+              placeholder="disha@example.com"
+              value={form.email}
               onChange={handleChange}
-              placeholder="Min 8 characters"
               required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #d1d5db',
-                borderRadius: '8px',
-                fontSize: '14px',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
+              style={inputStyle}
             />
           </div>
 
-          {/* Register Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: '100%',
-              padding: '12px',
-              backgroundColor: loading ? '#93c5fd' : '#1e40af',
-              color: 'white',
-              border: 'none',
-              borderRadius: '8px',
-              fontSize: '16px',
-              fontWeight: '600',
-              cursor: loading ? 'not-allowed' : 'pointer'
-            }}
-          >
-            {loading ? '⏳ Creating account...' : '✅ Create Account'}
+          <div>
+            <label style={labelStyle}>Organization Name</label>
+            <input
+              name="organization_name"
+              type="text"
+              placeholder="HDFC Bank"
+              value={form.organization_name}
+              onChange={handleChange}
+              required
+              style={inputStyle}
+            />
+          </div>
+
+          <div>
+            <label style={labelStyle}>Password</label>
+            <input
+              name="password"
+              type="password"
+              placeholder="Min 8 characters"
+              value={form.password}
+              onChange={handleChange}
+              required
+              minLength={8}
+              style={inputStyle}
+            />
+          </div>
+
+          <button type="submit" disabled={loading} style={btnStyle}>
+            {loading ? 'Creating Account...' : 'Create Account'}
           </button>
 
         </form>
 
-        {/* Login Link */}
-        <p style={{
-          textAlign: 'center',
-          marginTop: '20px',
-          fontSize: '14px',
-          color: '#6b7280'
-        }}>
+        <p style={{ textAlign: 'center', fontSize: '13px', color: '#64748b', marginTop: '24px', marginBottom: 0 }}>
           Already have an account?{' '}
-          <Link
-            to="/login"
-            style={{ color: '#1e40af', fontWeight: '600' }}
-          >
+          <Link to="/login" style={{ color: '#1e293b', fontWeight: '700', textDecoration: 'none' }}>
             Sign in here
           </Link>
         </p>
 
       </div>
     </div>
-  )
+  );
 }
