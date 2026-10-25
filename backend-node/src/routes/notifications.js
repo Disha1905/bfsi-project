@@ -1,52 +1,26 @@
-const express = require('express')
-const router  = express.Router()
-const {
-  sendAnomalyAlert,
-  sendTaskReminder,
-  sendReportReady
-} = require('../services/emailService')
+﻿const express = require('express');
+const router  = express.Router();
 
-// POST /notify/anomaly
-router.post('/anomaly', async (req, res) => {
-  try {
-    const result = await sendAnomalyAlert(req.body)
-    res.json(result)
-  } catch (err) {
-    res.status(500).json({ error: err.message })
-  }
-})
+let notifications = [
+  { id: 1, type: 'alert',   title: 'High Risk Entity Detected',   message: 'State Bank of India flagged with risk score 0.82', time: '2 min ago',  read: false },
+  { id: 2, type: 'warning', title: 'Task Overdue',                 message: 'Capital Adequacy Reporting is past due date',       time: '15 min ago', read: false },
+  { id: 3, type: 'info',    title: 'New RBI Circular',             message: 'RBI/2024/089 on KYC guidelines published',          time: '1 hr ago',   read: false },
+  { id: 4, type: 'alert',   title: 'Anomaly Detected',             message: '3 suspicious transactions flagged for review',      time: '2 hr ago',   read: true  },
+  { id: 5, type: 'success', title: 'ML Model Retrained',           message: 'IsolationForest updated with 320 samples',          time: '3 hr ago',   read: true  },
+  { id: 6, type: 'warning', title: 'Compliance Deadline Tomorrow', message: 'STR Filing due by 2026-10-30',                      time: '5 hr ago',   read: true  },
+];
 
-// POST /notify/task-reminder
-router.post('/task-reminder', async (req, res) => {
-  try {
-    const result = await sendTaskReminder(req.body)
-    res.json(result)
-  } catch (err) {
-    res.status(500).json({ error: err.message })
-  }
-})
-
-// POST /notify/report-ready
-router.post('/report-ready', async (req, res) => {
-  try {
-    const result = await sendReportReady(req.body)
-    res.json(result)
-  } catch (err) {
-    res.status(500).json({ error: err.message })
-  }
-})
-
-// GET /notify/logs
-router.get('/logs', (req, res) => {
+router.get('/', function(req, res) {
   res.json({
-    message: 'Notification service is active.',
-    smtp_configured: !!(process.env.SMTP_USER && process.env.SMTP_PASS),
-    endpoints: [
-      'POST /notify/anomaly',
-      'POST /notify/task-reminder',
-      'POST /notify/report-ready'
-    ]
-  })
-})
+    notifications: notifications,
+    total:         notifications.length,
+    unread:        notifications.filter(function(n) { return !n.read; }).length,
+  });
+});
 
-module.exports = router
+router.post('/read', function(req, res) {
+  notifications = notifications.map(function(n) { return Object.assign({}, n, { read: true }); });
+  res.json({ message: 'All marked as read', unread: 0 });
+});
+
+module.exports = router;
