@@ -25,15 +25,31 @@
   box-sizing: border-box;
 }
 
-body {
+html, body, #root {
   margin: 0;
+  min-height: 100vh;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #060913;
-  color: #f8fafc;
+  background-color: #060913 !important;
+  color: #f8fafc !important;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Harmonize legacy light inline styles across all pages into the unified dark console */
+/* Convert ALL light page backgrounds (#f1f5f9, #f8fafc, #f3f4f6, #eff6ff, #f9fafb) to Obsidian Canvas */
+[style*="background: rgb(241, 245, 249)"],
+[style*="background-color: rgb(241, 245, 249)"],
+[style*="background: rgb(248, 250, 252)"],
+[style*="background-color: rgb(248, 250, 252)"],
+[style*="background: rgb(243, 244, 246)"],
+[style*="background-color: rgb(243, 244, 246)"],
+[style*="background: rgb(249, 250, 251)"],
+[style*="background-color: rgb(249, 250, 251)"],
+[style*="background: rgb(239, 246, 255)"],
+[style*="background-color: rgb(239, 246, 255)"] {
+  background-color: #060913 !important;
+  color: #f8fafc !important;
+}
+
+/* Convert ALL white cards/containers/pills to Elevated Dark Surface */
 [style*="background: rgb(255, 255, 255)"],
 [style*="background-color: rgb(255, 255, 255)"],
 [style*="background: #fff"],
@@ -43,14 +59,22 @@ body {
   border-color: #1f2937 !important;
 }
 
-[style*="background: rgb(241, 245, 249)"],
-[style*="background: rgb(248, 250, 252)"],
-[style*="background-color: rgb(243, 244, 246)"] {
-  background-color: #060913 !important;
-  color: #f8fafc !important;
+/* Improve contrast for dark-grey inline text on dark cards */
+[style*="color: rgb(30, 41, 59)"],
+[style*="color: rgb(15, 23, 42)"],
+[style*="color: rgb(31, 41, 55)"],
+[style*="color: rgb(51, 65, 85)"],
+[style*="color: rgb(55, 65, 81)"] {
+  color: #f1f5f9 !important;
 }
 
-h1, h2, h3 {
+[style*="color: rgb(100, 116, 139)"],
+[style*="color: rgb(107, 114, 128)"],
+[style*="color: rgb(71, 85, 105)"] {
+  color: #94a3b8 !important;
+}
+
+h1, h2, h3, h4 {
   color: #f8fafc !important;
 }
 
