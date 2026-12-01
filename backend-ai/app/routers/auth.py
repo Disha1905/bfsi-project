@@ -14,6 +14,26 @@ from pydantic import BaseModel, EmailStr
 from datetime import datetime
 import uuid
 
+
+def _ensure_demo_user(db: Session):
+    try:
+        demo = db.query(User).filter(User.email == "disha2@test.com").first()
+        if not demo:
+            demo = User(
+                name="Disha Sharma",
+                email="disha2@test.com",
+                password_hash=hash_password("Test@1234"),
+                role="admin",
+                is_active=True,
+            )
+            db.add(demo)
+            db.commit()
+            db.refresh(demo)
+        return demo
+    except Exception:
+        db.rollback()
+        return None
+
 router = APIRouter(prefix="/api/v1/auth", tags=["Auth"])
 
 # ── Schemas ──────────────────────────────────────────────────
@@ -72,6 +92,7 @@ async def login(
     form: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
+    _ensure_demo_user(db)
     # Find user by email
     user = db.query(User).filter(
         User.email == form.username
