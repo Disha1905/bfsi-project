@@ -58,16 +58,16 @@ export default function DocumentUpload() {
   }
 
   var S = {
-    page:    { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#f8fafc', maxWidth: '800px' },
+    page:    { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#060913', maxWidth: '800px' },
     h1:      { fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' },
     sub:     { color: '#94a3b8', fontSize: '14px', marginBottom: '24px' },
-    card:    { background: '#111827', border: '1px solid #f8fafc', borderRadius: '12px', padding: '24px', marginBottom: '20px' },
-    drop:    { border: '2px dashed ' + (dragOver ? '#6366f1' : '#f8fafc'), borderRadius: '10px', padding: '40px', textAlign: 'center', cursor: 'pointer', background: dragOver ? '#f0f0ff' : '#060913', transition: 'all 0.2s' },
-    btn:     { background: '#6366f1', color: '#fff', border: 'none', borderRadius: '8px', padding: '12px 28px', cursor: uploading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '600', marginTop: '16px', opacity: uploading ? 0.7 : 1 },
+    card:    { background: '#111827', border: '1px solid #060913', borderRadius: '12px', padding: '24px', marginBottom: '20px' },
+    drop:    { border: '2px dashed ' + (dragOver ? '#6366f1' : '#060913'), borderRadius: '10px', padding: '40px', textAlign: 'center', cursor: 'pointer', background: dragOver ? '#f0f0ff' : '#060913', transition: 'all 0.2s' },
+    btn:     { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '8px', padding: '12px 28px', cursor: uploading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '600', marginTop: '16px', opacity: uploading ? 0.7 : 1 },
     success: { background: '#111827', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '16px', color: '#166534' },
-    errorB:  { background: '#111827', border: '1px solid #f8fafc', borderRadius: '8px', padding: '16px', color: '#991b1b' },
+    errorB:  { background: '#111827', border: '1px solid #060913', borderRadius: '8px', padding: '16px', color: '#991b1b' },
     tag:     { background: '#ede9fe', color: '#5b21b6', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', display: 'inline-block', margin: '4px' },
-    stat:    { display: 'inline-block', background: '#060913', border: '1px solid #f8fafc', borderRadius: '8px', padding: '12px 20px', marginRight: '12px', textAlign: 'center' },
+    stat:    { display: 'inline-block', background: '#060913', border: '1px solid #060913', borderRadius: '8px', padding: '12px 20px', marginRight: '12px', textAlign: 'center' },
   };
 
   return (

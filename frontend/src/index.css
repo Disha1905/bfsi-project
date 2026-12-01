@@ -25,10 +25,22 @@ h1, h2, h3, h4 {
   color: #f8fafc;
 }
 
+button {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
 input, textarea, select {
   background-color: #1e293b !important;
   color: #f8fafc !important;
   border-color: #334155 !important;
+}
+
+table {
+  background-color: #111827 !important;
+}
+
+table thead tr {
+  background-color: #0b101d !important;
 }
 
 table th {
@@ -36,11 +48,19 @@ table th {
   border-bottom: 1px solid #1e293b !important;
 }
 
+table tbody tr {
+  background-color: #111827 !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #162032 !important;
+}
+
 table td {
   color: #e2e8f0 !important;
   border-bottom: 1px solid #1e293b !important;
 }
 
-table tr:hover td {
-  background-color: rgba(99, 102, 241, 0.08) !important;
+table tbody tr:hover td {
+  background-color: rgba(99, 102, 241, 0.12) !important;
 }

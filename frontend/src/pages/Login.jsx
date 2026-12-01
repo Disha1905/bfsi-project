@@ -53,7 +53,7 @@ export default function Login() {
   return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(135deg,#f8fafc 0%,#1e3a5f 50%,#f8fafc 100%)',
+      background: 'linear-gradient(135deg,#060913 0%,#1e3a5f 50%,#060913 100%)',
       fontFamily: 'Segoe UI, sans-serif'
     }}>
       <div style={{ width: '100%', maxWidth: '420px', padding: '0 20px' }}>
@@ -70,19 +70,19 @@ export default function Login() {
           backgroundColor: '#111827', borderRadius: '16px', padding: '36px',
           boxShadow: '0 25px 50px rgba(0,0,0,0.4)'
         }}>
-          <h2 style={{ fontSize: '20px', fontWeight: '600', color: '#f8fafc', marginBottom: '24px', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: '600', color: '#060913', marginBottom: '24px', textAlign: 'center' }}>
             Sign in to your account
           </h2>
 
           {error && (
-            <div style={{ backgroundColor: '#111827', border: '1px solid #f8fafc', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#dc2626', fontSize: '14px' }}>
+            <div style={{ backgroundColor: '#111827', border: '1px solid #060913', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#dc2626', fontSize: '14px' }}>
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit}>
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#cbd5e1', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#f8fafc', marginBottom: '6px' }}>
                 Email Address
               </label>
               <input
@@ -92,15 +92,15 @@ export default function Login() {
                 required
                 placeholder="disha2@test.com"
                 style={{
-                  width: '100%', padding: '10px 14px', border: '1px solid #f8fafc',
-                  borderRadius: '8px', fontSize: '14px', color: '#f8fafc',
+                  width: '100%', padding: '10px 14px', border: '1px solid #060913',
+                  borderRadius: '8px', fontSize: '14px', color: '#060913',
                   outline: 'none', boxSizing: 'border-box'
                 }}
               />
             </div>
 
             <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#cbd5e1', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#f8fafc', marginBottom: '6px' }}>
                 Password
               </label>
               <input
@@ -110,8 +110,8 @@ export default function Login() {
                 required
                 placeholder="Enter your password"
                 style={{
-                  width: '100%', padding: '10px 14px', border: '1px solid #f8fafc',
-                  borderRadius: '8px', fontSize: '14px', color: '#f8fafc',
+                  width: '100%', padding: '10px 14px', border: '1px solid #060913',
+                  borderRadius: '8px', fontSize: '14px', color: '#060913',
                   outline: 'none', boxSizing: 'border-box'
                 }}
               />
@@ -145,8 +145,8 @@ export default function Login() {
           <p style={{ color: '#94a3b8', fontSize: '12px', margin: '0 0 8px 0', fontWeight: '600', textTransform: 'uppercase' }}>
             Demo Credentials
           </p>
-          <p style={{ color: '#f8fafc', fontSize: '13px', margin: '0 0 4px 0' }}>Email: disha2@test.com</p>
-          <p style={{ color: '#f8fafc', fontSize: '13px', margin: '0 0 12px 0' }}>Password: Test@1234</p>
+          <p style={{ color: '#060913', fontSize: '13px', margin: '0 0 4px 0' }}>Email: disha2@test.com</p>
+          <p style={{ color: '#060913', fontSize: '13px', margin: '0 0 12px 0' }}>Password: Test@1234</p>
           <button onClick={fillDemo} style={{
             width: '100%', padding: '8px', backgroundColor: 'rgba(56,189,248,0.15)',
             color: '#38bdf8', border: '1px solid rgba(56,189,248,0.3)',

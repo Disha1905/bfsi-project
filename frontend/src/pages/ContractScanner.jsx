@@ -12,8 +12,8 @@ export default function ContractScanner() {
   const [rawResponse, setRawResponse] = useState("")
 
   const riskColors = {
-    "Penalty and Enforcement": "#fee2e2",
-    "Indemnity and Liability": "#fef3c7",
+    "Penalty and Enforcement": "#162032",
+    "Indemnity and Liability": "#162032",
     "Data Privacy": "#fde8d8"
   }
 
@@ -72,12 +72,12 @@ export default function ContractScanner() {
       <div style={{ background: '#111827', borderRadius: "12px", padding: "24px",
                     boxShadow: "0 1px 4px rgba(0,0,0,0.1)", marginBottom: "24px" }}>
         <div style={{ marginBottom: "16px" }}>
-          <label style={{ display: "block", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
+          <label style={{ display: "block", fontWeight: "600", marginBottom: "8px", color: "#f8fafc" }}>
             Select PDF Contract
           </label>
           <input type="file" accept=".pdf"
             onChange={e => { setFile(e.target.files[0]); setResult(null); setError(""); setRawResponse("") }}
-            style={{ padding: "8px", border: "1px solid #f8fafc", borderRadius: "8px", width: "100%" }}
+            style={{ padding: "8px", border: "1px solid #060913", borderRadius: "8px", width: "100%" }}
           />
         </div>
         {file && (
@@ -147,8 +147,8 @@ export default function ContractScanner() {
                     <tr style={{ background: "#060913" }}>
                       {["#", "Clause Text", "Type", "Confidence", "Risk"].map((h, i) => (
                         <th key={i} style={{ padding: "10px 12px", textAlign: "left",
-                                            fontWeight: "600", color: "#cbd5e1",
-                                            borderBottom: "2px solid #f8fafc" }}>{h}</th>
+                                            fontWeight: "600", color: "#f8fafc",
+                                            borderBottom: "2px solid #060913" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -158,13 +158,13 @@ export default function ContractScanner() {
                         style={{ background: row.flagged
                                    ? (riskColors[row.clause_type] || "#fef9c3")
                                    : (i % 2 === 0 ? "white" : "#060913"),
-                                 borderBottom: "1px solid #f8fafc" }}>
+                                 borderBottom: "1px solid #060913" }}>
                         <td style={{ padding: "10px 12px", color: "#94a3b8" }}>{i + 1}</td>
-                        <td style={{ padding: "10px 12px", color: "#f8fafc",
+                        <td style={{ padding: "10px 12px", color: "#060913",
                                      maxWidth: "380px" }}>{row.text}</td>
                         <td style={{ padding: "10px 12px", color: "#1e3a5f",
                                      fontWeight: "500" }}>{row.clause_type}</td>
-                        <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>
+                        <td style={{ padding: "10px 12px", color: "#f8fafc" }}>
                           {(row.confidence * 100).toFixed(0)}%
                         </td>
                         <td style={{ padding: "10px 12px" }}>

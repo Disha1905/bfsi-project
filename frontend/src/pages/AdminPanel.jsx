@@ -132,34 +132,34 @@ export default function AdminPanel() {
   // STYLES
   // -------------------------------------------------------
   var styles = {
-    page:       { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#f8fafc' },
+    page:       { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#060913' },
     heading:    { fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' },
     subheading: { color: '#94a3b8', marginBottom: '24px', fontSize: '14px' },
     statRow:    { display: 'flex', gap: '16px', marginBottom: '24px', flexWrap: 'wrap' },
-    statCard:   { background: '#111827', border: '1px solid #f8fafc', borderRadius: '10px', padding: '20px', flex: '1', minWidth: '150px' },
+    statCard:   { background: '#111827', border: '1px solid #060913', borderRadius: '10px', padding: '20px', flex: '1', minWidth: '150px' },
     statNum:    { fontSize: '28px', fontWeight: 'bold', color: '#6366f1' },
     statLbl:    { fontSize: '13px', color: '#94a3b8', marginTop: '4px' },
-    tabRow:     { display: 'flex', gap: '8px', marginBottom: '20px', borderBottom: '2px solid #f8fafc', paddingBottom: '0' },
-    card:       { background: '#111827', border: '1px solid #f8fafc', borderRadius: '10px', padding: '20px' },
+    tabRow:     { display: 'flex', gap: '8px', marginBottom: '20px', borderBottom: '2px solid #060913', paddingBottom: '0' },
+    card:       { background: '#111827', border: '1px solid #060913', borderRadius: '10px', padding: '20px' },
     table:      { width: '100%', borderCollapse: 'collapse', fontSize: '14px' },
-    th:         { textAlign: 'left', padding: '10px 12px', background: '#060913', borderBottom: '1px solid #f8fafc', fontWeight: '600', color: '#94a3b8', fontSize: '12px' },
+    th:         { textAlign: 'left', padding: '10px 12px', background: '#060913', borderBottom: '1px solid #060913', fontWeight: '600', color: '#94a3b8', fontSize: '12px' },
     td:         { padding: '12px', borderBottom: '1px solid #060913', verticalAlign: 'middle' },
-    editBtn:    { background: '#6366f1', color: '#fff', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', marginRight: '6px' },
-    disableBtn: { border: '1px solid #f8fafc', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', background: '#111827' },
+    editBtn:    { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', marginRight: '6px' },
+    disableBtn: { border: '1px solid #060913', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', background: '#111827' },
     // MODAL
     overlay:    { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' },
     modal:      { background: '#111827', borderRadius: '12px', padding: '28px', width: '380px', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' },
     modalTitle: { fontSize: '18px', fontWeight: 'bold', marginBottom: '6px' },
     modalSub:   { fontSize: '13px', color: '#94a3b8', marginBottom: '20px' },
-    label:      { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#cbd5e1' },
-    select:     { width: '100%', padding: '10px 12px', border: '1px solid #f8fafc', borderRadius: '8px', fontSize: '14px', marginBottom: '20px' },
-    saveBtn:    { background: '#6366f1', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600', marginRight: '10px' },
-    cancelBtn:  { background: '#060913', color: '#cbd5e1', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600' },
+    label:      { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#f8fafc' },
+    select:     { width: '100%', padding: '10px 12px', border: '1px solid #060913', borderRadius: '8px', fontSize: '14px', marginBottom: '20px' },
+    saveBtn:    { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600', marginRight: '10px' },
+    cancelBtn:  { background: '#060913', color: '#f8fafc', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600' },
     // TOAST
-    toast:      { position: 'fixed', bottom: '24px', right: '24px', background: '#f8fafc', color: '#fff', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 2000, boxShadow: '0 4px 12px rgba(0,0,0,0.3)' },
+    toast:      { position: 'fixed', bottom: '24px', right: '24px', background: '#060913', color: '#111827', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 2000, boxShadow: '0 4px 12px rgba(0,0,0,0.3)' },
     // HEALTH
     healthGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' },
-    healthCard: { border: '1px solid #f8fafc', borderRadius: '10px', padding: '16px', background: '#060913' },
+    healthCard: { border: '1px solid #060913', borderRadius: '10px', padding: '16px', background: '#060913' },
     dot:        { width: '10px', height: '10px', borderRadius: '50%', display: 'inline-block', marginRight: '8px' },
     // SETTINGS
     settingRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid #060913' },
@@ -182,7 +182,7 @@ export default function AdminPanel() {
   function statusBadge(status) {
     var active = status === 'Active';
     return (
-      <span style={{ background: active ? '#dcfce7' : '#fee2e2', color: active ? '#166534' : '#991b1b', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
+      <span style={{ background: active ? '#162032' : '#162032', color: active ? '#166534' : '#991b1b', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
         {status}
       </span>
     );
@@ -249,7 +249,7 @@ export default function AdminPanel() {
                 placeholder="Search users..."
                 value={search}
                 onChange={function(e) { setSearch(e.target.value); }}
-                style={{ padding: '8px 12px', border: '1px solid #f8fafc', borderRadius: '8px', fontSize: '14px', width: '200px' }}
+                style={{ padding: '8px 12px', border: '1px solid #060913', borderRadius: '8px', fontSize: '14px', width: '200px' }}
               />
               <button style={{ ...styles.editBtn, background: '#10b981' }} onClick={function() { showToast('Invite User feature coming soon - connect to your email provider'); }}>+ Invite User</button>
             </div>
@@ -270,7 +270,7 @@ export default function AdminPanel() {
             <tbody>
               {filteredUsers.map(function(u) {
                 return (
-                  <tr key={u.id} style={{ background: u.status === 'Inactive' ? '#fafafa' : '#fff' }}>
+                  <tr key={u.id} style={{ background: u.status === 'Inactive' ? '#111827' : '#111827' }}>
                     <td style={styles.td}>
                       <div style={{ fontWeight: '600' }}>{u.name}</div>
                     </td>
@@ -296,8 +296,8 @@ export default function AdminPanel() {
                         style={{
                           ...styles.disableBtn,
                           color:            u.status === 'Active' ? '#dc2626' : '#10b981',
-                          borderColor:      u.status === 'Active' ? '#f8fafc' : '#bbf7d0',
-                          background:       u.status === 'Active' ? '#fff5f5' : '#f0fdf4',
+                          borderColor:      u.status === 'Active' ? '#060913' : '#bbf7d0',
+                          background:       u.status === 'Active' ? '#fff5f5' : '#162032',
                         }}
                         onClick={function() { handleToggleStatus(u.id); }}
                       >
@@ -364,7 +364,7 @@ export default function AdminPanel() {
                   onClick={function() { handleSettingToggle(s.key); }}
                   style={{
                     ...styles.toggle,
-                    background: on ? '#6366f1' : '#f8fafc',
+                    background: on ? '#6366f1' : '#060913',
                   }}
                   title={on ? 'Click to disable' : 'Click to enable'}
                 >

@@ -117,7 +117,7 @@ export default function FraudAlerts() {
 
       {toast && (
         <div style={{ position: "fixed", bottom: "24px", right: "24px",
-                      background: "#f8fafc", color: "#fff", padding: "12px 20px",
+                      background: "#060913", color: "#111827", padding: "12px 20px",
                       borderRadius: "8px", fontSize: "14px", zIndex: 9999,
                       boxShadow: "0 4px 12px rgba(0,0,0,0.4)" }}>
           {toast}
@@ -160,7 +160,7 @@ export default function FraudAlerts() {
       ) : (
         <div style={{ background: '#111827', borderRadius: "12px",
                       boxShadow: "0 1px 4px rgba(0,0,0,0.1)", overflow: "hidden" }}>
-          <div style={{ padding: "20px 24px", borderBottom: "1px solid #f8fafc" }}>
+          <div style={{ padding: "20px 24px", borderBottom: "1px solid #060913" }}>
             <h2 style={{ fontSize: "17px", fontWeight: "bold", color: "#1e3a5f" }}>
               Flagged Transactions ({transactions.length})
             </h2>
@@ -171,8 +171,8 @@ export default function FraudAlerts() {
                 <tr style={{ background: "#060913" }}>
                   {["ID", "Entity", "Type", "Amount (INR)", "Date", "Anomaly Score", "Reason", "Action"].map((h, i) => (
                     <th key={i} style={{ padding: "12px 16px", textAlign: "left",
-                                        fontWeight: "600", color: "#cbd5e1",
-                                        borderBottom: "2px solid #f8fafc",
+                                        fontWeight: "600", color: "#f8fafc",
+                                        borderBottom: "2px solid #060913",
                                         whiteSpace: "nowrap" }}>{h}</th>
                   ))}
                 </tr>
@@ -180,13 +180,13 @@ export default function FraudAlerts() {
               <tbody>
                 {transactions.map((txn, i) => (
                   <tr key={txn.transaction_id || i}
-                    style={{ background: i % 2 === 0 ? "#fff" : "#fafafa",
+                    style={{ background: i % 2 === 0 ? "#111827" : "#111827",
                              borderBottom: "1px solid #060913" }}>
                     <td style={{ padding: "12px 16px", fontWeight: "600",
                                  color: "#1e3a5f", whiteSpace: "nowrap" }}>
                       {txn.transaction_id}
                     </td>
-                    <td style={{ padding: "12px 16px", color: "#cbd5e1" }}>{txn.entity}</td>
+                    <td style={{ padding: "12px 16px", color: "#f8fafc" }}>{txn.entity}</td>
                     <td style={{ padding: "12px 16px" }}>
                       <span style={{ background: "#e0f2fe", color: "#0369a1",
                                      padding: "2px 8px", borderRadius: "999px",
@@ -195,7 +195,7 @@ export default function FraudAlerts() {
                       </span>
                     </td>
                     <td style={{ padding: "12px 16px", fontWeight: "600",
-                                 color: txn.amount > 1000000 ? "#dc2626" : "#cbd5e1",
+                                 color: txn.amount > 1000000 ? "#dc2626" : "#f8fafc",
                                  whiteSpace: "nowrap" }}>
                       {formatAmount(txn.amount)}
                     </td>

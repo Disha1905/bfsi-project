@@ -42,8 +42,8 @@ export default function AuditTrail() {
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '24px' };
   const statCard = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
   const tableWrap = { background: '#111827', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden' };
-  const th = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', background: '#060913', borderBottom: '1px solid #f8fafc' };
-  const td = { padding: '14px 16px', fontSize: '13px', color: '#cbd5e1', borderBottom: '1px solid #060913' };
+  const th = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', background: '#060913', borderBottom: '1px solid #060913' };
+  const td = { padding: '14px 16px', fontSize: '13px', color: '#f8fafc', borderBottom: '1px solid #060913' };
 
   const success = mockLogs.filter(l => l.status === 'SUCCESS').length;
   const failed = mockLogs.filter(l => l.status === 'FAILED').length;
@@ -51,7 +51,7 @@ export default function AuditTrail() {
 
   return (
     <div style={page}>
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Audit Trail</h1>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Audit Trail</h1>
       <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>Complete log of all system actions and user activities</p>
 
       <div style={statsRow}>
@@ -73,13 +73,13 @@ export default function AuditTrail() {
           placeholder="Search user, action, resource..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          style={{ flex: 1, minWidth: '240px', padding: '10px 16px', borderRadius: '10px', border: '1px solid #f8fafc', fontSize: '14px', outline: 'none', background: '#111827' }}
+          style={{ flex: 1, minWidth: '240px', padding: '10px 16px', borderRadius: '10px', border: '1px solid #060913', fontSize: '14px', outline: 'none', background: '#111827' }}
         />
         {['All', 'SUCCESS', 'FAILED', 'BLOCKED'].map(s => (
           <button
             key={s}
             onClick={() => setStatusFilter(s)}
-            style={{ padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: statusFilter === s ? '#f8fafc' : '#f8fafc', color: statusFilter === s ? '#fff' : '#cbd5e1' }}
+            style={{ padding: '10px 18px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: statusFilter === s ? '#060913' : '#060913', color: statusFilter === s ? '#111827' : '#f8fafc' }}
           >
             {s}
           </button>
@@ -97,7 +97,7 @@ export default function AuditTrail() {
           </thead>
           <tbody>
             {filtered.map((log, i) => (
-              <tr key={log.id} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+              <tr key={log.id} style={{ background: i % 2 === 0 ? '#111827' : '#111827' }}>
                 <td style={{ ...td, fontFamily: 'monospace', fontSize: '12px' }}>{log.timestamp}</td>
                 <td style={td}>{log.user}</td>
                 <td style={td}>

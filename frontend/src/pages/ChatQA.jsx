@@ -74,7 +74,7 @@ export default function ChatQA() {
               padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', cursor: 'pointer',
               fontSize: '12px', fontWeight: 700,
               background: regulator === reg ? 'var(--accent-primary)' : 'var(--bg-subtle)',
-              color: regulator === reg ? '#fff' : 'var(--text-secondary)'
+              color: regulator === reg ? '#111827' : 'var(--text-secondary)'
             }}>{reg}</button>
           ))}
         </div>
@@ -98,7 +98,7 @@ export default function ChatQA() {
             <div style={{
               maxWidth: '78%', padding: '16px 20px', borderRadius: '14px',
               background: m.role === 'user' ? 'var(--accent-primary)' : 'var(--bg-surface)',
-              color: m.role === 'user' ? '#fff' : 'var(--text-primary)',
+              color: m.role === 'user' ? '#111827' : 'var(--text-primary)',
               border: m.role === 'user' ? 'none' : '1px solid var(--border-color)',
               boxShadow: 'var(--shadow-sm)', fontSize: '14px', lineHeight: 1.6
             }}>
@@ -156,7 +156,7 @@ export default function ChatQA() {
           style={{ flex: 1, padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--border-color)', background: 'var(--bg-subtle)', color: 'var(--text-primary)', fontSize: '14px', outline: 'none' }}
         />
         <button onClick={() => send()} disabled={loading || !input.trim()} style={{
-          padding: '12px 24px', borderRadius: '10px', border: 'none', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, cursor: 'pointer'
+          padding: '12px 24px', borderRadius: '10px', border: 'none', background: 'var(--accent-primary)', color: '#111827', fontWeight: 600, cursor: 'pointer'
         }}>
           Ask AI
         </button>

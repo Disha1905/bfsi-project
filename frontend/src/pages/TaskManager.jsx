@@ -39,8 +39,8 @@ export default function TaskManager() {
   const pageStyle = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const statsRow  = { display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '14px', marginBottom: '28px' };
   const statCard  = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
-  const th        = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', background: '#060913', borderBottom: '1px solid #f8fafc' };
-  const td        = { padding: '14px 16px', fontSize: '13px', color: '#cbd5e1', borderBottom: '1px solid #060913' };
+  const th        = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', background: '#060913', borderBottom: '1px solid #060913' };
+  const td        = { padding: '14px 16px', fontSize: '13px', color: '#f8fafc', borderBottom: '1px solid #060913' };
 
   const statuses  = ['All', 'Pending', 'In Progress', 'Completed', 'Overdue'];
   const filtered  = filter === 'All' ? tasks : tasks.filter(t => t.status === filter);
@@ -55,7 +55,7 @@ export default function TaskManager() {
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -65,10 +65,10 @@ export default function TaskManager() {
 
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Task Manager</h1>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Task Manager</h1>
           <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Track and manage all compliance tasks and deadlines</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600', fontSize: '13px' }}>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600', fontSize: '13px' }}>
           Refresh
         </button>
       </div>
@@ -90,7 +90,7 @@ export default function TaskManager() {
 
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
         {statuses.map(s => (
-          <button key={s} onClick={() => setFilter(s)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === s ? '#f8fafc' : '#f8fafc', color: filter === s ? '#fff' : '#cbd5e1' }}>
+          <button key={s} onClick={() => setFilter(s)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === s ? '#060913' : '#060913', color: filter === s ? '#111827' : '#f8fafc' }}>
             {s} {s !== 'All' && <span style={{ marginLeft: '4px', opacity: 0.7 }}>({tasks.filter(t => t.status === s).length})</span>}
           </button>
         ))}
@@ -108,11 +108,11 @@ export default function TaskManager() {
           <tbody>
             {filtered.map((task, i) => (
               <tr key={task.id || i}
-                style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}
+                style={{ background: i % 2 === 0 ? '#111827' : '#111827' }}
                 onMouseEnter={e => e.currentTarget.style.background = '#f0f9ff'}
-                onMouseLeave={e => e.currentTarget.style.background = i % 2 === 0 ? '#fff' : '#fafafa'}>
+                onMouseLeave={e => e.currentTarget.style.background = i % 2 === 0 ? '#111827' : '#111827'}>
 
-                <td style={{ ...td, fontWeight: '600', color: '#f8fafc', maxWidth: '220px' }}>
+                <td style={{ ...td, fontWeight: '600', color: '#060913', maxWidth: '220px' }}>
                   {task.title}
                 </td>
 
