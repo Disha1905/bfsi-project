@@ -1,30 +1,30 @@
 ﻿import React, { createContext, useContext, useState, useEffect } from 'react';
 
-var ThemeContext = createContext(null);
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  var saved = localStorage.getItem('bfsi_theme') || 'light';
-  var [theme, setTheme] = useState(saved);
+  const [theme, setTheme] = useState(() => localStorage.getItem('bfsi_theme') || 'dark');
 
-  useEffect(function() {
+  useEffect(() => {
     localStorage.setItem('bfsi_theme', theme);
-    document.body.style.background = theme === 'dark' ? '#0f172a' : '#f1f5f9';
-    document.body.style.color      = theme === 'dark' ? '#e2e8f0' : '#1e293b';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.style.backgroundColor = theme === 'dark' ? '#090d16' : '#f8fafc';
+    document.body.style.color = theme === 'dark' ? '#f8fafc' : '#0f172a';
   }, [theme]);
 
-  function toggleTheme() {
-    setTheme(function(prev) { return prev === 'dark' ? 'light' : 'dark'; });
-  }
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme: theme, toggleTheme: toggleTheme, isDark: theme === 'dark' }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, isDark: theme === 'dark' }}>
       {children}
     </ThemeContext.Provider>
   );
 }
 
 export function useTheme() {
-  var ctx = useContext(ThemeContext);
+  const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be inside ThemeProvider');
   return ctx;
 }

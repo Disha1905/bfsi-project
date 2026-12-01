@@ -1,212 +1,255 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
-const NAV_ITEMS = [
-  { path: '/dashboard',   icon: 'chart',  label: 'Dashboard'           },
-  { path: '/chat',        icon: 'robot',  label: 'AI Chat Q&A'         },
-  { path: '/anomaly',     icon: 'search', label: 'Anomaly Monitor'      },
-  { path: '/risk',        icon: 'warn',   label: 'Risk Intelligence'    },
-  { path: '/circulars',   icon: 'doc',    label: 'Circular Library'     },
-  { path: '/tasks',       icon: 'check',  label: 'Task Manager'         },
-  { path: '/calendar',    icon: 'cal',    label: 'Compliance Calendar'  },
-  { path: '/audit',       icon: 'lock',   label: 'Audit Trail'          },
-  { path: '/reports',     icon: 'report', label: 'Reports'              },
-  { path: '/impact',      icon: 'target', label: 'Impact Analyzer'      },
-  { path: '/admin',       icon: 'gear',   label: 'Admin Panel'          },
-  { path: '/contract-scanner', icon: 'contract', label: 'Contract Scanner' },
-  { path: '/fraud-alerts',      icon: 'fraud',    label: 'Fraud Alerts' },
+const NAV_GROUPS = [
+  {
+    title: 'OVERVIEW',
+    items: [
+      { path: '/dashboard', label: 'Command Center', icon: 'grid' },
+    ]
+  },
+  {
+    title: 'AI & REGTECH AGENTS',
+    items: [
+      { path: '/impact',           label: 'SOP Gap Agent',      icon: 'layers', badge: 'AI' },
+      { path: '/chat',             label: 'Regulatory RAG',     icon: 'sparkles' },
+      { path: '/circulars',        label: 'Circular Library',   icon: 'book' },
+      { path: '/contract-scanner', label: 'Contract Scanner',   icon: 'file' },
+    ]
+  },
+  {
+    title: 'AML & RISK SURVEILLANCE',
+    items: [
+      { path: '/anomaly',      label: 'AML Anomaly Monitor', icon: 'activity' },
+      { path: '/risk',         label: 'Entity Risk Scoring', icon: 'shield' },
+      { path: '/fraud-alerts', label: 'Fraud Alerts',        icon: 'alert' },
+    ]
+  },
+  {
+    title: 'GOVERNANCE & OPS',
+    items: [
+      { path: '/tasks',    label: 'Remediation Tasks',   icon: 'check' },
+      { path: '/calendar', label: 'Compliance Calendar', icon: 'calendar' },
+      { path: '/audit',    label: 'Audit Trail',         icon: 'lock' },
+      { path: '/reports',  label: 'Board Reports',       icon: 'bar' },
+      { path: '/admin',    label: 'System & Models',     icon: 'sliders' },
+    ]
+  }
 ];
 
-const ICONS = {
-  chart:'📊', robot:'🤖', search:'🔍', warn:'⚠️', doc:'📄',
-  check:'✅', cal:'📅', lock:'🔒', report:'📑', target:'🎯', gear:'⚙️', upload:'📁', user:'👤', contract:'📋', fraud:'🚨',
-};
+function NavIcon({ name }) {
+  const props = { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  switch (name) {
+    case 'grid':     return <svg {...props}><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>;
+    case 'layers':   return <svg {...props}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>;
+    case 'sparkles': return <svg {...props}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>;
+    case 'book':     return <svg {...props}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>;
+    case 'file':     return <svg {...props}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>;
+    case 'activity': return <svg {...props}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>;
+    case 'shield':   return <svg {...props}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+    case 'alert':    return <svg {...props}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>;
+    case 'check':    return <svg {...props}><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>;
+    case 'calendar': return <svg {...props}><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
+    case 'lock':     return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>;
+    case 'bar':      return <svg {...props}><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>;
+    default:         return <svg {...props}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>;
+  }
+}
 
 export default function Sidebar() {
-  const navigate     = useNavigate();
-  const location     = useLocation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { user, logout } = useAuth();
-  const bellRef      = useRef(null);
+  const { isDark, toggleTheme } = useTheme();
+  const bellRef = useRef(null);
 
-  const [collapsed,      setCollapsed]      = useState(false);
-  const [notifications,  setNotifications]  = useState([]);
-  const [unread,         setUnread]         = useState(0);
-  const [showBell,       setShowBell]       = useState(false);
-  const [toast,          setToast]          = useState('');
-  const [markingRead,    setMarkingRead]    = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unread, setUnread] = useState(0);
+  const [showBell, setShowBell] = useState(false);
 
-  function showToast(msg) {
-    setToast(msg);
-    setTimeout(function() { setToast(''); }, 3000);
-  }
-
-  function fetchNotifications() {
+  const fetchNotifications = () => {
     fetch('http://localhost:4000/notifications')
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
+      .then(r => r.json())
+      .then(data => {
         setNotifications(data.notifications || []);
         setUnread(data.unread || 0);
       })
-      .catch(function() {});
-  }
+      .catch(() => {});
+  };
 
-  useEffect(function() {
+  useEffect(() => {
     fetchNotifications();
-    var interval = setInterval(fetchNotifications, 30000);
-    return function() { clearInterval(interval); };
+    const interval = setInterval(fetchNotifications, 15000);
+    return () => clearInterval(interval);
   }, []);
 
-  useEffect(function() {
-    function handleClickOutside(e) {
-      if (bellRef.current && !bellRef.current.contains(e.target)) {
-        setShowBell(false);
-      }
-    }
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (bellRef.current && !bellRef.current.contains(e.target)) setShowBell(false);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return function() { document.removeEventListener('mousedown', handleClickOutside); };
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  function handleMarkAllRead() {
-    setMarkingRead(true);
+  const handleMarkAllRead = () => {
     fetch('http://localhost:4000/notifications/read', { method: 'POST' })
-      .then(function(r) { return r.json(); })
-      .then(function() {
-        setNotifications(function(prev) {
-          return prev.map(function(n) { return Object.assign({}, n, { read: true }); });
-        });
+      .then(() => {
+        setNotifications(prev => prev.map(n => ({ ...n, read: true })));
         setUnread(0);
-        showToast('All notifications marked as read');
       })
-      .catch(function() { showToast('Could not reach notification service'); })
-      .finally(function() { setMarkingRead(false); });
-  }
+      .catch(() => {});
+  };
 
-  function handleLogout() {
-    logout();
-    navigate('/login');
-  }
-
-  function dotColor(type) {
-    if (type === 'alert')   return '#ef4444';
-    if (type === 'warning') return '#f59e0b';
-    if (type === 'success') return '#10b981';
-    return '#6366f1';
-  }
-
-  var W = collapsed ? '64px' : '240px';
+  const W = collapsed ? '72px' : '256px';
 
   return (
-    <div style={{ width: W, minHeight: '100vh', background: '#1e1e2e', color: '#fff', display: 'flex', flexDirection: 'column', transition: 'width 0.25s', overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
-
-      {/* TOAST */}
-      {toast && (
-        <div style={{ position: 'fixed', bottom: '24px', right: '24px', background: '#1e293b', color: '#fff', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 9999, boxShadow: '0 4px 12px rgba(0,0,0,0.4)' }}>
-          {toast}
-        </div>
-      )}
-
-      {/* HEADER */}
-      <div style={{ padding: '16px 12px', borderBottom: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {!collapsed && <span style={{ fontWeight: 'bold', fontSize: '15px' }}>🏦 BFSI Compliance</span>}
-        <button onClick={function() { setCollapsed(function(p) { return !p; }); }} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '16px', marginLeft: collapsed ? 'auto' : '0' }}>
-          {collapsed ? '▶' : '◀'}
-        </button>
-      </div>
-
-      {/* USER INFO */}
-      {!collapsed && user && (
-        <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(255,255,255,0.1)', fontSize: '13px' }}>
-          <div style={{ color: '#a0aec0', marginBottom: '2px' }}>Logged in as</div>
-          <div style={{ fontWeight: '600' }}>{user.name || user.email?.split('@')[0] || 'User'}</div>
-          <div style={{ color: '#718096', fontSize: '12px' }}>{user.email}</div>
-        </div>
-      )}
-
-      {/* NAV ITEMS */}
-      <nav style={{ flex: 1, padding: '8px 0', overflowY: 'auto' }}>
-        {NAV_ITEMS.map(function(item) {
-          var active = location.pathname === item.path;
-          return (
-            <div
-              key={item.path}
-              onClick={function() { navigate(item.path); }}
-              title={collapsed ? item.label : ''}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '12px',
-                padding: '11px 16px', cursor: 'pointer',
-                background: active ? 'rgba(99,102,241,0.25)' : 'transparent',
-                borderLeft: active ? '3px solid #6366f1' : '3px solid transparent',
-                color: active ? '#a5b4fc' : '#cbd5e1',
-                transition: 'background 0.15s',
-                fontSize: '14px',
-              }}
-            >
-              <span style={{ fontSize: '17px', flexShrink: 0 }}>{ICONS[item.icon]}</span>
-              {!collapsed && <span>{item.label}</span>}
+    <aside style={{
+      width: W, minHeight: '100vh', background: 'var(--bg-sidebar)', color: '#f8fafc',
+      display: 'flex', flexDirection: 'column', transition: 'width 0.22s ease',
+      borderRight: '1px solid #1e293b', flexShrink: 0, position: 'relative', zIndex: 50
+    }}>
+      {/* Brand Header */}
+      <div style={{ padding: '18px 16px', borderBottom: '1px solid rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {!collapsed && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#fff' }}>
+              R
             </div>
-          );
-        })}
-      </nav>
-
-      {/* NOTIFICATION BELL */}
-      <div ref={bellRef} style={{ padding: '8px 12px', borderTop: '1px solid rgba(255,255,255,0.1)', position: 'relative' }}>
-        <div
-          onClick={function() { setShowBell(function(p) { return !p; }); }}
-          style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', padding: '8px', borderRadius: '8px', color: '#cbd5e1', position: 'relative' }}
-        >
-          <span style={{ fontSize: '18px' }}>🔔</span>
-          {unread > 0 && (
-            <span style={{ position: 'absolute', top: '4px', left: '20px', background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', fontSize: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-              {unread}
-            </span>
-          )}
-          {!collapsed && <span style={{ fontSize: '14px' }}>Notifications</span>}
-        </div>
-
-        {/* BELL DROPDOWN */}
-        {showBell && (
-          <div style={{ position: 'absolute', bottom: '60px', left: collapsed ? '70px' : '10px', width: '300px', background: '#fff', color: '#1e293b', borderRadius: '10px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', zIndex: 1000, overflow: 'hidden' }}>
-            <div style={{ padding: '12px 16px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontWeight: '700', fontSize: '14px' }}>Notifications</span>
-              <button
-                onClick={handleMarkAllRead}
-                disabled={markingRead || unread === 0}
-                style={{ fontSize: '12px', color: unread === 0 ? '#94a3b8' : '#6366f1', background: 'none', border: 'none', cursor: unread === 0 ? 'default' : 'pointer', fontWeight: '600' }}
-              >
-                {markingRead ? 'Marking...' : 'Mark all read'}
-              </button>
-            </div>
-            <div style={{ maxHeight: '280px', overflowY: 'auto' }}>
-              {notifications.length === 0 && (
-                <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '13px' }}>No notifications</div>
-              )}
-              {notifications.map(function(n) {
-                return (
-                  <div key={n.id} style={{ padding: '10px 16px', borderBottom: '1px solid #f1f5f9', background: n.read ? '#fff' : '#f8f9ff', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: dotColor(n.type), flexShrink: 0, marginTop: '5px' }}></span>
-                    <div>
-                      <div style={{ fontSize: '13px', fontWeight: n.read ? '400' : '600' }}>{n.title}</div>
-                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>{n.message}</div>
-                      <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>{n.time}</div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.01em', color: '#f8fafc' }}>RegSense AI</div>
+              <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
             </div>
           </div>
         )}
+        <button
+          onClick={() => setCollapsed(p => !p)}
+          style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', color: '#94a3b8', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
+        >
+          {collapsed ? '»' : '«'}
+        </button>
       </div>
 
-      {/* LOGOUT */}
-      <div
-        onClick={handleLogout}
-        style={{ padding: '12px 16px', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', color: '#f87171', fontSize: '14px' }}
-      >
-        <span style={{ fontSize: '17px' }}>🚪</span>
-        {!collapsed && <span>Logout</span>}
+      {/* Navigation Groups */}
+      <nav style={{ flex: 1, padding: '12px 10px', overflowY: 'auto' }}>
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title} style={{ marginBottom: '16px' }}>
+            {!collapsed && (
+              <div style={{ fontSize: '10px', fontWeight: 700, color: '#475569', letterSpacing: '0.08em', padding: '0 10px 6px' }}>
+                {group.title}
+              </div>
+            )}
+            {group.items.map((item) => {
+              const active = location.pathname === item.path;
+              return (
+                <div
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  title={collapsed ? item.label : ''}
+                  style={{
+                    display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
+                    padding: '9px 10px', marginBottom: '2px', borderRadius: '8px', cursor: 'pointer',
+                    background: active ? 'rgba(99, 102, 241, 0.16)' : 'transparent',
+                    color: active ? '#818cf8' : '#94a3b8',
+                    fontWeight: active ? 600 : 500, fontSize: '13px', transition: 'all 0.15s'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <NavIcon name={item.icon} />
+                    {!collapsed && <span>{item.label}</span>}
+                  </div>
+                  {!collapsed && item.badge && (
+                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '6px', background: 'rgba(99,102,241,0.25)', color: '#a5b4fc' }}>
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      {/* Bottom Controls: Theme Switcher, Alerts, User */}
+      <div style={{ padding: '12px 10px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        {/* Working Theme Toggle */}
+        <button
+          onClick={toggleTheme}
+          style={{
+            display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
+            width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)',
+            background: 'rgba(255,255,255,0.04)', color: '#cbd5e1', cursor: 'pointer', fontSize: '12px', fontWeight: 600
+          }}
+        >
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span>{isDark ? '☀️' : '🌙'}</span>
+            {!collapsed && <span>{isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>}
+          </span>
+        </button>
+
+        {/* Live Redis Alerts Bell */}
+        <div ref={bellRef} style={{ position: 'relative' }}>
+          <button
+            onClick={() => setShowBell(p => !p)}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
+              width: '100%', padding: '9px 10px', borderRadius: '8px', border: 'none',
+              background: showBell ? 'rgba(99,102,241,0.16)' : 'transparent', color: '#cbd5e1', cursor: 'pointer', fontSize: '12px', fontWeight: 600
+            }}
+          >
+            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span>🔔</span>
+              {!collapsed && <span>Live Compliance Alerts</span>}
+            </span>
+            {unread > 0 && (
+              <span style={{ background: '#ef4444', color: '#fff', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
+                {unread}
+              </span>
+            )}
+          </button>
+
+          {showBell && (
+            <div style={{
+              position: 'absolute', bottom: '46px', left: collapsed ? '74px' : '0', width: '320px',
+              background: 'var(--bg-surface)', color: 'var(--text-primary)', border: '1px solid var(--border-color)',
+              borderRadius: '12px', boxShadow: 'var(--shadow-md)', zIndex: 1000, overflow: 'hidden'
+            }}>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 700, fontSize: '13px' }}>Redis Pub/Sub Alert Feed</span>
+                <button onClick={handleMarkAllRead} style={{ fontSize: '11px', color: 'var(--accent-primary)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                  Mark all read
+                </button>
+              </div>
+              <div style={{ maxHeight: '260px', overflowY: 'auto' }}>
+                {notifications.map(n => (
+                  <div key={n.id} style={{ padding: '10px 14px', borderBottom: '1px solid var(--border-color)', background: n.read ? 'transparent' : 'var(--accent-soft)' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: n.type === 'alert' ? '#ef4444' : 'var(--text-primary)' }}>{n.title}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>{n.message}</div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '3px' }}>{n.time}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* User Profile & Logout */}
+        {!collapsed && user && (
+          <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
+            <div style={{ overflow: 'hidden' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {user.name || user.email?.split('@')[0]}
+              </div>
+              <div style={{ fontSize: '10px', color: '#64748b' }}>Chief Compliance Officer</div>
+            </div>
+            <button onClick={() => { logout(); navigate('/login'); }} title="Sign Out" style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}>
+              Exit
+            </button>
+          </div>
+        )}
       </div>
-    </div>
+    </aside>
   );
 }
-
