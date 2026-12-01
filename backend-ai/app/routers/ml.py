@@ -1,4 +1,4 @@
-﻿import os
+import os
 import pickle
 import numpy as np
 from fastapi import APIRouter, Depends, HTTPException

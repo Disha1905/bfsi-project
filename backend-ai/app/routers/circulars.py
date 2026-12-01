@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter
+from fastapi import APIRouter
 from motor.motor_asyncio import AsyncIOMotorClient
 import os, json, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime
