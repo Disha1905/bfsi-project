@@ -20,10 +20,10 @@ export default function RiskIntelligence() {
 
   useEffect(() => { load(); }, [load]);
 
-  const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Inter, Segoe UI, sans-serif' };
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
-  const statCard = { background: '#111827', borderRadius: '12px', padding: '20px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
-  const card = { background: '#111827', borderRadius: '14px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', marginBottom: '20px' };
+  const statCard = { background: '#111827', borderRadius: '12px', padding: '20px', textAlign: 'center', border: '1px solid #1e293b' };
+  const card = { background: '#111827', borderRadius: '14px', padding: '24px', border: '1px solid #1e293b', marginBottom: '20px' };
   const riskColor = { HIGH: '#ef4444', MEDIUM: '#f59e0b', LOW: '#10b981' };
 
   if (loading) return (
@@ -34,9 +34,9 @@ export default function RiskIntelligence() {
 
   if (error) return (
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
+      <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', border: '1px solid #1e293b' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#4f46e5', color: '#f8fafc', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -49,13 +49,12 @@ export default function RiskIntelligence() {
 
   return (
     <div style={page}>
-
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Risk Intelligence</h1>
-          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>XGBoost-powered risk scoring for BFSI entities</p>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Risk Intelligence &amp; SHAP Attribution</h1>
+          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>XGBoost risk scoring with feature-level SHAP attribution drivers for BFSI entities</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600', fontSize: '13px' }}>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: '1px solid #334155', cursor: 'pointer', background: '#1e293b', color: '#f8fafc', fontWeight: '600', fontSize: '13px' }}>
           Refresh
         </button>
       </div>
@@ -74,21 +73,34 @@ export default function RiskIntelligence() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-
+      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '20px' }}>
         <div style={card}>
-          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#f8fafc', margin: '0 0 18px 0' }}>Top Risk Entities</h2>
+          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#f8fafc', margin: '0 0 18px 0' }}>Top Risk Entities (SHAP Feature Drivers)</h2>
           {topRisks.map((entity, i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i < topRisks.length - 1 ? '1px solid #060913' : 'none' }}
-              onMouseEnter={e => e.currentTarget.style.background = '#060913'}
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 8px', borderBottom: i < topRisks.length - 1 ? '1px solid #1e293b' : 'none', borderRadius: '8px' }}
+              onMouseEnter={e => e.currentTarget.style.background = '#162032'}
               onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, paddingRight: '12px' }}>
                 <div style={{ fontWeight: '600', fontSize: '14px', color: '#f8fafc' }}>
                   {entity.name || 'Unknown Entity'}
                 </div>
-                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
                   {entity.type || 'Financial Institution'}
                 </div>
+                {entity.shap_drivers && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+                    {entity.shap_drivers.map((d, idx) => (
+                      <span key={idx} style={{
+                        fontSize: '10px', fontWeight: 600, padding: '2px 8px', borderRadius: '6px',
+                        backgroundColor: d.impact.startsWith('+') ? 'rgba(239, 68, 68, 0.14)' : 'rgba(16, 185, 129, 0.14)',
+                        color: d.impact.startsWith('+') ? '#fca5a5' : '#6ee7b7',
+                        border: '1px solid rgba(148, 163, 184, 0.15)'
+                      }}>
+                        {d.impact} {d.feature}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                 <div style={{ textAlign: 'right' }}>
@@ -114,7 +126,7 @@ export default function RiskIntelligence() {
                 <span style={{ color: '#94a3b8' }}>{cat.count} entities</span>
               </div>
               <div style={{ height: '8px', background: '#060913', borderRadius: '4px', overflow: 'hidden' }}>
-                <div style={{ width: (cat.percentage || 0) + '%', height: '100%', background: '#3b82f6', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                <div style={{ width: (cat.percentage || 0) + '%', height: '100%', background: '#6366f1', borderRadius: '4px', transition: 'width 0.6s ease' }} />
               </div>
               <div style={{ textAlign: 'right', fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>
                 {cat.percentage}%
@@ -122,7 +134,6 @@ export default function RiskIntelligence() {
             </div>
           ))}
         </div>
-
       </div>
 
       <div style={card}>
@@ -131,7 +142,6 @@ export default function RiskIntelligence() {
         <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end', height: '140px', padding: '0 8px' }}>
           {trend.map((month, i) => {
             const total = (month.high || 0) + (month.medium || 0) + (month.low || 0);
-            const barHeight = Math.round((total / maxTrendVal) * 120);
             const highH = Math.round(((month.high || 0) / maxTrendVal) * 120);
             const medH = Math.round(((month.medium || 0) / maxTrendVal) * 120);
             const lowH = Math.round(((month.low || 0) / maxTrendVal) * 120);
@@ -157,7 +167,6 @@ export default function RiskIntelligence() {
           ))}
         </div>
       </div>
-
     </div>
   );
 }
