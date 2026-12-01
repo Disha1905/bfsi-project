@@ -55,32 +55,32 @@ export default function ImpactAnalyzer() {
     setLoading(false);
   };
 
-  const page = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
-  const card = { background: '#fff', borderRadius: '14px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', marginBottom: '20px' };
+  const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const card = { background: '#111827', borderRadius: '14px', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', marginBottom: '20px' };
   const tabBtn = (active) => ({
     padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer',
-    fontWeight: '600', fontSize: '13px', background: active ? '#1e293b' : '#e2e8f0',
-    color: active ? '#fff' : '#475569', transition: 'all 0.2s'
+    fontWeight: '600', fontSize: '13px', background: active ? '#f8fafc' : '#f8fafc',
+    color: active ? '#fff' : '#cbd5e1', transition: 'all 0.2s'
   });
 
   return (
     <div style={page}>
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>
         Regulatory Impact & SOP Gap-Mapping Agent
       </h1>
-      <p style={{ fontSize: '14px', color: '#64748b', margin: '0 0 24px 0' }}>
+      <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>
         Diff new RBI/SEBI/IRDAI circulars against internal company SOPs, extract obligations, and auto-create remediation tasks
       </p>
 
       <div style={card}>
         <div style={{ marginBottom: '14px' }}>
-          <label style={{ fontSize: '13px', fontWeight: '600', color: '#374151', display: 'block', marginBottom: '8px' }}>
+          <label style={{ fontSize: '13px', fontWeight: '600', color: '#cbd5e1', display: 'block', marginBottom: '8px' }}>
             Sample Regulatory Directives
           </label>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             {presets.map((p, i) => (
               <button key={i} onClick={() => { setText(p.text); setResult(null); }}
-                style={{ padding: '7px 16px', borderRadius: '8px', border: '1.5px solid #e2e8f0', cursor: 'pointer', fontSize: '12px', fontWeight: '600', background: '#f8fafc', color: '#475569' }}>
+                style={{ padding: '7px 16px', borderRadius: '8px', border: '1.5px solid #f8fafc', cursor: 'pointer', fontSize: '12px', fontWeight: '600', background: '#060913', color: '#cbd5e1' }}>
                 {p.label}
               </button>
             ))}
@@ -91,22 +91,22 @@ export default function ImpactAnalyzer() {
           value={text}
           onChange={e => setText(e.target.value)}
           placeholder="Paste a new RBI, SEBI, IRDAI, or PMLA circular here..."
-          style={{ width: '100%', minHeight: '130px', padding: '14px', borderRadius: '10px', border: '1.5px solid #e2e8f0', fontSize: '14px', resize: 'vertical', outline: 'none', boxSizing: 'border-box', color: '#1e293b', lineHeight: '1.6' }}
+          style={{ width: '100%', minHeight: '130px', padding: '14px', borderRadius: '10px', border: '1.5px solid #f8fafc', fontSize: '14px', resize: 'vertical', outline: 'none', boxSizing: 'border-box', color: '#f8fafc', lineHeight: '1.6' }}
         />
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', flexWrap: 'wrap', gap: '12px' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#334155', fontWeight: '600', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#cbd5e1', fontWeight: '600', cursor: 'pointer' }}>
             <input type="checkbox" checked={autoTasks} onChange={e => setAutoTasks(e.target.checked)} />
             Auto-create PostgreSQL remediation tasks & trigger Redis alert on SOP gaps
           </label>
           <button onClick={analyze} disabled={loading || !text.trim()}
-            style={{ padding: '12px 32px', borderRadius: '10px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#1e293b', color: '#fff', fontWeight: '700', fontSize: '14px' }}>
+            style={{ padding: '12px 32px', borderRadius: '10px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#f8fafc', color: '#fff', fontWeight: '700', fontSize: '14px' }}>
             {loading ? 'Running Gap Agent...' : 'Run Gap & Impact Analysis'}
           </button>
         </div>
 
         {error && (
-          <div style={{ marginTop: '12px', padding: '12px', background: '#fee2e2', borderRadius: '8px', color: '#dc2626', fontSize: '13px' }}>
+          <div style={{ marginTop: '12px', padding: '12px', background: '#111827', borderRadius: '8px', color: '#dc2626', fontSize: '13px' }}>
             {error}
           </div>
         )}
@@ -114,7 +114,7 @@ export default function ImpactAnalyzer() {
 
       {result && (
         <div style={card}>
-          <div style={{ display: 'flex', gap: '10px', marginBottom: '22px', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', marginBottom: '22px', borderBottom: '1px solid #f8fafc', paddingBottom: '14px', flexWrap: 'wrap' }}>
             {[
               ['gap', 'SOP Gap Analysis (Agent)'],
               ['sentiment', 'Sentiment'],
@@ -128,19 +128,19 @@ export default function ImpactAnalyzer() {
           {activeTab === 'gap' && result.gap && (
             <div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px', marginBottom: '20px' }}>
-                <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '26px', fontWeight: '700', color: '#1e293b' }}>{result.gap.summary.total_obligations}</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Obligations Extracted</div>
+                <div style={{ background: '#060913', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                  <div style={{ fontSize: '26px', fontWeight: '700', color: '#f8fafc' }}>{result.gap.summary.total_obligations}</div>
+                  <div style={{ fontSize: '12px', color: '#94a3b8' }}>Obligations Extracted</div>
                 </div>
-                <div style={{ background: '#fee2e2', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#dc2626' }}>{result.gap.summary.gaps_detected}</div>
                   <div style={{ fontSize: '12px', color: '#991b1b' }}>SOP Gaps Detected</div>
                 </div>
-                <div style={{ background: '#fef3c7', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#d97706' }}>{result.gap.summary.partially_covered}</div>
                   <div style={{ fontSize: '12px', color: '#92400e' }}>Partial Coverage</div>
                 </div>
-                <div style={{ background: '#dcfce7', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
+                <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#16a34a' }}>{result.gap.tasks_auto_created}</div>
                   <div style={{ fontSize: '12px', color: '#166534' }}>Tasks Auto-Created</div>
                 </div>
@@ -149,17 +149,17 @@ export default function ImpactAnalyzer() {
               {result.gap.analysis.map((item, idx) => {
                 const badge = statusStyle[item.compliance_status] || statusStyle['PARTIALLY COVERED'];
                 return (
-                  <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px', marginBottom: '12px', background: '#f8fafc' }}>
+                  <div key={idx} style={{ border: '1px solid #f8fafc', borderRadius: '10px', padding: '16px', marginBottom: '12px', background: '#060913' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                      <span style={{ fontWeight: '700', fontSize: '13px', color: '#1e293b' }}>
+                      <span style={{ fontWeight: '700', fontSize: '13px', color: '#f8fafc' }}>
                         {item.clause_id} • Matched Policy: {item.matched_sop_id} ({item.department})
                       </span>
                       <span style={{ background: badge.bg, color: badge.color, padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: '700' }}>
                         {item.compliance_status} • SLA: {item.target_sla}
                       </span>
                     </div>
-                    <p style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#1e293b', fontWeight: '500' }}>"{item.obligation_text}"</p>
-                    <p style={{ margin: 0, fontSize: '13px', color: '#475569' }}>{item.gap_explanation}</p>
+                    <p style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#f8fafc', fontWeight: '500' }}>"{item.obligation_text}"</p>
+                    <p style={{ margin: 0, fontSize: '13px', color: '#cbd5e1' }}>{item.gap_explanation}</p>
                   </div>
                 );
               })}
@@ -168,16 +168,16 @@ export default function ImpactAnalyzer() {
 
           {activeTab === 'sentiment' && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
-              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
-                <div style={{ fontSize: '13px', color: '#64748b' }}>Sentiment</div>
-                <div style={{ fontSize: '20px', fontWeight: '700', color: '#1e293b', marginTop: '6px' }}>{result.sentiment.label}</div>
+              <div style={{ background: '#060913', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
+                <div style={{ fontSize: '13px', color: '#94a3b8' }}>Sentiment</div>
+                <div style={{ fontSize: '20px', fontWeight: '700', color: '#f8fafc', marginTop: '6px' }}>{result.sentiment.label}</div>
               </div>
-              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
-                <div style={{ fontSize: '13px', color: '#64748b' }}>Confidence</div>
+              <div style={{ background: '#060913', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
+                <div style={{ fontSize: '13px', color: '#94a3b8' }}>Confidence</div>
                 <div style={{ fontSize: '20px', fontWeight: '700', color: '#3b82f6', marginTop: '6px' }}>{(result.sentiment.score * 100).toFixed(1)}%</div>
               </div>
-              <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
-                <div style={{ fontSize: '13px', color: '#64748b' }}>Risk Tone</div>
+              <div style={{ background: '#060913', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
+                <div style={{ fontSize: '13px', color: '#94a3b8' }}>Risk Tone</div>
                 <div style={{ fontSize: '20px', fontWeight: '700', color: '#8b5cf6', marginTop: '6px' }}>{result.sentiment.risk_tone || 'Regulatory Directive'}</div>
               </div>
             </div>
@@ -191,10 +191,10 @@ export default function ImpactAnalyzer() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {entities.map((ent, i) => {
                     const lbl = ent.label || ent.entity_group || 'OTHER';
-                    const color = labelColor[lbl] || '#64748b';
+                    const color = labelColor[lbl] || '#94a3b8';
                     return (
-                      <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fff', border: '1.5px solid ' + color + '40', borderRadius: '20px', padding: '5px 12px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#1e293b' }}>{ent.text}</span>
+                      <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#111827', border: '1.5px solid ' + color + '40', borderRadius: '20px', padding: '5px 12px' }}>
+                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#f8fafc' }}>{ent.text}</span>
                         <span style={{ background: color + '20', color, fontSize: '10px', fontWeight: '700', padding: '1px 7px', borderRadius: '8px' }}>{lbl}</span>
                       </div>
                     );
@@ -206,8 +206,8 @@ export default function ImpactAnalyzer() {
           })()}
 
           {activeTab === 'classify' && (
-            <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '24px', textAlign: 'center' }}>
-              <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '8px' }}>Clause Type Detected</div>
+            <div style={{ background: '#060913', borderRadius: '10px', padding: '24px', textAlign: 'center' }}>
+              <div style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '8px' }}>Clause Type Detected</div>
               <div style={{ fontSize: '26px', fontWeight: '700', color: '#8b5cf6' }}>{result.classify.clause_type}</div>
               <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '8px' }}>
                 Confidence: <strong style={{ color: '#8b5cf6' }}>{(result.classify.confidence * 100).toFixed(1)}%</strong>

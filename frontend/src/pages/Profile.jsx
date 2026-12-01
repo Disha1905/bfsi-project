@@ -42,21 +42,21 @@ export default function Profile() {
   }
 
   var S = {
-    page:   { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#1e293b', maxWidth: '600px' },
+    page:   { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#f8fafc', maxWidth: '600px' },
     h1:     { fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' },
-    sub:    { color: '#64748b', fontSize: '14px', marginBottom: '24px' },
-    card:   { background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '28px' },
-    label:  { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#374151' },
-    input:  { width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '14px', marginBottom: '16px', boxSizing: 'border-box' },
+    sub:    { color: '#94a3b8', fontSize: '14px', marginBottom: '24px' },
+    card:   { background: '#111827', border: '1px solid #f8fafc', borderRadius: '12px', padding: '28px' },
+    label:  { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#cbd5e1' },
+    input:  { width: '100%', padding: '10px 12px', border: '1px solid #f8fafc', borderRadius: '8px', fontSize: '14px', marginBottom: '16px', boxSizing: 'border-box' },
     btn:    { background: '#6366f1', color: '#fff', border: 'none', borderRadius: '8px', padding: '11px 24px', cursor: saving ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', opacity: saving ? 0.7 : 1 },
     avatar: { width: '80px', height: '80px', borderRadius: '50%', background: '#6366f1', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', fontWeight: 'bold', marginBottom: '20px' },
-    tabRow: { display: 'flex', gap: '0', marginBottom: '24px', borderBottom: '2px solid #e2e8f0' },
+    tabRow: { display: 'flex', gap: '0', marginBottom: '24px', borderBottom: '2px solid #f8fafc' },
   };
 
   function tabBtn(name, label) {
     var active = tab === name;
     return (
-      <button onClick={function() { setTab(name); }} style={{ padding: '10px 20px', border: 'none', borderBottom: active ? '2px solid #6366f1' : '2px solid transparent', background: 'transparent', color: active ? '#6366f1' : '#64748b', fontWeight: active ? '700' : '400', cursor: 'pointer', fontSize: '14px', marginBottom: '-2px' }}>
+      <button onClick={function() { setTab(name); }} style={{ padding: '10px 20px', border: 'none', borderBottom: active ? '2px solid #6366f1' : '2px solid transparent', background: 'transparent', color: active ? '#6366f1' : '#94a3b8', fontWeight: active ? '700' : '400', cursor: 'pointer', fontSize: '14px', marginBottom: '-2px' }}>
         {label}
       </button>
     );
@@ -90,7 +90,7 @@ export default function Profile() {
             <label style={S.label}>Email Address</label>
             <input style={S.input} value={email} onChange={function(e) { setEmail(e.target.value); }} placeholder="your@email.com" type="email" />
             <label style={S.label}>Role</label>
-            <input style={{ ...S.input, background: '#f8fafc', color: '#94a3b8' }} value={(user && user.role) || 'Compliance Officer'} disabled />
+            <input style={{ ...S.input, background: '#060913', color: '#94a3b8' }} value={(user && user.role) || 'Compliance Officer'} disabled />
             <button type="submit" style={S.btn} disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</button>
           </form>
         </div>

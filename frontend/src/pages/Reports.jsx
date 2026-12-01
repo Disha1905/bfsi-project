@@ -13,7 +13,7 @@ const initialReports = [
   { id: 10, name: 'SEBI Disclosure Report',       category: 'Compliance', frequency: 'Quarterly', lastGenerated: '2024-09-30', status: 'Outdated', size: '3.8 MB' },
 ];
 
-const catColor    = { Compliance: '#3b82f6', AML: '#ef4444', KYC: '#8b5cf6', Risk: '#f59e0b', Fraud: '#f97316', Audit: '#64748b', AI: '#06b6d4' };
+const catColor    = { Compliance: '#3b82f6', AML: '#ef4444', KYC: '#8b5cf6', Risk: '#f59e0b', Fraud: '#f97316', Audit: '#94a3b8', AI: '#06b6d4' };
 const statusColor = { Ready: '#10b981', Outdated: '#f59e0b', Generating: '#3b82f6' };
 
 function makeCSV(report) {
@@ -67,7 +67,7 @@ function ProgressBar({ active }) {
   if (!active) return null;
 
   return (
-    <div style={{ background: '#e2e8f0', borderRadius: '8px', overflow: 'hidden', height: '6px', marginTop: '4px' }}>
+    <div style={{ background: '#f8fafc', borderRadius: '8px', overflow: 'hidden', height: '6px', marginTop: '4px' }}>
       <div style={{ height: '100%', background: '#3b82f6', borderRadius: '8px', width: width + '%', transition: 'width 1.9s linear' }} />
     </div>
   );
@@ -108,23 +108,23 @@ export default function Reports() {
     showToast('Downloading ' + report.name + '...');
   };
 
-  const page     = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const page     = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
-  const statCard = { background: '#fff', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
+  const statCard = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
   const grid     = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '18px' };
-  const card     = { background: '#fff', borderRadius: '14px', padding: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', display: 'flex', flexDirection: 'column', gap: '12px' };
+  const card     = { background: '#111827', borderRadius: '14px', padding: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', display: 'flex', flexDirection: 'column', gap: '12px' };
 
   return (
     <div style={page}>
 
       {toast && (
-        <div style={{ position: 'fixed', top: '24px', right: '24px', background: '#1e293b', color: '#fff', padding: '14px 24px', borderRadius: '12px', fontSize: '14px', fontWeight: '600', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', top: '24px', right: '24px', background: '#f8fafc', color: '#fff', padding: '14px 24px', borderRadius: '12px', fontSize: '14px', fontWeight: '600', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', zIndex: 9999 }}>
           {toast}
         </div>
       )}
 
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>Reports</h1>
-      <p style={{ fontSize: '14px', color: '#64748b', margin: '0 0 24px 0' }}>Generate, download and manage compliance reports</p>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Reports</h1>
+      <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>Generate, download and manage compliance reports</p>
 
       <div style={statsRow}>
         {[
@@ -135,7 +135,7 @@ export default function Reports() {
         ].map((s, i) => (
           <div key={i} style={statCard}>
             <div style={{ fontSize: '30px', fontWeight: '700', color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
+            <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -143,7 +143,7 @@ export default function Reports() {
       <div style={{ display: 'flex', gap: '10px', marginBottom: '22px', flexWrap: 'wrap' }}>
         {categories.map(cat => (
           <button key={cat} onClick={() => setFilter(cat)}
-            style={{ padding: '7px 16px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === cat ? '#1e293b' : '#e2e8f0', color: filter === cat ? '#fff' : '#475569' }}>
+            style={{ padding: '7px 16px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === cat ? '#f8fafc' : '#f8fafc', color: filter === cat ? '#fff' : '#cbd5e1' }}>
             {cat}
           </button>
         ))}
@@ -159,7 +159,7 @@ export default function Reports() {
             <div key={report.id} style={{ ...card, outline: wasGenerated ? '2px solid #10b98140' : '2px solid transparent' }}>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ background: (catColor[report.category] || '#64748b') + '20', color: catColor[report.category] || '#64748b', fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>
+                <span style={{ background: (catColor[report.category] || '#94a3b8') + '20', color: catColor[report.category] || '#94a3b8', fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>
                   {report.category}
                 </span>
                 <span style={{ background: statusColor[isGenerating ? 'Generating' : report.status] + '20', color: statusColor[isGenerating ? 'Generating' : report.status], fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>
@@ -167,17 +167,17 @@ export default function Reports() {
                 </span>
               </div>
 
-              <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#1e293b', margin: 0, lineHeight: '1.4' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#f8fafc', margin: 0, lineHeight: '1.4' }}>
                 {report.name}
               </h3>
 
-              <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#64748b' }}>
-                <span>Frequency: <strong style={{ color: '#475569' }}>{report.frequency}</strong></span>
-                <span>Size: <strong style={{ color: '#475569' }}>{report.size}</strong></span>
+              <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#94a3b8' }}>
+                <span>Frequency: <strong style={{ color: '#cbd5e1' }}>{report.frequency}</strong></span>
+                <span>Size: <strong style={{ color: '#cbd5e1' }}>{report.size}</strong></span>
               </div>
 
               <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-                Last generated: <strong style={{ color: '#64748b' }}>{report.lastGenerated}</strong>
+                Last generated: <strong style={{ color: '#94a3b8' }}>{report.lastGenerated}</strong>
               </div>
 
               <ProgressBar active={isGenerating} />
@@ -186,13 +186,13 @@ export default function Reports() {
                 <button
                   onClick={() => handleGenerate(report.id)}
                   disabled={isGenerating}
-                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer', background: isGenerating ? '#94a3b8' : '#1e293b', color: '#fff', fontWeight: '700', fontSize: '13px' }}>
+                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer', background: isGenerating ? '#94a3b8' : '#f8fafc', color: '#fff', fontWeight: '700', fontSize: '13px' }}>
                   {isGenerating ? 'Generating...' : 'Generate'}
                 </button>
 
                 <button
                   onClick={() => handleDownload(report)}
-                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: '1.5px solid', cursor: 'pointer', fontWeight: '700', fontSize: '13px', borderColor: isReady ? '#1e293b' : '#e2e8f0', background: isReady ? '#f8fafc' : '#f1f5f9', color: isReady ? '#1e293b' : '#94a3b8' }}>
+                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: '1.5px solid', cursor: 'pointer', fontWeight: '700', fontSize: '13px', borderColor: isReady ? '#f8fafc' : '#f8fafc', background: isReady ? '#060913' : '#060913', color: isReady ? '#f8fafc' : '#94a3b8' }}>
                   Download CSV
                 </button>
               </div>

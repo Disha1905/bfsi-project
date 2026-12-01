@@ -40,11 +40,11 @@ export default function Register() {
     setLoading(false);
   };
 
-  const page = { minHeight: '100vh', background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Segoe UI, sans-serif', padding: '24px' };
-  const box  = { background: '#fff', borderRadius: '20px', padding: '48px 40px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' };
-  const inputStyle = { width: '100%', padding: '12px 16px', borderRadius: '10px', border: '1.5px solid #e2e8f0', fontSize: '14px', outline: 'none', boxSizing: 'border-box', fontFamily: 'Segoe UI, sans-serif', color: '#1e293b', marginTop: '6px' };
-  const labelStyle = { fontSize: '13px', fontWeight: '600', color: '#374151', display: 'block' };
-  const btnStyle   = { width: '100%', padding: '14px', borderRadius: '12px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#1e293b', color: '#fff', fontWeight: '700', fontSize: '15px', marginTop: '8px' };
+  const page = { minHeight: '100vh', background: 'linear-gradient(135deg, #f8fafc 0%, #f8fafc 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Segoe UI, sans-serif', padding: '24px' };
+  const box  = { background: '#111827', borderRadius: '20px', padding: '48px 40px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' };
+  const inputStyle = { width: '100%', padding: '12px 16px', borderRadius: '10px', border: '1.5px solid #f8fafc', fontSize: '14px', outline: 'none', boxSizing: 'border-box', fontFamily: 'Segoe UI, sans-serif', color: '#f8fafc', marginTop: '6px' };
+  const labelStyle = { fontSize: '13px', fontWeight: '600', color: '#cbd5e1', display: 'block' };
+  const btnStyle   = { width: '100%', padding: '14px', borderRadius: '12px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#f8fafc', color: '#fff', fontWeight: '700', fontSize: '15px', marginTop: '8px' };
 
   return (
     <div style={page}>
@@ -52,18 +52,18 @@ export default function Register() {
 
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div style={{ fontSize: '32px', marginBottom: '8px' }}>🏦</div>
-          <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>BFSI Compliance</h1>
-          <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>Create your account</p>
+          <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>BFSI Compliance</h1>
+          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Create your account</p>
         </div>
 
         {error && (
-          <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#dc2626' }}>
+          <div style={{ background: '#111827', border: '1px solid #fca5a5', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#dc2626' }}>
             {error}
           </div>
         )}
 
         {success && (
-          <div style={{ background: '#dcfce7', border: '1px solid #86efac', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#16a34a', fontWeight: '600' }}>
+          <div style={{ background: '#111827', border: '1px solid #86efac', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '13px', color: '#16a34a', fontWeight: '600' }}>
             {success}
           </div>
         )}
@@ -129,9 +129,9 @@ export default function Register() {
 
         </form>
 
-        <p style={{ textAlign: 'center', fontSize: '13px', color: '#64748b', marginTop: '24px', marginBottom: 0 }}>
+        <p style={{ textAlign: 'center', fontSize: '13px', color: '#94a3b8', marginTop: '24px', marginBottom: 0 }}>
           Already have an account?{' '}
-          <Link to="/login" style={{ color: '#1e293b', fontWeight: '700', textDecoration: 'none' }}>
+          <Link to="/login" style={{ color: '#f8fafc', fontWeight: '700', textDecoration: 'none' }}>
             Sign in here
           </Link>
         </p>

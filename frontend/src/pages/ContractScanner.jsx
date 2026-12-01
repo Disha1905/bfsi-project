@@ -65,19 +65,19 @@ export default function ContractScanner() {
       <h1 style={{ fontSize: "24px", fontWeight: "bold", color: "#1e3a5f", marginBottom: "8px" }}>
         AI Contract Scanner
       </h1>
-      <p style={{ color: "#64748b", marginBottom: "24px" }}>
+      <p style={{ color: "#94a3b8", marginBottom: "24px" }}>
         Upload a PDF contract. The AI will read every clause and flag risky sections.
       </p>
 
-      <div style={{ background: "white", borderRadius: "12px", padding: "24px",
+      <div style={{ background: '#111827', borderRadius: "12px", padding: "24px",
                     boxShadow: "0 1px 4px rgba(0,0,0,0.1)", marginBottom: "24px" }}>
         <div style={{ marginBottom: "16px" }}>
-          <label style={{ display: "block", fontWeight: "600", marginBottom: "8px", color: "#374151" }}>
+          <label style={{ display: "block", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
             Select PDF Contract
           </label>
           <input type="file" accept=".pdf"
             onChange={e => { setFile(e.target.files[0]); setResult(null); setError(""); setRawResponse("") }}
-            style={{ padding: "8px", border: "1px solid #d1d5db", borderRadius: "8px", width: "100%" }}
+            style={{ padding: "8px", border: "1px solid #f8fafc", borderRadius: "8px", width: "100%" }}
           />
         </div>
         {file && (
@@ -92,14 +92,14 @@ export default function ContractScanner() {
           {loading ? "Scanning..." : "Scan Contract"}
         </button>
         {error && (
-          <div style={{ marginTop: "12px", background: "#fee2e2", border: "1px solid #fca5a5",
+          <div style={{ marginTop: "12px", background: "#111827", border: "1px solid #fca5a5",
                         borderRadius: "8px", padding: "12px" }}>
             <p style={{ color: "#dc2626", fontWeight: "600", marginBottom: "4px" }}>Error:</p>
             <p style={{ color: "#dc2626", fontSize: "13px" }}>{error}</p>
           </div>
         )}
         {rawResponse && !result && (
-          <div style={{ marginTop: "12px", background: "#f1f5f9", borderRadius: "8px", padding: "12px" }}>
+          <div style={{ marginTop: "12px", background: "#060913", borderRadius: "8px", padding: "12px" }}>
             <p style={{ fontWeight: "600", fontSize: "13px", marginBottom: "4px" }}>Raw backend response:</p>
             <pre style={{ fontSize: "11px", overflowX: "auto", whiteSpace: "pre-wrap" }}>{rawResponse}</pre>
           </div>
@@ -116,9 +116,9 @@ export default function ContractScanner() {
               { label: "Flagged Clauses", value: result.total_flagged,
                 color: result.total_flagged > 0 ? "#dc2626" : "#16a34a" }
             ].map((s, i) => (
-              <div key={i} style={{ background: "white", borderRadius: "12px", padding: "20px",
+              <div key={i} style={{ background: '#111827', borderRadius: "12px", padding: "20px",
                                     boxShadow: "0 1px 4px rgba(0,0,0,0.1)", textAlign: "center" }}>
-                <div style={{ fontSize: "13px", color: "#64748b", marginBottom: "6px" }}>{s.label}</div>
+                <div style={{ fontSize: "13px", color: "#94a3b8", marginBottom: "6px" }}>{s.label}</div>
                 <div style={{ fontSize: "18px", fontWeight: "bold", color: s.color,
                               wordBreak: "break-all" }}>{s.value}</div>
               </div>
@@ -126,17 +126,17 @@ export default function ContractScanner() {
           </div>
 
           {(result.results || []).length === 0 ? (
-            <div style={{ background: "white", borderRadius: "12px", padding: "40px",
+            <div style={{ background: '#111827', borderRadius: "12px", padding: "40px",
                           textAlign: "center", boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
               <p style={{ fontSize: "18px", marginBottom: "8px" }}>⚠️</p>
-              <p style={{ color: "#64748b" }}>No clauses were extracted from this PDF.</p>
+              <p style={{ color: "#94a3b8" }}>No clauses were extracted from this PDF.</p>
               <p style={{ color: "#94a3b8", fontSize: "13px", marginTop: "8px" }}>
                 This usually means the PDF contains scanned images instead of real text.
                 Try a different PDF that was created digitally (not scanned).
               </p>
             </div>
           ) : (
-            <div style={{ background: "white", borderRadius: "12px", padding: "24px",
+            <div style={{ background: '#111827', borderRadius: "12px", padding: "24px",
                           boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
               <h2 style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "16px", color: "#1e3a5f" }}>
                 Clause Analysis Results
@@ -144,11 +144,11 @@ export default function ContractScanner() {
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
                   <thead>
-                    <tr style={{ background: "#f1f5f9" }}>
+                    <tr style={{ background: "#060913" }}>
                       {["#", "Clause Text", "Type", "Confidence", "Risk"].map((h, i) => (
                         <th key={i} style={{ padding: "10px 12px", textAlign: "left",
-                                            fontWeight: "600", color: "#374151",
-                                            borderBottom: "2px solid #e2e8f0" }}>{h}</th>
+                                            fontWeight: "600", color: "#cbd5e1",
+                                            borderBottom: "2px solid #f8fafc" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -157,14 +157,14 @@ export default function ContractScanner() {
                       <tr key={i}
                         style={{ background: row.flagged
                                    ? (riskColors[row.clause_type] || "#fef9c3")
-                                   : (i % 2 === 0 ? "white" : "#f8fafc"),
-                                 borderBottom: "1px solid #e2e8f0" }}>
-                        <td style={{ padding: "10px 12px", color: "#64748b" }}>{i + 1}</td>
-                        <td style={{ padding: "10px 12px", color: "#1e293b",
+                                   : (i % 2 === 0 ? "white" : "#060913"),
+                                 borderBottom: "1px solid #f8fafc" }}>
+                        <td style={{ padding: "10px 12px", color: "#94a3b8" }}>{i + 1}</td>
+                        <td style={{ padding: "10px 12px", color: "#f8fafc",
                                      maxWidth: "380px" }}>{row.text}</td>
                         <td style={{ padding: "10px 12px", color: "#1e3a5f",
                                      fontWeight: "500" }}>{row.clause_type}</td>
-                        <td style={{ padding: "10px 12px", color: "#374151" }}>
+                        <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>
                           {(row.confidence * 100).toFixed(0)}%
                         </td>
                         <td style={{ padding: "10px 12px" }}>

@@ -22,15 +22,15 @@ export default function ComplianceCalendar() {
   const categories = ['All', 'RBI', 'SEBI', 'PMLA', 'IRDAI'];
   const filtered = filter === 'All' ? events : events.filter(e => e.category === filter);
 
-  const page = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const header = { marginBottom: '28px' };
-  const title = { fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' };
-  const subtitle = { fontSize: '14px', color: '#64748b', margin: 0 };
+  const title = { fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' };
+  const subtitle = { fontSize: '14px', color: '#94a3b8', margin: 0 };
   const filterRow = { display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' };
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '18px' };
-  const card = { background: '#fff', borderRadius: '14px', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', borderLeft: '4px solid', transition: 'box-shadow 0.2s' };
+  const card = { background: '#111827', borderRadius: '14px', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', borderLeft: '4px solid', transition: 'box-shadow 0.2s' };
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
-  const statCard = { background: '#fff', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
+  const statCard = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
 
   const counts = { total: events.length, high: events.filter(e => e.priority === 'HIGH').length, pending: events.filter(e => e.status === 'Pending').length, inProgress: events.filter(e => e.status === 'In Progress').length };
 
@@ -50,15 +50,15 @@ export default function ComplianceCalendar() {
         ].map((s, i) => (
           <div key={i} style={statCard}>
             <div style={{ fontSize: '32px', fontWeight: '700', color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
+            <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       <div style={filterRow}>
-        <span style={{ fontSize: '14px', color: '#64748b', alignSelf: 'center', marginRight: '4px' }}>Filter by:</span>
+        <span style={{ fontSize: '14px', color: '#94a3b8', alignSelf: 'center', marginRight: '4px' }}>Filter by:</span>
         {categories.map(cat => (
-          <button key={cat} onClick={() => setFilter(cat)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === cat ? '#1e293b' : '#e2e8f0', color: filter === cat ? '#fff' : '#475569', transition: 'all 0.2s' }}>
+          <button key={cat} onClick={() => setFilter(cat)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === cat ? '#f8fafc' : '#f8fafc', color: filter === cat ? '#fff' : '#cbd5e1', transition: 'all 0.2s' }}>
             {cat}
           </button>
         ))}
@@ -71,15 +71,15 @@ export default function ComplianceCalendar() {
               <span style={{ background: categoryColor[ev.category] + '20', color: categoryColor[ev.category], fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>{ev.category}</span>
               <span style={{ background: priorityColor[ev.priority] + '20', color: priorityColor[ev.priority], fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>{ev.priority}</span>
             </div>
-            <h3 style={{ fontSize: '15px', fontWeight: '600', color: '#1e293b', margin: '0 0 10px 0', lineHeight: '1.4' }}>{ev.title}</h3>
+            <h3 style={{ fontSize: '15px', fontWeight: '600', color: '#f8fafc', margin: '0 0 10px 0', lineHeight: '1.4' }}>{ev.title}</h3>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ fontSize: '13px', color: '#64748b' }}>
+              <div style={{ fontSize: '13px', color: '#94a3b8' }}>
                 <span style={{ marginRight: '4px' }}>Due:</span>
-                <span style={{ fontWeight: '600', color: '#1e293b' }}>{new Date(ev.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                <span style={{ fontWeight: '600', color: '#f8fafc' }}>{new Date(ev.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
               </div>
               <span style={{ background: statusColor[ev.status] + '20', color: statusColor[ev.status], fontSize: '11px', fontWeight: '600', padding: '3px 10px', borderRadius: '12px' }}>{ev.status}</span>
             </div>
-            <div style={{ marginTop: '14px', background: '#f8fafc', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', color: '#64748b' }}>
+            <div style={{ marginTop: '14px', background: '#060913', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', color: '#94a3b8' }}>
               {Math.ceil((new Date(ev.date) - new Date()) / (1000 * 60 * 60 * 24))} days remaining
             </div>
           </div>

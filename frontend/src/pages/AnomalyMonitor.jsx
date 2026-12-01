@@ -20,20 +20,20 @@ export default function AnomalyMonitor() {
 
   useEffect(() => { load(); }, [load]);
 
-  const page = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
-  const statCard = { background: '#fff', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
-  const tableWrap = { background: '#fff', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden' };
-  const th = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' };
-  const td = { padding: '14px 16px', fontSize: '13px', color: '#334155', borderBottom: '1px solid #f1f5f9' };
+  const statCard = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
+  const tableWrap = { background: '#111827', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden' };
+  const th = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', background: '#060913', borderBottom: '1px solid #f8fafc' };
+  const td = { padding: '14px 16px', fontSize: '13px', color: '#cbd5e1', borderBottom: '1px solid #060913' };
 
-  if (loading) return <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ fontSize: '18px', color: '#64748b' }}>Loading transactions...</div></div>;
+  if (loading) return <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ fontSize: '18px', color: '#94a3b8' }}>Loading transactions...</div></div>;
 
   if (error) return (
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: '#fff', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
+      <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -47,10 +47,10 @@ export default function AnomalyMonitor() {
     <div style={page}>
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>Anomaly Monitor</h1>
-          <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>Real-time transaction anomaly detection using IsolationForest ML model</p>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Anomaly Monitor</h1>
+          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Real-time transaction anomaly detection using IsolationForest ML model</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600', fontSize: '13px' }}>Refresh</button>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600', fontSize: '13px' }}>Refresh</button>
       </div>
 
       <div style={statsRow}>
@@ -62,7 +62,7 @@ export default function AnomalyMonitor() {
         ].map((s, i) => (
           <div key={i} style={statCard}>
             <div style={{ fontSize: '30px', fontWeight: '700', color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
+            <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -87,7 +87,7 @@ export default function AnomalyMonitor() {
                   <td style={td}>{tx.entity || tx.sender || 'Unknown'}</td>
                   <td style={td}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ flex: 1, height: '6px', background: '#e2e8f0', borderRadius: '3px' }}>
+                      <div style={{ flex: 1, height: '6px', background: '#f8fafc', borderRadius: '3px' }}>
                         <div style={{ width: ((tx.anomaly_score || 0) * 100) + '%', height: '100%', background: riskColor, borderRadius: '3px' }} />
                       </div>
                       <span style={{ fontSize: '12px', fontWeight: '600', color: riskColor }}>{((tx.anomaly_score || 0) * 100).toFixed(0)}%</span>

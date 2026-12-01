@@ -3,7 +3,7 @@ import { api } from '../utils/api';
 
 const priorityColor = { HIGH: '#ef4444', MEDIUM: '#f59e0b', LOW: '#10b981' };
 const statusColor   = { Pending: '#f59e0b', 'In Progress': '#3b82f6', Completed: '#10b981', Overdue: '#ef4444' };
-const categoryColor = { KYC: '#3b82f6', AML: '#ef4444', SEBI: '#8b5cf6', RBI: '#06b6d4', PMLA: '#f97316', IRDAI: '#10b981', IT: '#64748b', Governance: '#6366f1', Procurement: '#84cc16' };
+const categoryColor = { KYC: '#3b82f6', AML: '#ef4444', SEBI: '#8b5cf6', RBI: '#06b6d4', PMLA: '#f97316', IRDAI: '#10b981', IT: '#94a3b8', Governance: '#6366f1', Procurement: '#84cc16' };
 
 export default function TaskManager() {
   const [tasks, setTasks]     = useState([]);
@@ -36,26 +36,26 @@ export default function TaskManager() {
 
   useEffect(() => { load(); }, [load]);
 
-  const pageStyle = { padding: '32px', background: '#f1f5f9', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
+  const pageStyle = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const statsRow  = { display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '14px', marginBottom: '28px' };
-  const statCard  = { background: '#fff', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
-  const th        = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' };
-  const td        = { padding: '14px 16px', fontSize: '13px', color: '#334155', borderBottom: '1px solid #f1f5f9' };
+  const statCard  = { background: '#111827', borderRadius: '12px', padding: '18px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' };
+  const th        = { padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', background: '#060913', borderBottom: '1px solid #f8fafc' };
+  const td        = { padding: '14px 16px', fontSize: '13px', color: '#cbd5e1', borderBottom: '1px solid #060913' };
 
   const statuses  = ['All', 'Pending', 'In Progress', 'Completed', 'Overdue'];
   const filtered  = filter === 'All' ? tasks : tasks.filter(t => t.status === filter);
 
   if (loading) return (
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontSize: '18px', color: '#64748b' }}>Loading tasks...</div>
+      <div style={{ fontSize: '18px', color: '#94a3b8' }}>Loading tasks...</div>
     </div>
   );
 
   if (error) return (
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: '#fff', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
+      <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -65,10 +65,10 @@ export default function TaskManager() {
 
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>Task Manager</h1>
-          <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>Track and manage all compliance tasks and deadlines</p>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Task Manager</h1>
+          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Track and manage all compliance tasks and deadlines</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#1e293b', color: '#fff', fontWeight: '600', fontSize: '13px' }}>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#f8fafc', color: '#fff', fontWeight: '600', fontSize: '13px' }}>
           Refresh
         </button>
       </div>
@@ -83,20 +83,20 @@ export default function TaskManager() {
         ].map((s, i) => (
           <div key={i} style={statCard}>
             <div style={{ fontSize: '30px', fontWeight: '700', color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>{s.label}</div>
+            <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
         {statuses.map(s => (
-          <button key={s} onClick={() => setFilter(s)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === s ? '#1e293b' : '#e2e8f0', color: filter === s ? '#fff' : '#475569' }}>
+          <button key={s} onClick={() => setFilter(s)} style={{ padding: '7px 18px', borderRadius: '20px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600', background: filter === s ? '#f8fafc' : '#f8fafc', color: filter === s ? '#fff' : '#cbd5e1' }}>
             {s} {s !== 'All' && <span style={{ marginLeft: '4px', opacity: 0.7 }}>({tasks.filter(t => t.status === s).length})</span>}
           </button>
         ))}
       </div>
 
-      <div style={{ background: '#fff', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden' }}>
+      <div style={{ background: '#111827', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
@@ -112,18 +112,18 @@ export default function TaskManager() {
                 onMouseEnter={e => e.currentTarget.style.background = '#f0f9ff'}
                 onMouseLeave={e => e.currentTarget.style.background = i % 2 === 0 ? '#fff' : '#fafafa'}>
 
-                <td style={{ ...td, fontWeight: '600', color: '#1e293b', maxWidth: '220px' }}>
+                <td style={{ ...td, fontWeight: '600', color: '#f8fafc', maxWidth: '220px' }}>
                   {task.title}
                 </td>
 
                 <td style={td}>
-                  <span style={{ background: (categoryColor[task.category] || '#64748b') + '20', color: categoryColor[task.category] || '#64748b', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
+                  <span style={{ background: (categoryColor[task.category] || '#94a3b8') + '20', color: categoryColor[task.category] || '#94a3b8', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
                     {task.category}
                   </span>
                 </td>
 
                 <td style={td}>
-                  <span style={{ background: (priorityColor[task.priority] || '#64748b') + '20', color: priorityColor[task.priority] || '#64748b', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
+                  <span style={{ background: (priorityColor[task.priority] || '#94a3b8') + '20', color: priorityColor[task.priority] || '#94a3b8', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
                     {task.priority}
                   </span>
                 </td>
@@ -132,12 +132,12 @@ export default function TaskManager() {
                   {task.due_date}
                 </td>
 
-                <td style={{ ...td, color: '#64748b' }}>
+                <td style={{ ...td, color: '#94a3b8' }}>
                   {task.assigned_to}
                 </td>
 
                 <td style={td}>
-                  <span style={{ background: (statusColor[task.status] || '#64748b') + '20', color: statusColor[task.status] || '#64748b', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
+                  <span style={{ background: (statusColor[task.status] || '#94a3b8') + '20', color: statusColor[task.status] || '#94a3b8', padding: '3px 10px', borderRadius: '10px', fontSize: '11px', fontWeight: '700' }}>
                     {task.status}
                   </span>
                 </td>
