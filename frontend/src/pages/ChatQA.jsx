@@ -156,7 +156,7 @@ export default function ChatQA() {
           style={{ flex: 1, padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--border-color)', background: 'var(--bg-subtle)', color: 'var(--text-primary)', fontSize: '14px', outline: 'none' }}
         />
         <button onClick={() => send()} disabled={loading || !input.trim()} style={{
-          padding: '12px 24px', borderRadius: '10px', border: 'none', background: 'var(--accent-primary)', color: '#111827', fontWeight: 600, cursor: 'pointer'
+          padding: '12px 24px', borderRadius: '10px', border: 'none', background: 'var(--accent-primary)', color: '#f8fafc', fontWeight: 600, cursor: 'pointer'
         }}>
           Ask AI
         </button>

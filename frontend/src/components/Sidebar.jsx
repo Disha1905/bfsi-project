@@ -105,7 +105,7 @@ export default function Sidebar() {
 
   return (
     <aside style={{
-      width: W, minHeight: '100vh', backgroundColor: '#0b101d', color: '#f8fafc',
+      width: W, minHeight: '100vh', backgroundColor: '#f8fafc', color: '#f8fafc',
       display: 'flex', flexDirection: 'column', transition: 'width 0.22s ease',
       borderRight: '1px solid #f8fafc', flexShrink: 0, position: 'relative', zIndex: 50
     }}>
@@ -113,11 +113,11 @@ export default function Sidebar() {
       <div style={{ padding: '18px 16px', borderBottom: '1px solid #f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {!collapsed && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#111827' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#f8fafc' }}>
               R
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '14px', color: '#060913' }}>RegSense AI</div>
+              <div style={{ fontWeight: 700, fontSize: '14px', color: '#f8fafc' }}>RegSense AI</div>
               <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function Sidebar() {
               {!collapsed && <span>Live Compliance Alerts</span>}
             </span>
             {unread > 0 && (
-              <span style={{ backgroundColor: '#ef4444', color: '#111827', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
+              <span style={{ backgroundColor: '#ef4444', color: '#f8fafc', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
                 {unread}
               </span>
             )}
@@ -195,7 +195,7 @@ export default function Sidebar() {
           {showBell && (
             <div style={{
               position: 'absolute', bottom: '46px', left: collapsed ? '74px' : '0', width: '320px',
-              backgroundColor: '#111827', color: '#060913', border: '1px solid #f8fafc',
+              backgroundColor: '#f8fafc', color: '#f8fafc', border: '1px solid #f8fafc',
               borderRadius: '12px', boxShadow: '0 10px 28px rgba(0,0,0,0.6)', zIndex: 1000, overflow: 'hidden'
             }}>
               <div style={{ padding: '12px 14px', borderBottom: '1px solid #f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -219,9 +219,9 @@ export default function Sidebar() {
 
         {/* User Profile & Logout */}
         {!collapsed && user && (
-          <div style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: '#111827', border: '1px solid #f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
+          <div style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
             <div style={{ overflow: 'hidden' }}>
-              <div style={{ fontSize: '12px', fontWeight: 600, color: '#060913', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user.name || user.email?.split('@')[0]}
               </div>
               <div style={{ fontSize: '10px', color: '#94a3b8' }}>Chief Compliance Officer</div>

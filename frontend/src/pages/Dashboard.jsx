@@ -60,7 +60,7 @@ export default function Dashboard() {
           </p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <Link to="/impact" style={{ padding: '10px 18px', borderRadius: '8px', background: 'var(--accent-primary)', color: '#111827', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
+          <Link to="/impact" style={{ padding: '10px 18px', borderRadius: '8px', background: 'var(--accent-primary)', color: '#f8fafc', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
             + Run SOP Gap Agent
           </Link>
           <Link to="/chat" style={{ padding: '10px 18px', borderRadius: '8px', background: 'var(--bg-surface)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>

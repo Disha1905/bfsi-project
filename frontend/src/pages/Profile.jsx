@@ -42,14 +42,14 @@ export default function Profile() {
   }
 
   var S = {
-    page:   { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#060913', maxWidth: '600px' },
+    page:   { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#f8fafc', maxWidth: '600px' },
     h1:     { fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' },
     sub:    { color: '#94a3b8', fontSize: '14px', marginBottom: '24px' },
     card:   { background: '#111827', border: '1px solid #060913', borderRadius: '12px', padding: '28px' },
     label:  { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#f8fafc' },
     input:  { width: '100%', padding: '10px 12px', border: '1px solid #060913', borderRadius: '8px', fontSize: '14px', marginBottom: '16px', boxSizing: 'border-box' },
-    btn:    { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '8px', padding: '11px 24px', cursor: saving ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', opacity: saving ? 0.7 : 1 },
-    avatar: { width: '80px', height: '80px', borderRadius: '50%', background: '#6366f1', color: '#111827', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', fontWeight: 'bold', marginBottom: '20px' },
+    btn:    { background: '#6366f1', color: '#f8fafc', border: 'none', borderRadius: '8px', padding: '11px 24px', cursor: saving ? 'not-allowed' : 'pointer', fontWeight: '600', fontSize: '14px', opacity: saving ? 0.7 : 1 },
+    avatar: { width: '80px', height: '80px', borderRadius: '50%', background: '#6366f1', color: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', fontWeight: 'bold', marginBottom: '20px' },
     tabRow: { display: 'flex', gap: '0', marginBottom: '24px', borderBottom: '2px solid #060913' },
   };
 
@@ -67,7 +67,7 @@ export default function Profile() {
   return (
     <div style={S.page}>
       {toast && (
-        <div style={{ position: 'fixed', bottom: '24px', right: '24px', background: toastOk ? '#166534' : '#991b1b', color: '#111827', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', bottom: '24px', right: '24px', background: toastOk ? '#166534' : '#991b1b', color: '#f8fafc', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 9999 }}>
           {toast}
         </div>
       )}

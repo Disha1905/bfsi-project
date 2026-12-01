@@ -33,7 +33,7 @@ export default function AnomalyMonitor() {
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -47,10 +47,10 @@ export default function AnomalyMonitor() {
     <div style={page}>
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Anomaly Monitor</h1>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Anomaly Monitor</h1>
           <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Real-time transaction anomaly detection using IsolationForest ML model</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600', fontSize: '13px' }}>Refresh</button>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600', fontSize: '13px' }}>Refresh</button>
       </div>
 
       <div style={statsRow}>

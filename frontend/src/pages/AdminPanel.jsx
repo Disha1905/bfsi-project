@@ -132,7 +132,7 @@ export default function AdminPanel() {
   // STYLES
   // -------------------------------------------------------
   var styles = {
-    page:       { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#060913' },
+    page:       { padding: '24px', fontFamily: 'Arial, sans-serif', color: '#f8fafc' },
     heading:    { fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' },
     subheading: { color: '#94a3b8', marginBottom: '24px', fontSize: '14px' },
     statRow:    { display: 'flex', gap: '16px', marginBottom: '24px', flexWrap: 'wrap' },
@@ -144,7 +144,7 @@ export default function AdminPanel() {
     table:      { width: '100%', borderCollapse: 'collapse', fontSize: '14px' },
     th:         { textAlign: 'left', padding: '10px 12px', background: '#060913', borderBottom: '1px solid #060913', fontWeight: '600', color: '#94a3b8', fontSize: '12px' },
     td:         { padding: '12px', borderBottom: '1px solid #060913', verticalAlign: 'middle' },
-    editBtn:    { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', marginRight: '6px' },
+    editBtn:    { background: '#6366f1', color: '#f8fafc', border: 'none', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', marginRight: '6px' },
     disableBtn: { border: '1px solid #060913', borderRadius: '6px', padding: '6px 12px', cursor: 'pointer', fontSize: '13px', background: '#111827' },
     // MODAL
     overlay:    { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' },
@@ -153,10 +153,10 @@ export default function AdminPanel() {
     modalSub:   { fontSize: '13px', color: '#94a3b8', marginBottom: '20px' },
     label:      { display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#f8fafc' },
     select:     { width: '100%', padding: '10px 12px', border: '1px solid #060913', borderRadius: '8px', fontSize: '14px', marginBottom: '20px' },
-    saveBtn:    { background: '#6366f1', color: '#111827', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600', marginRight: '10px' },
+    saveBtn:    { background: '#6366f1', color: '#f8fafc', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600', marginRight: '10px' },
     cancelBtn:  { background: '#060913', color: '#f8fafc', border: 'none', borderRadius: '8px', padding: '10px 20px', cursor: 'pointer', fontWeight: '600' },
     // TOAST
-    toast:      { position: 'fixed', bottom: '24px', right: '24px', background: '#060913', color: '#111827', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 2000, boxShadow: '0 4px 12px rgba(0,0,0,0.3)' },
+    toast:      { position: 'fixed', bottom: '24px', right: '24px', background: '#060913', color: '#f8fafc', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 2000, boxShadow: '0 4px 12px rgba(0,0,0,0.3)' },
     // HEALTH
     healthGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' },
     healthCard: { border: '1px solid #060913', borderRadius: '10px', padding: '16px', background: '#060913' },

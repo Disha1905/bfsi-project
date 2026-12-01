@@ -21,12 +21,23 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  color: #f8fafc;
+h1, h2, h3, h4, p, span, label, strong {
+  color: inherit;
+}
+
+/* Prevent any dark text on dark cards across all pages */
+[style*="color: rgb(17, 24, 39)"],
+[style*="color: rgb(15, 23, 42)"],
+[style*="color: rgb(30, 41, 59)"],
+[style*="color: rgb(31, 41, 55)"],
+[style*="color: rgb(6, 9, 19)"],
+[style*="color: rgb(0, 0, 0)"] {
+  color: #f8fafc !important;
 }
 
 button {
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
 input, textarea, select {

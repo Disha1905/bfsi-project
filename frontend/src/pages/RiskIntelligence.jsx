@@ -36,7 +36,7 @@ export default function RiskIntelligence() {
     <div style={{ ...page, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#111827', borderRadius: '14px', padding: '40px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: '16px', color: '#ef4444', marginBottom: '16px' }}>{error}</div>
-        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600' }}>Retry</button>
+        <button onClick={load} style={{ padding: '10px 24px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600' }}>Retry</button>
       </div>
     </div>
   );
@@ -52,10 +52,10 @@ export default function RiskIntelligence() {
 
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Risk Intelligence</h1>
+          <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Risk Intelligence</h1>
           <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>XGBoost-powered risk scoring for BFSI entities</p>
         </div>
-        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#111827', fontWeight: '600', fontSize: '13px' }}>
+        <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', background: '#060913', color: '#f8fafc', fontWeight: '600', fontSize: '13px' }}>
           Refresh
         </button>
       </div>
@@ -77,13 +77,13 @@ export default function RiskIntelligence() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
 
         <div style={card}>
-          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#060913', margin: '0 0 18px 0' }}>Top Risk Entities</h2>
+          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#f8fafc', margin: '0 0 18px 0' }}>Top Risk Entities</h2>
           {topRisks.map((entity, i) => (
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i < topRisks.length - 1 ? '1px solid #060913' : 'none' }}
               onMouseEnter={e => e.currentTarget.style.background = '#060913'}
               onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: '600', fontSize: '14px', color: '#060913' }}>
+                <div style={{ fontWeight: '600', fontSize: '14px', color: '#f8fafc' }}>
                   {entity.name || 'Unknown Entity'}
                 </div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
@@ -106,7 +106,7 @@ export default function RiskIntelligence() {
         </div>
 
         <div style={card}>
-          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#060913', margin: '0 0 18px 0' }}>Risk by Category</h2>
+          <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#f8fafc', margin: '0 0 18px 0' }}>Risk by Category</h2>
           {categories.map((cat, i) => (
             <div key={i} style={{ marginBottom: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px' }}>
@@ -126,7 +126,7 @@ export default function RiskIntelligence() {
       </div>
 
       <div style={card}>
-        <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#060913', margin: '0 0 4px 0' }}>Monthly Risk Trend</h2>
+        <h2 style={{ fontSize: '16px', fontWeight: '700', color: '#f8fafc', margin: '0 0 4px 0' }}>Monthly Risk Trend</h2>
         <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 24px 0' }}>Total flagged entities per month</p>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end', height: '140px', padding: '0 8px' }}>
           {trend.map((month, i) => {

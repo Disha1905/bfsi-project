@@ -24,7 +24,7 @@ export default function ComplianceCalendar() {
 
   const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' };
   const header = { marginBottom: '28px' };
-  const title = { fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' };
+  const title = { fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' };
   const subtitle = { fontSize: '14px', color: '#94a3b8', margin: 0 };
   const filterRow = { display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' };
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '18px' };
@@ -71,11 +71,11 @@ export default function ComplianceCalendar() {
               <span style={{ background: categoryColor[ev.category] + '20', color: categoryColor[ev.category], fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>{ev.category}</span>
               <span style={{ background: priorityColor[ev.priority] + '20', color: priorityColor[ev.priority], fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '12px' }}>{ev.priority}</span>
             </div>
-            <h3 style={{ fontSize: '15px', fontWeight: '600', color: '#060913', margin: '0 0 10px 0', lineHeight: '1.4' }}>{ev.title}</h3>
+            <h3 style={{ fontSize: '15px', fontWeight: '600', color: '#f8fafc', margin: '0 0 10px 0', lineHeight: '1.4' }}>{ev.title}</h3>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ fontSize: '13px', color: '#94a3b8' }}>
                 <span style={{ marginRight: '4px' }}>Due:</span>
-                <span style={{ fontWeight: '600', color: '#060913' }}>{new Date(ev.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                <span style={{ fontWeight: '600', color: '#f8fafc' }}>{new Date(ev.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
               </div>
               <span style={{ background: statusColor[ev.status] + '20', color: statusColor[ev.status], fontSize: '11px', fontWeight: '600', padding: '3px 10px', borderRadius: '12px' }}>{ev.status}</span>
             </div>

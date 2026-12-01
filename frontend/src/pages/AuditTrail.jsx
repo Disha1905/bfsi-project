@@ -51,7 +51,7 @@ export default function AuditTrail() {
 
   return (
     <div style={page}>
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Audit Trail</h1>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Audit Trail</h1>
       <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>Complete log of all system actions and user activities</p>
 
       <div style={statsRow}>

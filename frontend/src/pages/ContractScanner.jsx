@@ -160,7 +160,7 @@ export default function ContractScanner() {
                                    : (i % 2 === 0 ? "white" : "#060913"),
                                  borderBottom: "1px solid #060913" }}>
                         <td style={{ padding: "10px 12px", color: "#94a3b8" }}>{i + 1}</td>
-                        <td style={{ padding: "10px 12px", color: "#060913",
+                        <td style={{ padding: "10px 12px", color: "#f8fafc",
                                      maxWidth: "380px" }}>{row.text}</td>
                         <td style={{ padding: "10px 12px", color: "#1e3a5f",
                                      fontWeight: "500" }}>{row.clause_type}</td>

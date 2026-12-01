@@ -65,7 +65,7 @@ export default function ImpactAnalyzer() {
 
   return (
     <div style={page}>
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>
         Regulatory Impact & SOP Gap-Mapping Agent
       </h1>
       <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>
@@ -91,7 +91,7 @@ export default function ImpactAnalyzer() {
           value={text}
           onChange={e => setText(e.target.value)}
           placeholder="Paste a new RBI, SEBI, IRDAI, or PMLA circular here..."
-          style={{ width: '100%', minHeight: '130px', padding: '14px', borderRadius: '10px', border: '1.5px solid #060913', fontSize: '14px', resize: 'vertical', outline: 'none', boxSizing: 'border-box', color: '#060913', lineHeight: '1.6' }}
+          style={{ width: '100%', minHeight: '130px', padding: '14px', borderRadius: '10px', border: '1.5px solid #060913', fontSize: '14px', resize: 'vertical', outline: 'none', boxSizing: 'border-box', color: '#f8fafc', lineHeight: '1.6' }}
         />
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', flexWrap: 'wrap', gap: '12px' }}>
@@ -100,7 +100,7 @@ export default function ImpactAnalyzer() {
             Auto-create PostgreSQL remediation tasks & trigger Redis alert on SOP gaps
           </label>
           <button onClick={analyze} disabled={loading || !text.trim()}
-            style={{ padding: '12px 32px', borderRadius: '10px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#060913', color: '#111827', fontWeight: '700', fontSize: '14px' }}>
+            style={{ padding: '12px 32px', borderRadius: '10px', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', background: loading ? '#94a3b8' : '#060913', color: '#f8fafc', fontWeight: '700', fontSize: '14px' }}>
             {loading ? 'Running Gap Agent...' : 'Run Gap & Impact Analysis'}
           </button>
         </div>
@@ -129,7 +129,7 @@ export default function ImpactAnalyzer() {
             <div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px', marginBottom: '20px' }}>
                 <div style={{ background: '#060913', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '26px', fontWeight: '700', color: '#060913' }}>{result.gap.summary.total_obligations}</div>
+                  <div style={{ fontSize: '26px', fontWeight: '700', color: '#f8fafc' }}>{result.gap.summary.total_obligations}</div>
                   <div style={{ fontSize: '12px', color: '#94a3b8' }}>Obligations Extracted</div>
                 </div>
                 <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
@@ -151,14 +151,14 @@ export default function ImpactAnalyzer() {
                 return (
                   <div key={idx} style={{ border: '1px solid #060913', borderRadius: '10px', padding: '16px', marginBottom: '12px', background: '#060913' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                      <span style={{ fontWeight: '700', fontSize: '13px', color: '#060913' }}>
+                      <span style={{ fontWeight: '700', fontSize: '13px', color: '#f8fafc' }}>
                         {item.clause_id} • Matched Policy: {item.matched_sop_id} ({item.department})
                       </span>
                       <span style={{ background: badge.bg, color: badge.color, padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: '700' }}>
                         {item.compliance_status} • SLA: {item.target_sla}
                       </span>
                     </div>
-                    <p style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#060913', fontWeight: '500' }}>"{item.obligation_text}"</p>
+                    <p style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#f8fafc', fontWeight: '500' }}>"{item.obligation_text}"</p>
                     <p style={{ margin: 0, fontSize: '13px', color: '#f8fafc' }}>{item.gap_explanation}</p>
                   </div>
                 );
@@ -170,7 +170,7 @@ export default function ImpactAnalyzer() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
               <div style={{ background: '#060913', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
                 <div style={{ fontSize: '13px', color: '#94a3b8' }}>Sentiment</div>
-                <div style={{ fontSize: '20px', fontWeight: '700', color: '#060913', marginTop: '6px' }}>{result.sentiment.label}</div>
+                <div style={{ fontSize: '20px', fontWeight: '700', color: '#f8fafc', marginTop: '6px' }}>{result.sentiment.label}</div>
               </div>
               <div style={{ background: '#060913', borderRadius: '10px', padding: '18px', textAlign: 'center' }}>
                 <div style={{ fontSize: '13px', color: '#94a3b8' }}>Confidence</div>
@@ -194,7 +194,7 @@ export default function ImpactAnalyzer() {
                     const color = labelColor[lbl] || '#94a3b8';
                     return (
                       <div key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#111827', border: '1.5px solid ' + color + '40', borderRadius: '20px', padding: '5px 12px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#060913' }}>{ent.text}</span>
+                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#f8fafc' }}>{ent.text}</span>
                         <span style={{ background: color + '20', color, fontSize: '10px', fontWeight: '700', padding: '1px 7px', borderRadius: '8px' }}>{lbl}</span>
                       </div>
                     );

@@ -118,12 +118,12 @@ export default function Reports() {
     <div style={page}>
 
       {toast && (
-        <div style={{ position: 'fixed', top: '24px', right: '24px', background: '#060913', color: '#111827', padding: '14px 24px', borderRadius: '12px', fontSize: '14px', fontWeight: '600', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', top: '24px', right: '24px', background: '#060913', color: '#f8fafc', padding: '14px 24px', borderRadius: '12px', fontSize: '14px', fontWeight: '600', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', zIndex: 9999 }}>
           {toast}
         </div>
       )}
 
-      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#060913', margin: '0 0 6px 0' }}>Reports</h1>
+      <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Reports</h1>
       <p style={{ fontSize: '14px', color: '#94a3b8', margin: '0 0 24px 0' }}>Generate, download and manage compliance reports</p>
 
       <div style={statsRow}>
@@ -167,7 +167,7 @@ export default function Reports() {
                 </span>
               </div>
 
-              <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#060913', margin: 0, lineHeight: '1.4' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#f8fafc', margin: 0, lineHeight: '1.4' }}>
                 {report.name}
               </h3>
 
@@ -186,7 +186,7 @@ export default function Reports() {
                 <button
                   onClick={() => handleGenerate(report.id)}
                   disabled={isGenerating}
-                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer', background: isGenerating ? '#94a3b8' : '#060913', color: '#111827', fontWeight: '700', fontSize: '13px' }}>
+                  style={{ flex: 1, padding: '11px', borderRadius: '10px', border: 'none', cursor: isGenerating ? 'not-allowed' : 'pointer', background: isGenerating ? '#94a3b8' : '#060913', color: '#f8fafc', fontWeight: '700', fontSize: '13px' }}>
                   {isGenerating ? 'Generating...' : 'Generate'}
                 </button>
 
