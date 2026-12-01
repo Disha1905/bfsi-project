@@ -70,6 +70,26 @@ export default function Sidebar() {
   const [unread, setUnread] = useState(0);
   const [showBell, setShowBell] = useState(false);
 
+  const pal = isDark ? {
+    bg: '#0b101d',
+    border: '#1e293b',
+    title: '#f8fafc',
+    text: '#cbd5e1',
+    muted: '#64748b',
+    subtle: '#1e293b',
+    activeBg: 'rgba(99, 102, 241, 0.2)',
+    activeText: '#818cf8',
+  } : {
+    bg: '#ffffff',
+    border: '#cbd5e1',
+    title: '#0f172a',
+    text: '#334155',
+    muted: '#64748b',
+    subtle: '#f1f5f9',
+    activeBg: 'rgba(79, 70, 229, 0.1)',
+    activeText: '#4f46e5',
+  };
+
   const fetchNotifications = () => {
     fetch('http://localhost:4000/notifications')
       .then(r => r.json())
@@ -107,26 +127,26 @@ export default function Sidebar() {
 
   return (
     <aside style={{
-      width: W, minHeight: '100vh', background: 'var(--bg-sidebar)', color: '#f8fafc',
-      display: 'flex', flexDirection: 'column', transition: 'width 0.22s ease',
-      borderRight: '1px solid #1e293b', flexShrink: 0, position: 'relative', zIndex: 50
+      width: W, minHeight: '100vh', backgroundColor: pal.bg, color: pal.text,
+      display: 'flex', flexDirection: 'column', transition: 'all 0.22s ease',
+      borderRight: `1px solid ${pal.border}`, flexShrink: 0, position: 'relative', zIndex: 50
     }}>
       {/* Brand Header */}
-      <div style={{ padding: '18px 16px', borderBottom: '1px solid rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ padding: '18px 16px', borderBottom: `1px solid ${pal.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {!collapsed && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#fff' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #4f46e5, #2563eb)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#ffffff' }}>
               R
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.01em', color: '#f8fafc' }}>RegSense AI</div>
-              <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
+              <div style={{ fontWeight: 700, fontSize: '14px', color: pal.title }}>RegSense AI</div>
+              <div style={{ fontSize: '10px', color: pal.muted, fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
             </div>
           </div>
         )}
         <button
           onClick={() => setCollapsed(p => !p)}
-          style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', color: '#94a3b8', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
+          style={{ backgroundColor: pal.subtle, border: `1px solid ${pal.border}`, color: pal.text, borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
         >
           {collapsed ? '»' : '«'}
         </button>
@@ -137,7 +157,7 @@ export default function Sidebar() {
         {NAV_GROUPS.map((group) => (
           <div key={group.title} style={{ marginBottom: '16px' }}>
             {!collapsed && (
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#475569', letterSpacing: '0.08em', padding: '0 10px 6px' }}>
+              <div style={{ fontSize: '10px', fontWeight: 700, color: pal.muted, letterSpacing: '0.08em', padding: '0 10px 6px' }}>
                 {group.title}
               </div>
             )}
@@ -151,8 +171,8 @@ export default function Sidebar() {
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
                     padding: '9px 10px', marginBottom: '2px', borderRadius: '8px', cursor: 'pointer',
-                    background: active ? 'rgba(99, 102, 241, 0.16)' : 'transparent',
-                    color: active ? '#818cf8' : '#94a3b8',
+                    backgroundColor: active ? pal.activeBg : 'transparent',
+                    color: active ? pal.activeText : pal.text,
                     fontWeight: active ? 600 : 500, fontSize: '13px', transition: 'all 0.15s'
                   }}
                 >
@@ -161,7 +181,7 @@ export default function Sidebar() {
                     {!collapsed && <span>{item.label}</span>}
                   </div>
                   {!collapsed && item.badge && (
-                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '6px', background: 'rgba(99,102,241,0.25)', color: '#a5b4fc' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '6px', backgroundColor: pal.activeBg, color: pal.activeText }}>
                       {item.badge}
                     </span>
                   )}
@@ -172,15 +192,14 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Bottom Controls: Theme Switcher, Alerts, User */}
-      <div style={{ padding: '12px 10px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        {/* Working Theme Toggle */}
+      {/* Bottom Controls */}
+      <div style={{ padding: '12px 10px', borderTop: `1px solid ${pal.border}`, display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <button
           onClick={toggleTheme}
           style={{
             display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
-            width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)',
-            background: 'rgba(255,255,255,0.04)', color: '#cbd5e1', cursor: 'pointer', fontSize: '12px', fontWeight: 600
+            width: '100%', padding: '9px 10px', borderRadius: '8px', border: `1px solid ${pal.border}`,
+            backgroundColor: pal.subtle, color: pal.title, cursor: 'pointer', fontSize: '12px', fontWeight: 600
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -196,15 +215,15 @@ export default function Sidebar() {
             style={{
               display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
               width: '100%', padding: '9px 10px', borderRadius: '8px', border: 'none',
-              background: showBell ? 'rgba(99,102,241,0.16)' : 'transparent', color: '#cbd5e1', cursor: 'pointer', fontSize: '12px', fontWeight: 600
+              backgroundColor: showBell ? pal.activeBg : 'transparent', color: pal.text, cursor: 'pointer', fontSize: '12px', fontWeight: 600
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span>🔔</span>
-              {!collapsed && <span>Live Compliance Alerts</span>}
+              {!collapsed && <span>Live Alerts</span>}
             </span>
             {unread > 0 && (
-              <span style={{ background: '#ef4444', color: '#fff', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
+              <span style={{ backgroundColor: '#ef4444', color: '#ffffff', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
                 {unread}
               </span>
             )}
@@ -213,21 +232,21 @@ export default function Sidebar() {
           {showBell && (
             <div style={{
               position: 'absolute', bottom: '46px', left: collapsed ? '74px' : '0', width: '320px',
-              background: 'var(--bg-surface)', color: 'var(--text-primary)', border: '1px solid var(--border-color)',
-              borderRadius: '12px', boxShadow: 'var(--shadow-md)', zIndex: 1000, overflow: 'hidden'
+              backgroundColor: pal.bg, color: pal.title, border: `1px solid ${pal.border}`,
+              borderRadius: '12px', boxShadow: '0 8px 24px rgba(0,0,0,0.2)', zIndex: 1000, overflow: 'hidden'
             }}>
-              <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ padding: '12px 14px', borderBottom: `1px solid ${pal.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: '13px' }}>Redis Pub/Sub Alert Feed</span>
-                <button onClick={handleMarkAllRead} style={{ fontSize: '11px', color: 'var(--accent-primary)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                <button onClick={handleMarkAllRead} style={{ fontSize: '11px', color: pal.activeText, background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                   Mark all read
                 </button>
               </div>
               <div style={{ maxHeight: '260px', overflowY: 'auto' }}>
                 {notifications.map(n => (
-                  <div key={n.id} style={{ padding: '10px 14px', borderBottom: '1px solid var(--border-color)', background: n.read ? 'transparent' : 'var(--accent-soft)' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: n.type === 'alert' ? '#ef4444' : 'var(--text-primary)' }}>{n.title}</div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>{n.message}</div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '3px' }}>{n.time}</div>
+                  <div key={n.id} style={{ padding: '10px 14px', borderBottom: `1px solid ${pal.border}`, backgroundColor: n.read ? 'transparent' : pal.activeBg }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: n.type === 'alert' ? '#ef4444' : pal.title }}>{n.title}</div>
+                    <div style={{ fontSize: '12px', color: pal.text, marginTop: '2px' }}>{n.message}</div>
+                    <div style={{ fontSize: '10px', color: pal.muted, marginTop: '3px' }}>{n.time}</div>
                   </div>
                 ))}
               </div>
@@ -237,14 +256,14 @@ export default function Sidebar() {
 
         {/* User Profile & Logout */}
         {!collapsed && user && (
-          <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
+          <div style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: pal.subtle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
             <div style={{ overflow: 'hidden' }}>
-              <div style={{ fontSize: '12px', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: pal.title, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user.name || user.email?.split('@')[0]}
               </div>
-              <div style={{ fontSize: '10px', color: '#64748b' }}>Chief Compliance Officer</div>
+              <div style={{ fontSize: '10px', color: pal.muted }}>Chief Compliance Officer</div>
             </div>
-            <button onClick={() => { logout(); navigate('/login'); }} title="Sign Out" style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}>
+            <button onClick={() => { logout(); navigate('/login'); }} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}>
               Exit
             </button>
           </div>
