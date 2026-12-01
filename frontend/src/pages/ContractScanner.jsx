@@ -157,7 +157,7 @@ export default function ContractScanner() {
                       <tr key={i}
                         style={{ background: row.flagged
                                    ? (riskColors[row.clause_type] || "#fef9c3")
-                                   : (i % 2 === 0 ? "white" : "#060913"),
+                                   : (i % 2 === 0 ? "#1e293b" : "#060913"),
                                  borderBottom: "1px solid #060913" }}>
                         <td style={{ padding: "10px 12px", color: "#94a3b8" }}>{i + 1}</td>
                         <td style={{ padding: "10px 12px", color: "#f8fafc",

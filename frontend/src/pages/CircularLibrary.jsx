@@ -40,8 +40,8 @@ export default function CircularLibrary() {
         {tabs.map(r => (
           <button key={r} onClick={() => setFilter(r)} style={{
             padding: '8px 20px', borderRadius: '20px', border: 'none', cursor: 'pointer',
-            backgroundColor: filter === r ? '#1d4ed8' : 'white',
-            color: filter === r ? 'white' : '#f8fafc',
+            backgroundColor: filter === r ? '#1d4ed8' : '#1e293b',
+            color: filter === r ? '#1e293b' : '#f8fafc',
             fontWeight: filter === r ? 700 : 400,
             boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             fontSize: '14px'

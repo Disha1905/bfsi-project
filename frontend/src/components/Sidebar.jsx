@@ -112,7 +112,7 @@ export default function Sidebar() {
       <div style={{ padding: '18px 16px', borderBottom: '1px solid #1e293b', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {!collapsed && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#ffffff' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#f8fafc' }}>
               R
             </div>
             <div>
@@ -123,7 +123,7 @@ export default function Sidebar() {
         )}
         <button
           onClick={() => setCollapsed(p => !p)}
-          style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: '#cbd5e1', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
+          style={{ backgroundColor: '#f8fafc', border: '1px solid #334155', color: '#cbd5e1', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
         >
           {collapsed ? '»' : '«'}
         </button>
@@ -183,7 +183,7 @@ export default function Sidebar() {
               {!collapsed && <span>Live Compliance Alerts</span>}
             </span>
             {unread > 0 && (
-              <span style={{ backgroundColor: '#ef4444', color: '#ffffff', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
+              <span style={{ backgroundColor: '#ef4444', color: '#f8fafc', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
                 {unread}
               </span>
             )}
