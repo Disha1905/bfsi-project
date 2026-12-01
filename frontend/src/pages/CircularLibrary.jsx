@@ -30,7 +30,7 @@ export default function CircularLibrary() {
   const shown = filter === 'All' ? circulars : circulars.filter(c => c.regulator === filter);
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' }}>
+    <div style={{ padding: '24px', backgroundColor: '#162032', minHeight: '100vh', fontFamily: 'Segoe UI, sans-serif' }}>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#f8fafc', margin: 0 }}>Circular Library</h1>
         <p style={{ color: '#94a3b8', marginTop: '4px' }}>RBI, SEBI and IRDAI regulatory circulars</p>
@@ -56,14 +56,14 @@ export default function CircularLibrary() {
       <div style={{ display: 'grid', gap: '16px' }}>
         {shown.map(c => (
           <div key={c.id} style={{
-            backgroundColor: '#f8fafc', borderRadius: '10px', padding: '20px',
+            backgroundColor: '#162032', borderRadius: '10px', padding: '20px',
             boxShadow: '0 1px 4px rgba(0,0,0,0.08)', borderLeft: '4px solid ' + regColor(c.regulator)
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
                   <span style={{ backgroundColor: regColor(c.regulator), color: 'white', padding: '2px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>{c.regulator}</span>
-                  <span style={{ backgroundColor: '#f8fafc', color: '#f8fafc', padding: '2px 10px', borderRadius: '12px', fontSize: '11px' }}>{c.category}</span>
+                  <span style={{ backgroundColor: '#162032', color: '#f8fafc', padding: '2px 10px', borderRadius: '12px', fontSize: '11px' }}>{c.category}</span>
                   <span style={{ backgroundColor: impactColor(c.impact) + '22', color: impactColor(c.impact), padding: '2px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 600 }}>{c.impact} Impact</span>
                 </div>
                 <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#f8fafc', margin: '0 0 4px' }}>{c.title}</h3>
@@ -71,11 +71,11 @@ export default function CircularLibrary() {
                 <p style={{ fontSize: '14px', color: '#f8fafc', lineHeight: 1.6, margin: 0 }}>{c.summary}</p>
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '10px' }}>
                   {(c.tags || []).map(tag => (
-                    <span key={tag} style={{ backgroundColor: '#f8fafc', color: '#1d4ed8', padding: '2px 8px', borderRadius: '8px', fontSize: '11px' }}>#{tag}</span>
+                    <span key={tag} style={{ backgroundColor: '#162032', color: '#1d4ed8', padding: '2px 8px', borderRadius: '8px', fontSize: '11px' }}>#{tag}</span>
                   ))}
                 </div>
               </div>
-              <span style={{ backgroundColor: '#f8fafc', color: '#166534', padding: '4px 12px', borderRadius: '12px', fontSize: '12px', fontWeight: 600, marginLeft: '16px', whiteSpace: 'nowrap' }}>{c.status}</span>
+              <span style={{ backgroundColor: '#162032', color: '#4ade80', padding: '4px 12px', borderRadius: '12px', fontSize: '12px', fontWeight: 600, marginLeft: '16px', whiteSpace: 'nowrap' }}>{c.status}</span>
             </div>
           </div>
         ))}

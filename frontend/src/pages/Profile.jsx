@@ -67,7 +67,7 @@ export default function Profile() {
   return (
     <div style={S.page}>
       {toast && (
-        <div style={{ position: 'fixed', bottom: '24px', right: '24px', background: toastOk ? '#166534' : '#991b1b', color: '#f8fafc', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', bottom: '24px', right: '24px', background: toastOk ? '#4ade80' : '#f87171', color: '#f8fafc', padding: '12px 20px', borderRadius: '8px', fontSize: '14px', zIndex: 9999 }}>
           {toast}
         </div>
       )}

@@ -105,37 +105,35 @@ export default function Sidebar() {
 
   return (
     <aside style={{
-      width: W, minHeight: '100vh', backgroundColor: '#f8fafc', color: '#f8fafc',
+      width: W, minHeight: '100vh', backgroundColor: '#0b101d', color: '#cbd5e1',
       display: 'flex', flexDirection: 'column', transition: 'width 0.22s ease',
-      borderRight: '1px solid #f8fafc', flexShrink: 0, position: 'relative', zIndex: 50
+      borderRight: '1px solid #1e293b', flexShrink: 0, position: 'relative', zIndex: 50
     }}>
-      {/* Brand Header */}
-      <div style={{ padding: '18px 16px', borderBottom: '1px solid #f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ padding: '18px 16px', borderBottom: '1px solid #1e293b', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {!collapsed && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#f8fafc' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'linear-gradient(135deg, #6366f1, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '14px', color: '#ffffff' }}>
               R
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '14px', color: '#f8fafc' }}>RegSense AI</div>
-              <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
+              <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 600, letterSpacing: '0.04em' }}>BFSI INTELLIGENCE</div>
             </div>
           </div>
         )}
         <button
           onClick={() => setCollapsed(p => !p)}
-          style={{ backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#f8fafc', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
+          style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: '#cbd5e1', borderRadius: '6px', width: '28px', height: '28px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: collapsed ? '0 auto' : '0' }}
         >
           {collapsed ? '»' : '«'}
         </button>
       </div>
 
-      {/* Navigation Groups */}
       <nav style={{ flex: 1, padding: '12px 10px', overflowY: 'auto' }}>
         {NAV_GROUPS.map((group) => (
           <div key={group.title} style={{ marginBottom: '16px' }}>
             {!collapsed && (
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.08em', padding: '0 10px 6px' }}>
+              <div style={{ fontSize: '10px', fontWeight: 700, color: '#64748b', letterSpacing: '0.08em', padding: '0 10px 6px' }}>
                 {group.title}
               </div>
             )}
@@ -170,15 +168,14 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Bottom Controls: Live Alerts & User */}
-      <div style={{ padding: '12px 10px', borderTop: '1px solid #f8fafc', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div style={{ padding: '12px 10px', borderTop: '1px solid #1e293b', display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <div ref={bellRef} style={{ position: 'relative' }}>
           <button
             onClick={() => setShowBell(p => !p)}
             style={{
               display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
-              width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid #f8fafc',
-              backgroundColor: showBell ? 'rgba(99, 102, 241, 0.2)' : '#111827', color: '#f8fafc', cursor: 'pointer', fontSize: '12px', fontWeight: 600
+              width: '100%', padding: '9px 10px', borderRadius: '8px', border: '1px solid #1e293b',
+              backgroundColor: showBell ? 'rgba(99, 102, 241, 0.2)' : '#111827', color: '#cbd5e1', cursor: 'pointer', fontSize: '12px', fontWeight: 600
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -186,7 +183,7 @@ export default function Sidebar() {
               {!collapsed && <span>Live Compliance Alerts</span>}
             </span>
             {unread > 0 && (
-              <span style={{ backgroundColor: '#ef4444', color: '#f8fafc', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
+              <span style={{ backgroundColor: '#ef4444', color: '#ffffff', borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: 700 }}>
                 {unread}
               </span>
             )}
@@ -195,10 +192,10 @@ export default function Sidebar() {
           {showBell && (
             <div style={{
               position: 'absolute', bottom: '46px', left: collapsed ? '74px' : '0', width: '320px',
-              backgroundColor: '#f8fafc', color: '#f8fafc', border: '1px solid #f8fafc',
+              backgroundColor: '#111827', color: '#f8fafc', border: '1px solid #1f2937',
               borderRadius: '12px', boxShadow: '0 10px 28px rgba(0,0,0,0.6)', zIndex: 1000, overflow: 'hidden'
             }}>
-              <div style={{ padding: '12px 14px', borderBottom: '1px solid #f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid #1f2937', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: '13px' }}>Redis Pub/Sub Alert Feed</span>
                 <button onClick={handleMarkAllRead} style={{ fontSize: '11px', color: '#818cf8', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                   Mark all read
@@ -206,10 +203,10 @@ export default function Sidebar() {
               </div>
               <div style={{ maxHeight: '260px', overflowY: 'auto' }}>
                 {notifications.map(n => (
-                  <div key={n.id} style={{ padding: '10px 14px', borderBottom: '1px solid #f8fafc', backgroundColor: n.read ? 'transparent' : 'rgba(99, 102, 241, 0.14)' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: n.type === 'alert' ? '#ef4444' : '#060913' }}>{n.title}</div>
-                    <div style={{ fontSize: '12px', color: '#f8fafc', marginTop: '2px' }}>{n.message}</div>
-                    <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '3px' }}>{n.time}</div>
+                  <div key={n.id} style={{ padding: '10px 14px', borderBottom: '1px solid #1f2937', backgroundColor: n.read ? 'transparent' : 'rgba(99, 102, 241, 0.14)' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: n.type === 'alert' ? '#ef4444' : '#f8fafc' }}>{n.title}</div>
+                    <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>{n.message}</div>
+                    <div style={{ fontSize: '10px', color: '#64748b', marginTop: '3px' }}>{n.time}</div>
                   </div>
                 ))}
               </div>
@@ -217,14 +214,13 @@ export default function Sidebar() {
           )}
         </div>
 
-        {/* User Profile & Logout */}
         {!collapsed && user && (
-          <div style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
+          <div style={{ padding: '8px 10px', borderRadius: '8px', backgroundColor: '#111827', border: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
             <div style={{ overflow: 'hidden' }}>
               <div style={{ fontSize: '12px', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user.name || user.email?.split('@')[0]}
               </div>
-              <div style={{ fontSize: '10px', color: '#94a3b8' }}>Chief Compliance Officer</div>
+              <div style={{ fontSize: '10px', color: '#64748b' }}>Chief Compliance Officer</div>
             </div>
             <button onClick={() => { logout(); navigate('/login'); }} style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}>
               Exit

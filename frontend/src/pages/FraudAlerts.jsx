@@ -137,7 +137,7 @@ export default function FraudAlerts() {
           <div style={{ fontSize: "13px", color: "#94a3b8", marginBottom: "6px" }}>Total Flagged</div>
           <div style={{ fontSize: "28px", fontWeight: "bold", color: "#dc2626" }}>{transactions.length}</div>
         </div>
-        <div style={{ background: "#ffedd5", borderRadius: "12px", padding: "20px", textAlign: "center" }}>
+        <div style={{ background: "#162032", borderRadius: "12px", padding: "20px", textAlign: "center" }}>
           <div style={{ fontSize: "13px", color: "#94a3b8", marginBottom: "6px" }}>High Anomaly Score</div>
           <div style={{ fontSize: "28px", fontWeight: "bold", color: "#ea580c" }}>
             {transactions.filter(t => t.anomaly_score < -0.5).length}
@@ -188,7 +188,7 @@ export default function FraudAlerts() {
                     </td>
                     <td style={{ padding: "12px 16px", color: "#f8fafc" }}>{txn.entity}</td>
                     <td style={{ padding: "12px 16px" }}>
-                      <span style={{ background: "#e0f2fe", color: "#0369a1",
+                      <span style={{ background: "#162032", color: "#38bdf8",
                                      padding: "2px 8px", borderRadius: "999px",
                                      fontSize: "11px", fontWeight: "600" }}>
                         {txn.type}

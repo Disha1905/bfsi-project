@@ -182,7 +182,7 @@ export default function AdminPanel() {
   function statusBadge(status) {
     var active = status === 'Active';
     return (
-      <span style={{ background: active ? '#162032' : '#162032', color: active ? '#166534' : '#991b1b', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
+      <span style={{ background: active ? '#162032' : '#162032', color: active ? '#4ade80' : '#f87171', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
         {status}
       </span>
     );
@@ -276,7 +276,7 @@ export default function AdminPanel() {
                     </td>
                     <td style={{ ...styles.td, color: '#94a3b8' }}>{u.email}</td>
                     <td style={styles.td}>
-                      <span style={{ background: '#ede9fe', color: '#5b21b6', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
+                      <span style={{ background: '#162032', color: '#c4b5fd', padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
                         {u.role}
                       </span>
                     </td>

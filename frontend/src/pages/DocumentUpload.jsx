@@ -64,9 +64,9 @@ export default function DocumentUpload() {
     card:    { background: '#111827', border: '1px solid #060913', borderRadius: '12px', padding: '24px', marginBottom: '20px' },
     drop:    { border: '2px dashed ' + (dragOver ? '#6366f1' : '#060913'), borderRadius: '10px', padding: '40px', textAlign: 'center', cursor: 'pointer', background: dragOver ? '#f0f0ff' : '#060913', transition: 'all 0.2s' },
     btn:     { background: '#6366f1', color: '#f8fafc', border: 'none', borderRadius: '8px', padding: '12px 28px', cursor: uploading ? 'not-allowed' : 'pointer', fontSize: '15px', fontWeight: '600', marginTop: '16px', opacity: uploading ? 0.7 : 1 },
-    success: { background: '#111827', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '16px', color: '#166534' },
-    errorB:  { background: '#111827', border: '1px solid #060913', borderRadius: '8px', padding: '16px', color: '#991b1b' },
-    tag:     { background: '#ede9fe', color: '#5b21b6', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', display: 'inline-block', margin: '4px' },
+    success: { background: '#111827', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '16px', color: '#4ade80' },
+    errorB:  { background: '#111827', border: '1px solid #060913', borderRadius: '8px', padding: '16px', color: '#f87171' },
+    tag:     { background: '#162032', color: '#c4b5fd', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', display: 'inline-block', margin: '4px' },
     stat:    { display: 'inline-block', background: '#060913', border: '1px solid #060913', borderRadius: '8px', padding: '12px 20px', marginRight: '12px', textAlign: 'center' },
   };
 

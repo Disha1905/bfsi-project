@@ -67,7 +67,7 @@ export default function Login() {
         </div>
 
         <div style={{
-          backgroundColor: '#f8fafc', borderRadius: '16px', padding: '36px',
+          backgroundColor: '#162032', borderRadius: '16px', padding: '36px',
           boxShadow: '0 25px 50px rgba(0,0,0,0.4)'
         }}>
           <h2 style={{ fontSize: '20px', fontWeight: '600', color: '#f8fafc', marginBottom: '24px', textAlign: 'center' }}>
@@ -75,7 +75,7 @@ export default function Login() {
           </h2>
 
           {error && (
-            <div style={{ backgroundColor: '#f8fafc', border: '1px solid #060913', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#dc2626', fontSize: '14px' }}>
+            <div style={{ backgroundColor: '#162032', border: '1px solid #060913', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#dc2626', fontSize: '14px' }}>
               {error}
             </div>
           )}

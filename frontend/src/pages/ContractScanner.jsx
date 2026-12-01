@@ -81,7 +81,7 @@ export default function ContractScanner() {
           />
         </div>
         {file && (
-          <p style={{ color: "#0369a1", fontSize: "13px", marginBottom: "12px" }}>
+          <p style={{ color: "#38bdf8", fontSize: "13px", marginBottom: "12px" }}>
             Selected: {file.name} ({(file.size/1024).toFixed(1)} KB)
           </p>
         )}
@@ -112,7 +112,7 @@ export default function ContractScanner() {
                         gap: "16px", marginBottom: "24px" }}>
             {[
               { label: "File", value: result.filename, color: "#1e3a5f" },
-              { label: "Total Clauses", value: result.total_chunks, color: "#0369a1" },
+              { label: "Total Clauses", value: result.total_chunks, color: "#38bdf8" },
               { label: "Flagged Clauses", value: result.total_flagged,
                 color: result.total_flagged > 0 ? "#dc2626" : "#16a34a" }
             ].map((s, i) => (

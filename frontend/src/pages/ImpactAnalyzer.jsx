@@ -134,15 +134,15 @@ export default function ImpactAnalyzer() {
                 </div>
                 <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#dc2626' }}>{result.gap.summary.gaps_detected}</div>
-                  <div style={{ fontSize: '12px', color: '#991b1b' }}>SOP Gaps Detected</div>
+                  <div style={{ fontSize: '12px', color: '#f87171' }}>SOP Gaps Detected</div>
                 </div>
                 <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#d97706' }}>{result.gap.summary.partially_covered}</div>
-                  <div style={{ fontSize: '12px', color: '#92400e' }}>Partial Coverage</div>
+                  <div style={{ fontSize: '12px', color: '#fbbf24' }}>Partial Coverage</div>
                 </div>
                 <div style={{ background: '#111827', borderRadius: '10px', padding: '16px', textAlign: 'center' }}>
                   <div style={{ fontSize: '26px', fontWeight: '700', color: '#16a34a' }}>{result.gap.tasks_auto_created}</div>
-                  <div style={{ fontSize: '12px', color: '#166534' }}>Tasks Auto-Created</div>
+                  <div style={{ fontSize: '12px', color: '#4ade80' }}>Tasks Auto-Created</div>
                 </div>
               </div>
 
