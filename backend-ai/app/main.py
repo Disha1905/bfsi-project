@@ -44,6 +44,46 @@ def auto_train_models():
     except Exception as e:
         logger.error(f"ML auto-train failed: {e}")
 
+
+async def aml_stream_loop():
+    await asyncio.sleep(15)
+    while True:
+        try:
+            import numpy as np
+            import pickle
+            import json
+            import redis
+
+            iso_path = "ml_models/isolation_forest.pkl"
+            if os.path.exists(iso_path):
+                with open(iso_path, "rb") as f:
+                    iso = pickle.load(f)
+                rng = np.random.default_rng()
+                sample = np.array([[
+                    float(rng.uniform(25000, 320000)),
+                    float(rng.uniform(1, 20)),
+                    float(rng.uniform(5, 450)),
+                    float(rng.uniform(0.05, 0.95)),
+                    float(rng.uniform(0.05, 0.90))
+                ]])
+                pred = int(iso.predict(sample)[0])
+                if pred == -1:
+                    r = redis.Redis(
+                        host=os.getenv("REDIS_HOST", "redis"),
+                        port=int(os.getenv("REDIS_PORT", 6379)),
+                        decode_responses=True
+                    )
+                    r.publish("compliance_alerts", json.dumps({
+                        "type": "AML_ANOMALY_DETECTED",
+                        "severity": "HIGH",
+                        "message": f"IsolationForest flagged anomalous transaction cluster (amount INR {int(sample[0][0]):,}).",
+                        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    }))
+                    logger.info("[AMLStream] Published high-severity anomaly alert to Redis.")
+        except Exception as e:
+            logger.warning(f"[AMLStream] Cycle skipped: {e}")
+        await asyncio.sleep(15)
+
 async def horizon_scanner_loop():
     await asyncio.sleep(10)
     while True:
@@ -58,8 +98,10 @@ async def horizon_scanner_loop():
 async def lifespan(app: FastAPI):
     auto_train_models()
     scanner_task = asyncio.create_task(horizon_scanner_loop())
+    aml_task = asyncio.create_task(aml_stream_loop())
     yield
     scanner_task.cancel()
+    aml_task.cancel()
     logger.info("FastAPI shutting down.")
 
 app = FastAPI(
