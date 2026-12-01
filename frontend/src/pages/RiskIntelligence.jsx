@@ -6,6 +6,7 @@ export default function RiskIntelligence() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [simResult, setSimResult] = useState(null);
   const [controls, setControls] = useState({
     clearStrBacklog: false,
     enforceCyberSla: false,
@@ -25,6 +26,23 @@ export default function RiskIntelligence() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  const topRisks = data?.top_risks || [];
+  const activeEntity = topRisks[selectedIdx] || topRisks[0] || { name: 'State Bank of India', risk_score: 0.82, risk_level: 'HIGH' };
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!activeEntity?.name) return;
+    api.post('/api/v1/risk/simulate', {
+      entity_name: activeEntity.name,
+      clear_str_backlog: controls.clearStrBacklog,
+      enforce_cyber_sla: controls.enforceCyberSla,
+      automate_re_kyc: controls.automateReKyc,
+    }).then(res => {
+      if (!cancelled) setSimResult(res.data);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [activeEntity.name, controls]);
 
   const page = { padding: '32px', background: '#060913', minHeight: '100vh', fontFamily: 'Inter, Segoe UI, sans-serif' };
   const statsRow = { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '28px' };
@@ -48,22 +66,18 @@ export default function RiskIntelligence() {
   );
 
   const summary = data?.summary || {};
-  const topRisks = data?.top_risks || [];
   const categories = data?.risk_categories || [];
   const trend = data?.monthly_trend || [];
   const maxTrendVal = Math.max(...trend.map(t => (t.high || 0) + (t.medium || 0) + (t.low || 0)), 1);
-
-  const activeEntity = topRisks[selectedIdx] || topRisks[0] || { name: 'Entity', risk_score: 0.5, risk_level: 'MEDIUM' };
-  const delta = (controls.clearStrBacklog ? -0.22 : 0) + (controls.enforceCyberSla ? -0.14 : 0) + (controls.automateReKyc ? -0.16 : 0);
-  const simulatedScore = Math.max(0.05, +(activeEntity.risk_score + delta).toFixed(2));
-  const simulatedLevel = simulatedScore >= 0.65 ? 'HIGH' : simulatedScore >= 0.4 ? 'MEDIUM' : 'LOW';
+  const simulatedScore = simResult?.simulated_score ?? activeEntity.risk_score;
+  const simulatedLevel = simResult?.simulated_level ?? activeEntity.risk_level;
 
   return (
     <div style={page}>
       <div style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
           <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>Risk Intelligence &amp; Counterfactual Simulator</h1>
-          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>XGBoost risk scoring with SHAP feature drivers and real-time remediation simulation</p>
+          <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>Live XGBoost predict_proba() risk scoring with SHAP feature drivers and counterfactual simulation</p>
         </div>
         <button onClick={load} style={{ padding: '10px 20px', borderRadius: '10px', border: '1px solid #334155', cursor: 'pointer', background: '#1e293b', color: '#f8fafc', fontWeight: '600', fontSize: '13px' }}>
           Refresh
@@ -84,12 +98,11 @@ export default function RiskIntelligence() {
         ))}
       </div>
 
-      {/* COUNTERFACTUAL WHAT-IF SIMULATOR */}
       <div style={{ ...card, border: '1px solid rgba(99, 102, 241, 0.35)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
           <div>
-            <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>Counterfactual &ldquo;What-If&rdquo; Control Simulator</div>
-            <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Select any entity below and toggle compliance controls to simulate live XGBoost risk reduction</div>
+            <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>Counterfactual &ldquo;What-If&rdquo; Control Simulator (XGBoost Live)</div>
+            <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Perturbs 6 risk features and runs live XGBoost probability inference on the backend</div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', background: '#060913', padding: '12px 18px', borderRadius: '10px', border: '1px solid #1e293b' }}>
             <div>
@@ -107,9 +120,9 @@ export default function RiskIntelligence() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '16px' }}>
           {[
-            { key: 'clearStrBacklog', label: 'Clear High-Value STR Backlog', impact: '-0.22 risk' },
-            { key: 'enforceCyberSla', label: 'Enforce 6-Hr CERT-In Incident SLA', impact: '-0.14 risk' },
-            { key: 'automateReKyc', label: 'Automate Video-KYC Re-Verification', impact: '-0.16 risk' },
+            { key: 'clearStrBacklog', label: 'Clear High-Value STR Backlog', badge: 'STR & SWIFT' },
+            { key: 'enforceCyberSla', label: 'Enforce 6-Hr CERT-In Incident SLA', badge: 'SLA & Audit' },
+            { key: 'automateReKyc', label: 'Automate Video-KYC Re-Verification', badge: 'Re-KYC & PEP' },
           ].map(ctrl => {
             const active = controls[ctrl.key];
             return (
@@ -121,7 +134,7 @@ export default function RiskIntelligence() {
                 color: '#f8fafc'
               }}>
                 <span style={{ fontSize: '12px', fontWeight: 600 }}>{active ? '? ' : '+ '}{ctrl.label}</span>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#34d399' }}>{ctrl.impact}</span>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#34d399' }}>{ctrl.badge}</span>
               </button>
             );
           })}
@@ -138,12 +151,8 @@ export default function RiskIntelligence() {
               background: selectedIdx === i ? '#162032' : 'transparent'
             }}>
               <div style={{ flex: 1, paddingRight: '12px' }}>
-                <div style={{ fontWeight: '600', fontSize: '14px', color: '#f8fafc' }}>
-                  {entity.name || 'Unknown Entity'}
-                </div>
-                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
-                  {entity.type || 'Financial Institution'}
-                </div>
+                <div style={{ fontWeight: '600', fontSize: '14px', color: '#f8fafc' }}>{entity.name || 'Unknown Entity'}</div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>{entity.type || 'Financial Institution'}</div>
                 {entity.shap_drivers && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                     {entity.shap_drivers.map((d, idx) => (
@@ -161,9 +170,7 @@ export default function RiskIntelligence() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '18px', fontWeight: '700', color: riskColor[entity.risk_level] || '#94a3b8' }}>
-                    {entity.risk_score}
-                  </div>
+                  <div style={{ fontSize: '18px', fontWeight: '700', color: riskColor[entity.risk_level] || '#94a3b8' }}>{entity.risk_score}</div>
                   <div style={{ fontSize: '11px', color: '#94a3b8' }}>score</div>
                 </div>
                 <span style={{ background: (riskColor[entity.risk_level] || '#94a3b8') + '20', color: riskColor[entity.risk_level] || '#94a3b8', padding: '4px 12px', borderRadius: '10px', fontSize: '11px', fontWeight: '700', minWidth: '60px', textAlign: 'center' }}>
@@ -185,9 +192,7 @@ export default function RiskIntelligence() {
               <div style={{ height: '8px', background: '#060913', borderRadius: '4px', overflow: 'hidden' }}>
                 <div style={{ width: (cat.percentage || 0) + '%', height: '100%', background: '#6366f1', borderRadius: '4px', transition: 'width 0.6s ease' }} />
               </div>
-              <div style={{ textAlign: 'right', fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>
-                {cat.percentage}%
-              </div>
+              <div style={{ textAlign: 'right', fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>{cat.percentage}%</div>
             </div>
           ))}
         </div>
@@ -214,14 +219,6 @@ export default function RiskIntelligence() {
               </div>
             );
           })}
-        </div>
-        <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '16px' }}>
-          {[['#ef4444', 'High'], ['#f59e0b', 'Medium'], ['#10b981', 'Low']].map(([color, label]) => (
-            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8' }}>
-              <div style={{ width: '12px', height: '12px', borderRadius: '3px', background: color }} />
-              {label}
-            </div>
-          ))}
         </div>
       </div>
     </div>

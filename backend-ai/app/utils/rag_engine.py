@@ -201,6 +201,45 @@ Grounded Compliance Answer:"""
             "model": self.model
         }
 
+
+    def ingest_pdf_bytes(self, pdf_bytes: bytes, circular_id: str, regulator: str = "RBI", title: str = "Uploaded Circular") -> dict:
+        import io
+        pages_indexed = 0
+        tables_extracted = 0
+        try:
+            import pdfplumber
+            with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+                for page_num, page in enumerate(pdf.pages, start=1):
+                    text = (page.extract_text() or "").strip()
+                    tables = page.extract_tables() or []
+                    table_lines = []
+                    for tbl in tables:
+                        tables_extracted += 1
+                        for row in tbl:
+                            cleaned_row = [c.strip().replace("\n", " ") for c in row if c]
+                            if cleaned_row:
+                                table_lines.append(" | ".join(cleaned_row))
+                    combined = text + ("\nTable Data: " + " ; ".join(table_lines) if table_lines else "")
+                    if len(combined) > 25:
+                        REGULATORY_CORPUS.append({
+                            "circular_id": f"{circular_id} (Page {page_num})",
+                            "regulator": regulator,
+                            "title": f"{title} - Page {page_num}",
+                            "effective_date": "2026-12-01",
+                            "text": combined[:1500]
+                        })
+                        pages_indexed += 1
+            if pages_indexed > 0:
+                self._init_indices()
+        except Exception as e:
+            return {"status": "error", "detail": str(e), "pages_indexed": 0}
+        return {
+            "status": "indexed",
+            "circular_id": circular_id,
+            "pages_indexed": pages_indexed,
+            "tables_extracted": tables_extracted
+        }
+
     def analyze_regulatory_gap(self, circular_text: str) -> dict:
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", circular_text.strip()) if len(s.strip()) > 15]
         mandatory_keywords = ("shall", "must", "required to", "within", "mandatory", "penalty", "file", "encrypt", "report")

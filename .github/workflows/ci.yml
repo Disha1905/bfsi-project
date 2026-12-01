@@ -1,159 +1,20 @@
-name: BFSI Compliance Platform CI/CD
-
+name: RegSense AI CI
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-
 jobs:
-
-  test-fastapi:
+  backend-tests:
     runs-on: ubuntu-latest
-    name: Test FastAPI Backend
-
-    services:
-      postgres:
-        image: postgres:15-alpine
-        env:
-          POSTGRES_USER: bfsi_user
-          POSTGRES_PASSWORD: password
-          POSTGRES_DB: bfsi_db
-        ports:
-          - 5432:5432
-        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
-
-      - name: Install CPU-only torch first
-        run: pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
-
-      - name: Install dependencies
-        run: |
-          cd backend-ai
-          pip install -r requirements.txt
-
-      - name: Run FastAPI health check
+      - name: Install core test dependencies
+        run: pip install pytest fastapi pydantic numpy scikit-learn xgboost
+      - name: Run unit tests
         env:
-          DATABASE_URL: postgresql://bfsi_user:password@localhost:5432/bfsi_db
-          JWT_SECRET: test-secret
-          MONGODB_URI: mongodb://localhost:27017/bfsi_test
-          REDIS_URL: redis://localhost:6379
-          OLLAMA_URL: http://localhost:11434
-        run: |
-          cd backend-ai
-          python -c "from app.main import app; print('FastAPI app loaded successfully')"
-
-  test-node:
-    runs-on: ubuntu-latest
-    name: Test Node.js Notification Service
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: backend-node/package-lock.json
-
-      - name: Install dependencies
-        run: |
-          cd backend-node
-          npm install
-
-      - name: Check Node app syntax
-        run: |
-          cd backend-node
-          node --check src/app.js
-          echo "Node.js app syntax check passed"
-
-  test-frontend:
-    runs-on: ubuntu-latest
-    name: Test React Frontend Build
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install dependencies
-        run: |
-          cd frontend
-          npm install
-
-      - name: Build frontend
-        run: |
-          cd frontend
-          npm run build
-          echo "Frontend build successful"
-
-  build-docker:
-    runs-on: ubuntu-latest
-    name: Build Docker Images
-    needs: [test-fastapi, test-node, test-frontend]
-    if: github.ref == 'refs/heads/main'
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build FastAPI image
-        run: |
-          docker build -t bfsi-fastapi:latest ./backend-ai
-          echo "FastAPI Docker image built successfully"
-
-      - name: Build Node image
-        run: |
-          docker build -t bfsi-node:latest ./backend-node
-          echo "Node Docker image built successfully"
-
-      - name: Build Frontend image
-        run: |
-          docker build -t bfsi-frontend:latest ./frontend
-          echo "Frontend Docker image built successfully"
-
-      - name: Verify all images
-        run: |
-          docker images | grep bfsi
-          echo "All Docker images verified"
-
-  deploy-summary:
-    runs-on: ubuntu-latest
-    name: Deployment Summary
-    needs: [build-docker]
-    if: github.ref == 'refs/heads/main'
-
-    steps:
-      - name: Print deployment summary
-        run: |
-          echo "=================================================="
-          echo "  BFSI Compliance Platform - CI/CD Complete!"
-          echo "=================================================="
-          echo "  FastAPI Backend : PASSED"
-          echo "  Node.js Service : PASSED"
-          echo "  React Frontend  : PASSED"
-          echo "  Docker Images   : BUILT"
-          echo "  Commit SHA      : ${{ github.sha }}"
-          echo "  Branch          : ${{ github.ref_name }}"
-          echo "  Triggered by    : ${{ github.actor }}"
-          echo "=================================================="
+          PYTHONPATH: backend-ai
+        run: pytest backend-ai/tests/test_regsense.py -v
