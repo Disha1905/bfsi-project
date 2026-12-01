@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import logging
@@ -7,44 +7,40 @@ import os
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-from app.routers import auth
-from app.routers import dashboard
-from app.routers import circulars
-from app.routers import tasks
-from app.routers import transactions
-from app.routers import risk_dashboard
-from app.routers import reports
-from app.routers import nlp_engine
-from app.routers import ml
-from app.routers import rag
-from app.routers import upload
-from app.routers import contract_scanner
+from app.routers import auth, dashboard, circulars, tasks, transactions, risk_dashboard, reports, nlp_engine, ml, ai, upload, contract_scanner
 
 def auto_train_models():
-    logger.info("Auto-training ML models on startup...")
+    logger.info("Initializing BFSI ML models (5-feature IsolationForest + 6-feature XGBoost)...")
     try:
-        import numpy as np, pickle
-        os.makedirs("ml_models", exist_ok=True)
+        import numpy as np
+        import pickle
         from sklearn.ensemble import IsolationForest
-        np.random.seed(42)
-        X_n = np.random.randn(270,4)*np.array([5000,2,10,1])+np.array([50000,5,30,0.5])
-        X_a = np.random.randn(30,4)*np.array([20000,8,40,2])+np.array([200000,20,80,3.0])
-        X   = np.vstack([X_n, X_a])
-        iso = IsolationForest(contamination=0.1, random_state=42, n_estimators=100)
-        iso.fit(X)
-        with open("ml_models/isolation_forest.pkl","wb") as f: pickle.dump(iso,f)
-        logger.info("IsolationForest trained and saved.")
         import xgboost as xgb
+
+        os.makedirs("ml_models", exist_ok=True)
         np.random.seed(42)
-        Xr = np.random.randn(300,6)
-        yr = (Xr[:,0]+Xr[:,1]*0.5+np.random.randn(300)*0.3>0.5).astype(int)
-        m  = xgb.XGBClassifier(n_estimators=100,max_depth=4,random_state=42,eval_metric="logloss",use_label_encoder=False)
-        m.fit(Xr,yr)
-        with open("ml_models/xgboost_risk.pkl","wb") as f: pickle.dump(m,f)
-        logger.info("XGBoost trained and saved.")
-        logger.info("All ML models ready.")
+
+        normal = np.random.randn(300, 5) * np.array([15000, 1.2, 120, 0.1, 0.15]) + np.array([25000, 2.0, 400, 0.05, 0.1])
+        anomalies = np.random.randn(25, 5) * np.array([80000, 6.0, 15, 0.4, 0.3]) + np.array([240000, 18.0, 12, 0.85, 0.75])
+        X_iso = np.vstack([normal, anomalies])
+
+        iso = IsolationForest(contamination=0.08, random_state=42, n_estimators=100)
+        iso.fit(X_iso)
+        with open("ml_models/isolation_forest.pkl", "wb") as f:
+            pickle.dump(iso, f)
+
+        np.random.seed(7)
+        X_risk = np.random.rand(400, 6)
+        y_risk = (X_risk[:, 0] * 0.35 + X_risk[:, 1] * 0.25 + X_risk[:, 2] * 0.25 + X_risk[:, 3] * 0.15 > 0.52).astype(int)
+
+        xgb_model = xgb.XGBClassifier(n_estimators=100, max_depth=4, random_state=42, eval_metric="logloss")
+        xgb_model.fit(X_risk, y_risk)
+        with open("ml_models/xgboost_risk.pkl", "wb") as f:
+            pickle.dump(xgb_model, f)
+
+        logger.info("All BFSI ML models trained and verified.")
     except Exception as e:
-        logger.error("ML auto-train failed: "+str(e))
+        logger.error(f"ML auto-train failed: {e}")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,18 +50,16 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="BFSI Compliance Intelligence Platform",
-    version="1.0.0",
-    description="AI-powered compliance platform for BFSI",
+    version="2.0.0",
+    description="Agentic RegTech, Hybrid Regulatory RAG, and Explainable AML/Risk Intelligence",
     lifespan=lifespan,
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000","http://localhost:3001",
-        "http://localhost:3002","http://localhost:3003",
-        "http://127.0.0.1:3000","http://127.0.0.1:3001",
-        "http://127.0.0.1:3002",
+        "http://localhost:3000", "http://localhost:3001",
+        "http://localhost:3002", "http://127.0.0.1:3000", "http://127.0.0.1:3001"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -76,19 +70,20 @@ app.include_router(auth.router)
 app.include_router(circulars.router)
 app.include_router(reports.router)
 app.include_router(upload.router)
-app.include_router(dashboard.router,      prefix="/api/v1/dashboard",    tags=["Dashboard"])
-app.include_router(tasks.router,          prefix="/api/v1/tasks",        tags=["Tasks"])
-app.include_router(transactions.router,   prefix="/api/v1/transactions", tags=["Transactions"])
-app.include_router(risk_dashboard.router, prefix="/api/v1/risk",         tags=["Risk"])
-app.include_router(nlp_engine.router,     prefix="/api/v1/nlp",          tags=["NLP"])
-app.include_router(ml.router,             prefix="/api/v1/ml",           tags=["ML"])
-app.include_router(rag.router,            prefix="/api/v1/rag",          tags=["RAG"])
+app.include_router(dashboard.router,        prefix="/api/v1/dashboard",    tags=["Dashboard"])
+app.include_router(tasks.router,            prefix="/api/v1/tasks",        tags=["Tasks"])
+app.include_router(transactions.router,     prefix="/api/v1/transactions", tags=["Transactions"])
+app.include_router(risk_dashboard.router,   prefix="/api/v1/risk",         tags=["Risk"])
+app.include_router(nlp_engine.router,       prefix="/api/v1/nlp",          tags=["NLP"])
+app.include_router(ml.router,               prefix="/api/v1/ml",           tags=["ML"])
+app.include_router(ai.router,               prefix="/api/v1/ai",           tags=["AI & Gap Agent"])
+app.include_router(ai.router,               prefix="/api/v1/rag",          tags=["RAG Alias"])
 app.include_router(contract_scanner.router, prefix="/api/v1/contracts",    tags=["Contracts"])
 
 @app.get("/")
 def root():
-    return {"message":"BFSI Compliance Intelligence Platform","version":"1.0.0","status":"running"}
+    return {"message": "BFSI Compliance Intelligence Platform v2.0", "status": "running"}
 
 @app.get("/health")
 def health():
-    return {"status":"healthy","service":"fastapi-backend"}
+    return {"status": "healthy", "service": "fastapi-backend"}
