@@ -97,8 +97,8 @@ export default function ChatQA() {
           <div key={i} style={{ display: 'flex', justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start' }}>
             <div style={{
               maxWidth: '78%', padding: '16px 20px', borderRadius: '14px',
-              background: m.role === 'user' ? 'var(--accent-primary)' : 'var(--bg-surface)',
-              color: m.role === 'user' ? '#111827' : 'var(--text-primary)',
+              background: m.role === 'user' ? '#4f46e5' : 'var(--bg-surface)',
+              color: '#f8fafc',
               border: m.role === 'user' ? 'none' : '1px solid var(--border-color)',
               boxShadow: 'var(--shadow-sm)', fontSize: '14px', lineHeight: 1.6
             }}>
@@ -153,10 +153,10 @@ export default function ChatQA() {
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && send()}
           placeholder="Ask about RBI KYC timelines, SEBI SDD, PMLA CTR thresholds, IRDAI cyber SLAs..."
-          style={{ flex: 1, padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--border-color)', background: 'var(--bg-subtle)', color: 'var(--text-primary)', fontSize: '14px', outline: 'none' }}
+          style={{ flex: 1, padding: '12px 16px', borderRadius: '10px', border: '1px solid #334155', background: '#111827', color: '#f8fafc', caretColor: '#818cf8', fontSize: '14px', outline: 'none' }}
         />
         <button onClick={() => send()} disabled={loading || !input.trim()} style={{
-          padding: '12px 24px', borderRadius: '10px', border: 'none', background: 'var(--accent-primary)', color: '#f8fafc', fontWeight: 600, cursor: 'pointer'
+          padding: '12px 24px', borderRadius: '10px', border: 'none', background: '#4f46e5', color: '#f8fafc', fontWeight: 600, cursor: 'pointer'
         }}>
           Ask AI
         </button>
